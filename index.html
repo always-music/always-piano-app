@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202611301701">
+  <meta name="app-build" content="202611301703">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2472,11 +2472,9 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-chartc .ex-none{margin:auto 0}
 .ex-donutw{position:relative;width:190px;height:190px;margin:4px auto 14px;flex:none}
 .ex-donut{display:block;width:100%;height:100%;overflow:visible}
-.ex-seg{cursor:pointer;transition:opacity .2s,stroke-width .2s}
-.ex-donut>g{transform-box:fill-box;transform-origin:center;animation:exSpin .6s cubic-bezier(.32,.72,0,1)}
-@keyframes exSpin{from{opacity:.35}}
+.ex-seg{cursor:pointer;transform-origin:64px 64px;transition:opacity .15s,transform .2s cubic-bezier(.2,.8,.2,1)}
 .ex-donut.hov .ex-seg{opacity:.28}
-.ex-donut .ex-seg.hl,.ex-donut .ex-seg.on{opacity:1;stroke-width:14}
+.ex-donut .ex-seg.hl,.ex-donut .ex-seg.on{opacity:1;transform:scale(1.04)}
 .ex-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:none;text-align:center}
 .ex-dc small{font-size:11.5px;font-weight:500;color:var(--ex-faint)}
 .ex-dc b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ex-choc)}
@@ -4013,8 +4011,9 @@ P.exRender=function(){const root=document.getElementById('ex-root'),d=P.ex.data;
  const hero=`<section class="ex-hero"><div class="ex-sum">${nav}<p class="ex-k">${thisMonth?'이번 달':mNum(P.ex.month)+'월'} 물품 지출</p><p class="ex-total"><span class="ex-num">${won(total)}</span><span class="ex-won">원</span></p>${delta}
   <dl class="ex-stats"><div><dt>건수</dt><dd>${items.length}<small>건</small></dd></div><div><dt>하루 평균</dt><dd>${won(Math.round(total/Math.max(1,days)))}<small>원</small></dd></div><div><dt>가장 큰 지출</dt><dd title="${big?e(big.item):''}">${big?won(big.amount):'–'}<small>${big?'원':''}</small></dd></div></dl></div>
   <div class="ex-viz"><div class="ex-vh"><div class="seg-tabs ex-ctab" role="group" aria-label="그래프"><button type="button" class="seg-tab${P.ex.chart==='flow'?' active':''}" data-ex-chart="flow" aria-pressed="${P.ex.chart==='flow'}">이번 달 흐름</button><button type="button" class="seg-tab${P.ex.chart==='months'?' active':''}" data-ex-chart="months" aria-pressed="${P.ex.chart==='months'}">6개월 비교</button></div><div class="ex-legend">${legend()}</div></div><div class="ex-chart"></div></div></section>`;
- const donut=()=>{const R=52,C=64,L=2*Math.PI*R,gap=cats.length>1?5:0;let acc=0;const seg=cats.map(([k,v],i)=>{const len=Math.max(0,v/total*L-gap),off=-acc;acc+=v/total*L;return `<circle class="ex-seg${P.ex.filter===k?' on':''}" data-ex-filter="${e(k)}" data-i="${i}" cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${CC[k]||CC['기타']}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${(L-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" style="--len:${len.toFixed(2)}"/>`;}).join('');
-   return `<svg viewBox="0 0 128 128" class="ex-donut" aria-hidden="true"><circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#F3F0ED" stroke-width="11"/><g transform="rotate(-90 64 64)">${seg}</g></svg>`;};
+ const donut=()=>{const R=60,r=40,C=64;let a=-Math.PI/2;const seg=cats.map(([k,v],i)=>{const f=total?v/total:0,a0=a,a1=a+f*Math.PI*2;a=a1;const big=a1-a0>Math.PI?1:0,p=(rr,t)=>[C+rr*Math.cos(t),C+rr*Math.sin(t)],[x0,y0]=p(R,a0),[x1,y1]=p(R,a1-.0001),[x2,y2]=p(r,a1-.0001),[x3,y3]=p(r,a0);
+   return `<path class="ex-seg${P.ex.filter===k?' on':''}" data-ex-filter="${e(k)}" data-i="${i}" d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${big} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}A${r} ${r} 0 ${big} 0 ${x3.toFixed(2)} ${y3.toFixed(2)}Z" fill="${CC[k]||CC['기타']}"/>`;}).join('');
+   return `<svg viewBox="0 0 128 128" class="ex-donut" aria-hidden="true"><g>${seg}</g></svg>`;};
  const catCard=`<section class="ex-chartc ex-catc"><div class="ex-bh"><h3>분류별</h3><span>${cats.length?cats.length+'개':''}</span></div>${cats.length?`<div class="ex-donutw">${donut()}<div class="ex-dc" data-total="${won(total)}"><small>${mNum(P.ex.month)}월 합계</small><b>${won(total)}<em>원</em></b><span>${cats.length}개 분류</span></div></div><ul class="ex-legl">${cats.map(([k,v],i)=>`<li><button type="button" class="ex-lrow${P.ex.filter===k?' on':''}" data-ex-filter="${e(k)}" data-i="${i}" aria-pressed="${P.ex.filter===k}"><i class="ex-dot" style="background:${CC[k]||CC['기타']}"></i><span class="ex-ln">${e(k)}</span><span class="ex-lbar"><i style="width:${Math.max(3,v/cats[0][1]*100)}%;background:${CC[k]||CC['기타']}"></i></span><span class="ex-lp">${Math.round(v/total*100)}%</span><b>${won(v)}</b></button></li>`).join('')}</ul>`:'<p class="ex-none">아직 없어요.</p>'}</section>`;
  const smax=stores.length?stores[0][1]:1;
  const storeCard=`<section class="ex-chartc ex-storec"><div class="ex-bh"><h3>구매처별</h3><span>${stores.length?stores.length+'곳':''}</span></div>${stores.length?`<ul class="ex-hbars">${stores.slice(0,7).map(([k,v],i)=>`<li><button type="button" class="ex-hb${P.ex.filter==='@'+k?' on':''}" data-ex-filter="@${e(k)}" aria-pressed="${P.ex.filter==='@'+k}"><span class="ex-hbn"><em>${i+1}</em>${e(k)}</span><span class="ex-hbv"><b>${won(v)}</b><small>${Math.round(v/total*100)}%</small></span><span class="ex-hbt"><i style="width:${Math.max(3,v/smax*100)}%"></i></span></button></li>`).join('')}</ul>${stores.length>7?`<p class="ex-hbmore">외 ${stores.length-7}곳 · ${won(stores.slice(7).reduce((n,x)=>n+x[1],0))}원</p>`:''}`:'<p class="ex-none">구매처를 적으면 여기에 모여요.</p>'}</section>`;
