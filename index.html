@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202611301656">
+  <meta name="app-build" content="202611301659">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2506,6 +2506,14 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
 .ex-hb:hover .ex-hbt i{background:#A47B55}
 .ex-vh .ex-legend{margin-left:auto}
+/* 달 넘길 때 받아오는 중: 0.3초 뒤 흐리게 + 위에 흐르는 선 */
+.ex-root{position:relative}
+.ex-root>*{transition:opacity .16s}
+.ex-root.ex-busy>*{opacity:.55;pointer-events:none}
+.ex-root.ex-busy .ex-hero .ex-month{opacity:1;pointer-events:auto}
+.ex-root.ex-busy::before{content:"";position:absolute;left:0;right:0;top:-8px;height:2px;border-radius:2px;background:#EAE5DE;overflow:hidden}
+.ex-root.ex-busy::after{content:"";position:absolute;left:0;top:-8px;width:30%;height:2px;border-radius:2px;background:var(--ex-choc);animation:exRun 1.35s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes exRun{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
 /* 맨 위: 합계·그래프 | 지출 등록 (1280px 넘을 때 나란히) */
 .ex-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
 .ex-top>.ex-hero{margin-bottom:0}
@@ -3911,7 +3919,16 @@ P.exParse=function(line){let s=String(line||'').replace(/^[\s\-•·*]+/,'').tri
 // 첫 로딩: 실제 모양을 닮은 뼈대 + 흐르는 선 (0.3초 뒤에 보임)
 const skel=()=>`<div class="ex-skel" aria-label="지출 기록을 불러오는 중"><span class="r-run"></span><i class="ex-sk-hero"></i><div class="ex-sk-cols"><div><i class="ex-sk-in"></i><i class="ex-sk-row"></i><i class="ex-sk-row"></i><i class="ex-sk-row"></i></div><i class="ex-sk-side"></i></div></div>`;
 P.expensesPage=function(){if(!P.ex.month){let pm=null;try{pm=new URLSearchParams(location.search).get('exm');}catch(_e){}P.ex.month=pm==='prev'?addM(ymOf(P.data.date),-1):ymOf(P.data.date);}return `<div id="ex-root" class="ex-root">${skel()}</div>`;};
-P.loadExpenses=async function(){if(!P.ex.month)P.ex.month=ymOf(P.data.date);const month=P.ex.month;try{const r=await P.api('expenses.list',{month});if(r.month===P.ex.month){P.ex.data=r;P.exRender();}}catch(err){const el=document.getElementById('ex-root');if(el)el.innerHTML=`<p class="ex-none">${e(err.message)}</p>`;}};
+// 달 넘기기: 본 달은 기억해 두고 바로 보여 주고(뒤에서 새로 받아 바뀐 게 있을 때만 다시 그림), 앞뒤 달은 미리 받아 둬요.
+P.ex.cache=P.ex.cache||{};
+const exBusy=on=>{const r=document.getElementById('ex-root');if(!r)return;clearTimeout(P.ex._busyT);if(!on){r.classList.remove('ex-busy');return;}const lab=r.querySelector('.ex-month strong');if(lab)lab.textContent=mLabel(P.ex.month);P.ex._busyT=setTimeout(()=>r.classList.add('ex-busy'),300);};
+const exFetch=month=>P.ex.cache['_p'+month]||(P.ex.cache['_p'+month]=P.api('expenses.list',{month}).then(r=>{P.ex.cache[r.month]=r;return r;}).finally(()=>{delete P.ex.cache['_p'+month];}));
+P.exClearCache=()=>{P.ex.cache={};};
+P.loadExpenses=async function(){if(!P.ex.month)P.ex.month=ymOf(P.data.date);const month=P.ex.month,had=P.ex.cache[month];
+ if(had){P.ex.data=had;exBusy(false);P.exRender();}else exBusy(true);
+ try{const r=await exFetch(month);if(r.month!==P.ex.month)return;exBusy(false);if(!had||JSON.stringify(had)!==JSON.stringify(r)){P.ex.data=r;P.exRender();}
+  [addM(month,-1),addM(month,1)].forEach(m=>{if(!P.ex.cache[m]&&m<=addM(ymOf(P.data.date),1))exFetch(m).catch(()=>{});});}
+ catch(err){exBusy(false);const el=document.getElementById('ex-root');if(el&&!P.ex.data)el.innerHTML=`<p class="ex-none">${e(err.message)}</p>`;else P.saving?.('불러오지 못했어요: '+err.message,'error');}};
 const shown=()=>{const d=P.ex.data,f=P.ex.filter,q=P.ex.q.trim().toLowerCase();const l=d.items.filter(x=>(!f||(f.startsWith('@')?x.store===f.slice(1):x.category===f))&&(!q||(x.item+' '+x.store+' '+x.memo+' '+x.qty+' '+x.category).toLowerCase().includes(q)));
  if(P.ex.sort==='amount')l.sort((a,b)=>b.amount-a.amount||b.date.localeCompare(a.date));return l;};
 const sumOf=l=>l.reduce((n,x)=>n+x.amount,0);
@@ -4013,7 +4030,7 @@ P.exSubmit=async function(fm){const f=readForm(fm);f.bad=[];if(!isDate(f.date))f
  if(f.bad.length){f.err=f.bad.includes('item')&&f.bad.includes('amount')?'내용과 금액을 적어 주세요':f.bad.includes('item')?'내용을 적어 주세요':f.bad.includes('amount')?'금액을 적어 주세요':'날짜를 확인해 주세요';paintEntry();F(box(),f.bad[0])?.focus();return;}
  const btn=fm.querySelector('.ex-go'),done=P.btnBusy?P.btnBusy(btn,'등록 중'):()=>{},rec={date:f.date,item:f.item.trim(),store:f.store.trim(),category:f.category,amount:+f.amount,qty:''};
  try{await P.api('expenses.save',rec,crypto.randomUUID());done();P.ex.form=Object.assign(blank(),{date:f.date});
-  P.saving(`${rec.item} · ${won(rec.amount)}원 등록 완료${ymOf(rec.date)!==P.ex.month?` (${mNum(rec.date)}월)`:''}`,'done');await P.loadExpenses();F(box(),'item')?.focus();}
+  P.saving(`${rec.item} · ${won(rec.amount)}원 등록 완료${ymOf(rec.date)!==P.ex.month?` (${mNum(rec.date)}월)`:''}`,'done');P.exClearCache();await P.loadExpenses();F(box(),'item')?.focus();}
  catch(err){done();f.err=err.message;const el=fm.querySelector('.ex-err');if(el)el.textContent='! '+err.message;}};
 P.exForm=function(x){return `<form class="auth-form ex-form" data-ex-form="${e(x.id)}"><div class="live-form-grid"><label class="field">날짜<input type="date" name="date" value="${e(x.date)}" required></label><label class="field">금액<span class="ex-amt-in"><input name="amount" value="${won(x.amount)}" inputmode="numeric" required data-ex-money><em>원</em></span></label></div><label class="field">품목<input name="item" maxlength="80" required value="${e(x.item)}"></label><div class="live-form-grid"><label class="field">수량 <span class="optional">(선택)</span><input name="qty" maxlength="20" value="${e(x.qty)}" placeholder="예: 2봉지"></label><label class="field">구매처 <span class="optional">(선택)</span><input name="store" maxlength="30" value="${e(x.store)}" list="ex-stores2"><datalist id="ex-stores2">${(P.ex.data?.stores||[]).map(s=>`<option value="${e(s)}">`).join('')}</datalist></label></div><div class="field"><span>분류</span><div class="ex-catpick" role="radiogroup" aria-label="분류">${CATS.map(c=>`<label><input type="radio" name="category" value="${c}" ${c===x.category?'checked':''}><span>${dot(c)}${c}</span></label>`).join('')}</div></div><label class="field">메모 <span class="optional">(선택)</span><textarea name="memo" maxlength="300" rows="2">${e(x.memo)}</textarea></label><p class="form-error" role="alert"></p><button type="button" class="btn danger-link" data-ex-delete="${e(x.id)}">이 지출 삭제</button><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">저장</button></div></form>`;};
 P.exCsv=function(){const d=P.ex.data;if(!d)return;const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};const rows=[['날짜','품목','수량','분류','구매처','금액','메모']].concat([...d.items].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.item,x.qty,x.category,x.store,x.amount,x.memo]));rows.push(['','합계','','','',sumOf(d.items),'']);
@@ -4021,7 +4038,7 @@ P.exCsv=function(){const d=P.ex.data;if(!d)return;const q=v=>{v=String(v??'');re
 const refreshList=()=>{const l=document.querySelector('#ex-root .ex-list');if(l)l.innerHTML=ledger();document.querySelectorAll('#ex-root .ex-count').forEach(c=>c.textContent=countHtml());const s=document.querySelector('#ex-root .ex-foot-sum');if(s)s.textContent=won(sumOf(shown()));};
 document.addEventListener('click',ev=>{const t=ev.target;
  const ed=t.closest('[data-ex-open]');if(ed){const x=P.ex.data?.items.find(i=>i.id===ed.dataset.exOpen);if(x)P.modal('지출 수정',P.exForm(x));return;}
- const dl=t.closest('[data-ex-delete]');if(dl){const x=P.ex.data?.items.find(i=>i.id===dl.dataset.exDelete);if(!x)return;P.confirmDelete(`${e(x.item)} · ${won(x.amount)}원을 삭제할까요?`,'지운 지출은 목록과 합계에서 빠져요.',async()=>{await P.api('expenses.delete',{id:x.id,version:x.version},crypto.randomUUID());P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('삭제 완료','done');P.loadExpenses();});return;}
+ const dl=t.closest('[data-ex-delete]');if(dl){const x=P.ex.data?.items.find(i=>i.id===dl.dataset.exDelete);if(!x)return;P.confirmDelete(`${e(x.item)} · ${won(x.amount)}원을 삭제할까요?`,'지운 지출은 목록과 합계에서 빠져요.',async()=>{await P.api('expenses.delete',{id:x.id,version:x.version},crypto.randomUUID());P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('삭제 완료','done');P.exClearCache();P.loadExpenses();});return;}
  const fq=t.closest('[data-ex-fq]');if(fq){const x=P.ex.data.frequent[+fq.dataset.exFq],fm=box();if(x&&fm){const f=form();Object.assign(f,{item:[x.item,x.qty].filter(Boolean).join(' '),amount:String(x.amount||''),store:x.store||'',catSet:1,bad:[],err:''});F(fm,'item').value=f.item;F(fm,'amount').value=f.amount?won(f.amount):'';F(fm,'store').value=f.store;setCat(fm,x.category||P.exGuess(x.item));fm.querySelectorAll('.ex-fl.bad').forEach(n=>n.classList.remove('bad'));fm.querySelector('.ex-err').textContent='';const a=F(fm,'amount');a.focus();a.select();}return;}
  const oe=t.closest('[data-ex-entry]');if(oe){P.exOpenEntry(oe.dataset.exEntry||'');return;}
  const da=t.closest('[data-ex-dayadd]');if(da){P.exOpenEntry(da.dataset.exDayadd);return;}
@@ -4049,7 +4066,7 @@ document.addEventListener('input',ev=>{const t=ev.target;
 document.addEventListener('submit',ev=>{const nf=ev.target.closest?.('form[data-ex-new]');if(nf){ev.preventDefault();P.exSubmit(nf);return;}const f=ev.target.closest?.('form[data-ex-form]');if(!f)return;ev.preventDefault();ev.stopPropagation();const x=P.ex.data?.items.find(i=>i.id===f.dataset.exForm);if(!x)return;const fd=new FormData(f),v=n=>String(fd.get(n)||'').trim();
  const p={id:x.id,version:x.version,date:v('date'),item:v('item'),qty:v('qty'),store:v('store'),category:v('category')||'기타',memo:v('memo'),amount:+v('amount').replace(/[^\d]/g,'')},er=f.querySelector('.form-error');
  if(!p.item||!(p.amount>0)||!isDate(p.date)){er.textContent='! 날짜·품목·금액을 확인해 주세요.';return;}
- const btn=f.querySelector('[type=submit]'),done=P.btnBusy?P.btnBusy(btn,'저장 중'):()=>{};P.api('expenses.save',p,crypto.randomUUID()).then(()=>{done();P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('저장 완료','done');P.loadExpenses();}).catch(err=>{done();er.textContent='! '+err.message;});},true);
+ const btn=f.querySelector('[type=submit]'),done=P.btnBusy?P.btnBusy(btn,'저장 중'):()=>{};P.api('expenses.save',p,crypto.randomUUID()).then(()=>{done();P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('저장 완료','done');P.exClearCache();P.loadExpenses();}).catch(err=>{done();er.textContent='! '+err.message;});},true);
 document.addEventListener('pointerover',ev=>{const c=ev.target.closest?.('#ex-root .ex-cal .cell[data-ex-day]');if(c&&P.exChartAt)P.exChartAt(+c.dataset.exDay);});
 document.addEventListener('pointerout',ev=>{const c=ev.target.closest?.('#ex-root .ex-cal .cell[data-ex-day]');if(c&&!c.contains(ev.relatedTarget)&&P.exChartAt)P.exChartAt(null);});
 const dcSet=i=>{const dc=document.querySelector('#ex-root .ex-dc');if(!dc)return;const d=P.ex.data;const m={};d.items.forEach(x=>{m[x.category]=(m[x.category]||0)+x.amount;});const cats=Object.entries(m).sort((a,b)=>b[1]-a[1]),tot=sumOf(d.items);
