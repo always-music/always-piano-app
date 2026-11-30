@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202611301703">
+  <meta name="app-build" content="202611301705">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2254,11 +2254,12 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-delta em{margin-left:4px;padding:0 6px;border-radius:4px;font-style:normal;font-size:11.5px;font-weight:700;line-height:18px}
 .ex-delta.up .ex-arw,.ex-delta.up em{color:#B83A30}.ex-delta.up em{background:#FDEFEE}
 .ex-delta.down .ex-arw,.ex-delta.down em{color:#24764F}.ex-delta.down em{background:#E9F5EE}
-.ex-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:auto 0 0;padding-top:16px;border-top:0}
-.ex-stats div{min-width:0;padding:10px 0 0 12px;border-top:1px solid var(--ex-hair);border-left:1px solid var(--ex-hair)}
+.ex-stats{display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(0,1fr);width:100%;margin:auto 0 0;padding-top:16px;border-top:0}
+.ex-stats div{min-width:0;padding:10px 10px 0 10px;border-top:1px solid var(--ex-hair);border-left:1px solid var(--ex-hair)}
 .ex-stats div:first-child{padding-left:0;border-left:0}
 .ex-stats dt{font-size:11.5px;color:var(--ex-faint)}
-.ex-stats dd{margin:2px 0 0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-stats dd{margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.ex-stats dd.long{font-size:13.5px}
 .ex-stats small{margin-left:1px;font-size:11.5px;font-weight:500;color:var(--ex-sub)}
 .ex-viz{display:flex;flex-direction:column;min-width:0;padding:14px 18px 10px 14px}
 .ex-vh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-left:6px}
@@ -4009,7 +4010,7 @@ P.exRender=function(){const root=document.getElementById('ex-root'),d=P.ex.data;
  const delta=!prev||!prev.total?`<p class="ex-delta">지난달 기록 없음</p>`:diff===0?`<p class="ex-delta">지난달과 같아요</p>`:`<p class="ex-delta ${diff>0?'up':'down'}"><span class="ex-arw" aria-hidden="true">${diff>0?'▲':'▼'}</span>지난달보다 <b>${won(Math.abs(diff))}원</b> ${diff>0?'더':'덜'} 썼어요<em>${pct>0?'+':''}${pct}%</em></p>`;
  const nav=`<div class="ex-month"><button type="button" class="icon-btn ex-arrow prev" data-ex-month="-1" aria-label="이전 달">${ic('chevron')}</button><strong>${e(mLabel(P.ex.month))}</strong><button type="button" class="icon-btn ex-arrow" data-ex-month="1" aria-label="다음 달">${ic('chevron')}</button>${thisMonth?'':`<button type="button" class="btn ex-now" data-ex-month="0">이번 달</button>`}</div>`;
  const hero=`<section class="ex-hero"><div class="ex-sum">${nav}<p class="ex-k">${thisMonth?'이번 달':mNum(P.ex.month)+'월'} 물품 지출</p><p class="ex-total"><span class="ex-num">${won(total)}</span><span class="ex-won">원</span></p>${delta}
-  <dl class="ex-stats"><div><dt>건수</dt><dd>${items.length}<small>건</small></dd></div><div><dt>하루 평균</dt><dd>${won(Math.round(total/Math.max(1,days)))}<small>원</small></dd></div><div><dt>가장 큰 지출</dt><dd title="${big?e(big.item):''}">${big?won(big.amount):'–'}<small>${big?'원':''}</small></dd></div></dl></div>
+  <dl class="ex-stats"><div><dt>건수</dt><dd>${items.length}<small>건</small></dd></div><div><dt>하루 평균</dt><dd${won(Math.round(total/Math.max(1,days))).length>9?' class="long"':''}>${won(Math.round(total/Math.max(1,days)))}<small>원</small></dd></div><div><dt>가장 큰 지출</dt><dd title="${big?e(big.item):''}"${big&&won(big.amount).length>9?' class="long"':''}>${big?won(big.amount):'–'}<small>${big?'원':''}</small></dd></div></dl></div>
   <div class="ex-viz"><div class="ex-vh"><div class="seg-tabs ex-ctab" role="group" aria-label="그래프"><button type="button" class="seg-tab${P.ex.chart==='flow'?' active':''}" data-ex-chart="flow" aria-pressed="${P.ex.chart==='flow'}">이번 달 흐름</button><button type="button" class="seg-tab${P.ex.chart==='months'?' active':''}" data-ex-chart="months" aria-pressed="${P.ex.chart==='months'}">6개월 비교</button></div><div class="ex-legend">${legend()}</div></div><div class="ex-chart"></div></div></section>`;
  const donut=()=>{const R=60,r=40,C=64;let a=-Math.PI/2;const seg=cats.map(([k,v],i)=>{const f=total?v/total:0,a0=a,a1=a+f*Math.PI*2;a=a1;const big=a1-a0>Math.PI?1:0,p=(rr,t)=>[C+rr*Math.cos(t),C+rr*Math.sin(t)],[x0,y0]=p(R,a0),[x1,y1]=p(R,a1-.0001),[x2,y2]=p(r,a1-.0001),[x3,y3]=p(r,a0);
    return `<path class="ex-seg${P.ex.filter===k?' on':''}" data-ex-filter="${e(k)}" data-i="${i}" d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${big} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}A${r} ${r} 0 ${big} 0 ${x3.toFixed(2)} ${y3.toFixed(2)}Z" fill="${CC[k]||CC['기타']}"/>`;}).join('');
