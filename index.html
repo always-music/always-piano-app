@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202611301659">
+  <meta name="app-build" content="202611301701">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2472,8 +2472,9 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-chartc .ex-none{margin:auto 0}
 .ex-donutw{position:relative;width:190px;height:190px;margin:4px auto 14px;flex:none}
 .ex-donut{display:block;width:100%;height:100%;overflow:visible}
-.ex-seg{cursor:pointer;transition:opacity .2s,stroke-width .2s;animation:exDraw .7s cubic-bezier(.32,.72,0,1) both}
-@keyframes exDraw{from{stroke-dasharray:0 999}}
+.ex-seg{cursor:pointer;transition:opacity .2s,stroke-width .2s}
+.ex-donut>g{transform-box:fill-box;transform-origin:center;animation:exSpin .6s cubic-bezier(.32,.72,0,1)}
+@keyframes exSpin{from{opacity:.35}}
 .ex-donut.hov .ex-seg{opacity:.28}
 .ex-donut .ex-seg.hl,.ex-donut .ex-seg.on{opacity:1;stroke-width:14}
 .ex-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:none;text-align:center}
@@ -2514,6 +2515,8 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
 .ex-root.ex-busy::before{content:"";position:absolute;left:0;right:0;top:-8px;height:2px;border-radius:2px;background:#EAE5DE;overflow:hidden}
 .ex-root.ex-busy::after{content:"";position:absolute;left:0;top:-8px;width:30%;height:2px;border-radius:2px;background:var(--ex-choc);animation:exRun 1.35s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes exRun{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
+.ex-entry{transition:box-shadow .3s,border-color .3s}
+.ex-entry.ex-flash{border-color:var(--ex-choc);box-shadow:0 0 0 3px rgba(61,43,31,.12)}
 /* 맨 위: 합계·그래프 | 지출 등록 (1280px 넘을 때 나란히) */
 .ex-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
 .ex-top>.ex-hero{margin-bottom:0}
@@ -3977,7 +3980,7 @@ const calHtml=()=>{const d=P.ex.data,m=P.ex.month,y=+m.slice(0,4),mo=+m.slice(5,
  return h;};
 const dliHtml=x=>`<button type="button" class="ex-dli" data-ex-open="${e(x.id)}"><i class="ex-dot" style="background:${CC[x.category]||CC['기타']}"></i><span>${e(x.item)}</span><b>${won(x.amount)}</b></button>`;
 const dayHtml=k=>{const m=P.ex.month,dt=m+'-'+String(k).padStart(2,'0'),list=P.ex.data.items.filter(x=>x.date===dt),more=list.length-3;
- return `<div class="ex-dayh"><b>${mNum(m)}월 ${k}일 (${wd(dt)})</b><span>지출 <b>${won(sumOf(list))}</b>원<button type="button" class="btn ex-dayadd" data-ex-dayadd="${dt}">${ic('plus')}추가</button></span></div><div class="ex-daylist">${list.slice(0,more>0?2:3).map(dliHtml).join('')||'<p class="ex-none">이날은 지출이 없어요.</p>'}${more>0?`<button type="button" class="ex-dmore" data-ex-daymore="${dt}">${list.length-2}건 더 보기${ic('chevron')}</button>`:''}</div>`;};
+ return `<div class="ex-dayh"><b>${mNum(m)}월 ${k}일 (${wd(dt)})</b><span>지출 <b>${won(sumOf(list))}</b>원<button type="button" class="btn ex-dayadd" data-ex-dayadd="${dt}">${ic('plus')}이날 등록</button></span></div><div class="ex-daylist">${list.slice(0,more>0?2:3).map(dliHtml).join('')||'<p class="ex-none">이날은 지출이 없어요.</p>'}${more>0?`<button type="button" class="ex-dmore" data-ex-daymore="${dt}">${list.length-2}건 더 보기${ic('chevron')}</button>`:''}</div>`;};
 P.exDayMore=dt=>{const list=P.ex.data.items.filter(x=>x.date===dt);P.modal(`${mNum(dt)}월 ${+dt.slice(8,10)}일 (${wd(dt)}) 지출`,`<div class="ex-daypop"><p class="ex-dp-sum">${list.length}건 · <b>${won(sumOf(list))}</b>원</p><div class="ex-daylist all">${list.map(dliHtml).join('')}</div></div>`,'view');};
 P.exShowDay=(k,anim)=>{P.ex.selDay=k;const cal=document.querySelector('#ex-root .ex-cal');if(!cal)return;cal.querySelectorAll('.cell[data-ex-day]').forEach(c=>c.classList.toggle('sel',+c.dataset.exDay===k));
  const box=document.querySelector('#ex-root .ex-dayview');if(box)box.innerHTML=dayHtml(k);
@@ -4023,7 +4026,7 @@ P.exRender=function(){const root=document.getElementById('ex-root'),d=P.ex.data;
  root.innerHTML=`<div class="ex-top">${hero}${entryHtml()}</div>${row2}${list}`;P.ddInit?.(root);P.exDrawChart();{const thisM=P.ex.month===ymOf(P.data.date),n=dim(P.ex.month);if(!P.ex.selDay||P.ex.selDay>n)P.ex.selDay=thisM?+P.data.date.slice(8,10):n;P.exShowDay(P.ex.selDay,false);}};
 const box=()=>document.querySelector('#ex-root .ex-new'),F=(fm,n)=>fm?fm.querySelector('[name="'+n+'"]'):null;
 const paintEntry=()=>{const b=box()?.closest('.ex-entry');if(b){b.outerHTML=entryHtml();P.ddInit?.(box()?.closest('.ex-entry'));}};
-P.exOpenEntry=date=>{const fm=box();if(!fm)return;if(date){F(fm,'date').value=date;form().date=date;}fm.closest('.ex-entry').scrollIntoView({block:'nearest',behavior:'smooth'});F(fm,'item')?.focus({preventScroll:true});};
+P.exOpenEntry=date=>{const fm=box();if(!fm)return;if(date){F(fm,'date').value=date;form().date=date;}const card=fm.closest('.ex-entry');card.scrollIntoView({block:'center',behavior:'smooth'});card.classList.remove('ex-flash');void card.offsetWidth;card.classList.add('ex-flash');clearTimeout(card._fl);card._fl=setTimeout(()=>card.classList.remove('ex-flash'),1400);setTimeout(()=>F(fm,'item')?.focus({preventScroll:true}),350);if(date)P.saving?.(`${mNum(date)}월 ${+date.slice(8,10)}일로 등록 칸을 맞췄어요`,'info');};
 const readForm=fm=>{const f=form(),g=n=>F(fm,n)?.value??'';f.date=g('date');f.item=g('item');f.amount=g('amount').replace(/[^\d]/g,'');f.store=g('store');f.category=g('category')||'기타';return f;};
 const setCat=(fm,c)=>{const f=form();f.category=c;const s=F(fm,'category');if(s)s.value=c;const d=fm.querySelector('.ex-sel .ex-dot');if(d)d.style.background=CC[c]||CC['기타'];const bt=fm.querySelector('.ex-sel .dd-btn>span');if(bt)bt.textContent=c;};
 P.exSubmit=async function(fm){const f=readForm(fm);f.bad=[];if(!isDate(f.date))f.bad.push('date');if(!f.item.trim())f.bad.push('item');if(!(+f.amount>0))f.bad.push('amount');
