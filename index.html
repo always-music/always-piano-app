@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202611301636">
+  <meta name="app-build" content="202611301656">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2301,7 +2301,7 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-tip .ex-tsum{padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid var(--ex-hair)}
 .ex-tip .ex-dot.cur{background:var(--ex-choc)}.ex-tip .ex-dot.prev{background:#fff;box-shadow:inset 0 0 0 1.5px #A39B94}
 /* ── 아래: 등록·장부 | 분류·구매처 ── */
-.ex-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.ex-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .ex-main{display:grid;gap:16px;min-width:0}
 .ex-main>*,.ex-grid>*{min-width:0;max-width:100%}
 /* 등록 */
@@ -2400,7 +2400,7 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-empty b{font-size:14px;font-weight:700}
 .ex-empty span{font-size:12.5px;color:var(--ex-faint)}
 /* 오른쪽 분류·구매처 */
-.ex-side{position:sticky;top:16px;display:grid;gap:16px;min-width:0}
+.ex-side{display:grid;gap:16px;min-width:0}
 .ex-break{padding:14px 10px 10px}
 .ex-bh{display:flex;align-items:baseline;justify-content:space-between;padding:0 6px 8px}
 .ex-bh h3{font-size:14px}.ex-bh span{font-size:12px;color:var(--ex-faint)}
@@ -2413,6 +2413,109 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-bv{text-align:right;font-weight:700}
 .ex-bt{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--ex-hair);overflow:hidden}
 .ex-bt i{display:block;height:100%;border-radius:2px;background:#BFB2A5;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+/* 지출 달력 (가계부 홈 지출 달력과 같은 방식 · 학원 색) */
+.ex-root{--s1:#F2E7DA;--s2:#E3CFB7;--s3:#CDAE88;--s4:#A47B55;--s5:#6E4C33;--ex-cell:#F7F4F1}
+.ex-calc{padding:14px 12px 12px}
+.ex-calc .ex-bh{padding:0 4px 10px}
+.ex-scale{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--ex-faint)}
+.ex-scale i{display:inline-block;width:12px;height:9px;border-radius:3px}
+.ex-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ex-cal .dow{padding-bottom:2px;text-align:center;font-size:11px;font-weight:500;color:var(--ex-faint)}
+.ex-cal .dow.sun{color:#C9776F}.ex-cal .dow.sat{color:#6E8FC9}
+.ex-cal .cell{position:relative;display:flex;flex-direction:column;align-items:stretch;height:48px;min-height:0;margin:0;padding:5px 5px 4px;border:0;border-radius:8px;background:var(--ex-cell);outline:2px solid transparent;outline-offset:-2px;font:inherit;font-size:11px;color:var(--ex-ink);text-align:left;cursor:pointer;transition:outline-color .35s,box-shadow .35s,transform .25s}
+.ex-cal .cell:hover{outline-color:#CFC6BD}
+.ex-cal .cell.blank{background:transparent;outline:0;cursor:default}
+.ex-cal .cell.wknd:not([style*="background"]){background:#F1EDE9}
+.ex-cal .cell .d{font-size:11px;font-weight:700;line-height:13px}
+.ex-cal .cell .v{margin-top:auto;text-align:right;font-size:10.5px;font-weight:700;line-height:13px;letter-spacing:-.02em}
+.ex-cal .cell .zero{display:flex;justify-content:flex-end;margin-top:auto}
+.ex-cal .cell .stamp{display:grid;place-items:center;width:28px;height:28px;margin:-6px -3px -3px 0;border:1.5px solid currentColor;border-radius:50%;font-style:normal;font-size:7.5px;font-weight:700;letter-spacing:-.03em;color:#24764F;opacity:.78;transform:rotate(-12deg)}
+.ex-cal .cell.today{outline-color:var(--ex-ink)}
+.ex-cal .cell.sel{outline-color:var(--ex-choc);box-shadow:0 4px 14px -4px rgba(61,43,31,.45)}
+.ex-cal .cell.future{opacity:.5}
+.ex-cal .cell.hot{color:#fff}.ex-cal .cell.hot .stamp{color:#fff}
+.ex-cal .cell.link{outline-color:#6F6760;transform:translateY(-2px);box-shadow:0 6px 14px -6px rgba(61,43,31,.35)}
+@keyframes ws-pick{0%{transform:scale(1)}35%{transform:scale(.9)}100%{transform:scale(1)}}
+.ex-cal .cell.ws-pick{animation:ws-pick .55s cubic-bezier(.3,1.35,.5,1)}
+@keyframes ws-stag{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ex-root .ws-stag{animation:ws-stag .65s cubic-bezier(.22,.8,.24,1) both}
+.ex-dayview{margin-top:12px;padding-top:12px;border-top:1px solid var(--ex-hair)}
+.ex-dayh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px;font-size:12.5px;color:var(--ex-sub)}
+.ex-dayh>b{font-size:13px;font-weight:700;color:var(--ex-ink)}
+.ex-dayh span{display:flex;align-items:center;gap:4px}.ex-dayh span b{color:var(--ex-ink)}
+.ex-dayadd{display:inline-flex;align-items:center;gap:3px;height:26px;min-height:0;margin-left:6px;padding:0 8px;font-size:12px}
+.ex-dayadd .icon{width:12px;height:12px}
+.ex-daylist{display:grid;grid-template-rows:repeat(3,34px);gap:1px;margin-top:6px;height:104px}
+.ex-daylist.all{grid-template-rows:none;height:auto;max-height:60vh;overflow:auto}
+.ex-dmore{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:34px;min-height:0;margin:0;padding:0;border:1px dashed #E0D8CF;border-radius:6px;background:none;font:inherit;font-size:12.5px;font-weight:500;color:var(--ex-sub);cursor:pointer;transition:background-color .12s,color .12s}
+.ex-dmore:hover{background:#FAF8F6;color:var(--ex-ink)}
+.ex-dmore .icon{width:12px;height:12px}
+.ex-daypop .ex-dp-sum{margin:0 0 8px;font-size:13px;color:var(--ex-sub)}.ex-daypop .ex-dp-sum b{color:var(--ex-ink)}
+#detail-dialog:has(.ex-daypop) .dialog-foot{display:none}
+.ex-dli{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;margin:0;padding:0 6px;border:0;border-radius:6px;background:none;font:inherit;font-size:13px;color:var(--ex-ink);text-align:left;cursor:pointer}
+.ex-dli:hover{background:#FAF8F6}
+.ex-dli span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-dli b{font-weight:700}
+.ex-daylist .ex-none{grid-row:1/-1;align-self:center;padding:0 6px;text-align:left}
+@media (prefers-reduced-motion:reduce){.ex-cal .cell.ws-pick,.ex-root .ws-stag{animation:none}}
+/* 가운데 줄: 지출 달력 | 분류별 도넛 | 구매처별 막대 (높이 맞춤) */
+.ex-row2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:16px}
+.ex-row2>section{min-width:0}
+.ex-row2 .ex-calc{padding:16px}
+.ex-row2 .ex-cal{gap:5px}
+.ex-row2 .ex-cal .cell{height:60px;padding:6px 7px}
+.ex-row2 .ex-cal .cell .d,.ex-row2 .ex-cal .cell .v{font-size:11.5px}
+.ex-row2 .ex-cal .cell .stamp{width:32px;height:32px;font-size:8.5px}
+.ex-bh{display:flex;align-items:baseline;justify-content:space-between;padding:0 0 10px}
+.ex-bh h3{font-size:14.5px}.ex-bh>span{font-size:12px;color:var(--ex-faint)}
+.ex-chartc{display:flex;flex-direction:column;padding:16px}
+.ex-chartc .ex-none{margin:auto 0}
+.ex-donutw{position:relative;width:190px;height:190px;margin:4px auto 14px;flex:none}
+.ex-donut{display:block;width:100%;height:100%;overflow:visible}
+.ex-seg{cursor:pointer;transition:opacity .2s,stroke-width .2s;animation:exDraw .7s cubic-bezier(.32,.72,0,1) both}
+@keyframes exDraw{from{stroke-dasharray:0 999}}
+.ex-donut.hov .ex-seg{opacity:.28}
+.ex-donut .ex-seg.hl,.ex-donut .ex-seg.on{opacity:1;stroke-width:14}
+.ex-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:none;text-align:center}
+.ex-dc small{font-size:11.5px;font-weight:500;color:var(--ex-faint)}
+.ex-dc b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ex-choc)}
+.ex-dc b em{margin-left:2px;font-style:normal;font-size:12px;font-weight:700}
+.ex-dc span{font-size:11.5px;color:var(--ex-sub)}
+.ex-dc.cat small{font-weight:700}
+.ex-legl{flex:1;display:grid;grid-auto-rows:minmax(34px,50px);align-content:center;gap:2px;margin:0;padding:0;list-style:none}
+.ex-lrow{display:grid;grid-template-columns:8px 64px minmax(0,1fr) 34px 64px;gap:10px;align-items:center;width:100%;height:100%;min-height:30px;margin:0;padding:0 8px;border:1px solid transparent;border-radius:6px;background:none;font:inherit;font-size:13px;color:var(--ex-ink);text-align:left;cursor:pointer;transition:background-color .12s,border-color .12s}
+.ex-lrow:hover{background:#FAF8F6}
+.ex-lrow.on{background:var(--ex-brass-soft);border-color:#E7D6B5}
+.ex-ln{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.ex-lbar{display:block;height:6px;border-radius:3px;background:#F3F0ED;overflow:hidden}
+.ex-lbar i{display:block;height:100%;border-radius:3px;opacity:.85}
+.ex-lp{text-align:right;font-size:12px;color:var(--ex-faint)}
+.ex-lrow b{text-align:right;font-weight:700}
+.ex-hbars{flex:1;display:grid;grid-auto-rows:minmax(48px,68px);align-content:start;gap:2px;margin:0;padding:0;list-style:none}
+.ex-hbars>li{display:flex;align-items:center}
+.ex-hbmore{margin:6px 0 0;padding-left:32px;font-size:12px;color:var(--ex-faint)}
+.ex-hb{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px;align-items:center;width:100%;min-height:0;margin:0;padding:8px 8px 9px;border:1px solid transparent;border-radius:6px;background:none;font:inherit;font-size:13px;color:var(--ex-ink);text-align:left;cursor:pointer;transition:background-color .12s,border-color .12s}
+.ex-hb:hover{background:#FAF8F6}
+.ex-hb.on{background:var(--ex-brass-soft);border-color:#E7D6B5}
+.ex-hbn{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.ex-hbn em{flex:none;width:16px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--ex-faint);text-align:center}
+.ex-hb:first-child .ex-hbn em,li:first-child>.ex-hb .ex-hbn em{color:var(--ex-brass)}
+.ex-hbv{display:flex;align-items:baseline;gap:6px}.ex-hbv b{font-weight:700}.ex-hbv small{font-size:11.5px;color:var(--ex-faint)}
+.ex-hbt{grid-column:1/-1;display:block;height:8px;margin-left:24px;border-radius:2px;background:#F3F0ED;overflow:hidden}
+.ex-hbt i{display:block;height:100%;border-radius:2px;background:#CDBCA8;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
+.ex-hb:hover .ex-hbt i{background:#A47B55}
+.ex-vh .ex-legend{margin-left:auto}
+/* 맨 위: 합계·그래프 | 지출 등록 (1280px 넘을 때 나란히) */
+.ex-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
+.ex-top>.ex-hero{margin-bottom:0}
+@media(min-width:1281px){.ex-top{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch}.ex-top>.ex-hero{grid-column:1/3}
+ .ex-entry.in-side{display:flex;flex-direction:column}
+ .ex-entry.in-side .ex-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"date amt" "item item" "store cat" "go go";gap:10px 10px}
+ .ex-entry.in-side .ex-fl.date{grid-area:date}.ex-entry.in-side .ex-fl.item{grid-area:item}.ex-entry.in-side .ex-fl.amt{grid-area:amt}.ex-entry.in-side .ex-fl.store{grid-area:store}.ex-entry.in-side .ex-fl.cat{grid-area:cat}.ex-entry.in-side .ex-go{grid-area:go;height:40px}
+ .ex-entry.in-side .ex-fq{margin-top:auto}}
+@media(max-width:1280px) and (min-width:901px){.ex-row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cal cal" "cat store"}.ex-row2>.ex-calc{grid-area:cal}}
+@media(max-width:900px){.ex-row2{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}.ex-row2 .ex-calc,.ex-chartc{padding:12px}.ex-row2 .ex-cal{gap:4px}.ex-row2 .ex-cal .cell{height:52px;padding:5px}.ex-row2 .ex-cal .cell .stamp{width:26px;height:26px;font-size:7px}.ex-vh .ex-legend{margin-left:0}}
 /* 수정 팝업 */
 .ex-amt-in{position:relative;display:block}
 .ex-amt-in input{padding-right:28px!important;text-align:right;font-weight:700}
@@ -2424,7 +2527,7 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-catpick input:checked+span{border-color:var(--ex-choc);background:var(--ex-choc);color:#fff}
 .ex-catpick input:focus-visible+span{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ex-choc)}
 /* PC 좁은 폭 */
-@media(max-width:1280px) and (min-width:901px){.ex-grid,.ex-sk-cols{grid-template-columns:minmax(0,1fr) 256px}.ex-hero{grid-template-columns:268px minmax(0,1fr)}.ex-num{font-size:36px}
+@media(max-width:1280px) and (min-width:901px){.ex-grid,.ex-sk-cols{grid-template-columns:minmax(0,1fr) 300px}.ex-hero{grid-template-columns:268px minmax(0,1fr)}.ex-num{font-size:36px}
  .ex-lh{flex-wrap:wrap}.ex-lh-r{margin-left:0;width:100%}.ex-search{flex:1}.ex-search input{width:100%}
  .ex-fields{grid-template-columns:136px minmax(0,1fr) 124px 112px 120px auto}}
 /* ── 휴대폰 (900px 이하) ── */
@@ -2439,6 +2542,7 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
  .ex-grid{display:flex;flex-direction:column;gap:12px}
  .ex-main{display:contents}
  .ex-entry{order:1}.ex-side{order:2;position:static;display:flex;flex-direction:column;gap:8px}.ex-ledger{order:3}
+ .ex-calc{padding:12px 10px}.ex-cal .cell{height:52px}
  .ex-side,.ex-break,.ex-break ul{min-width:0;max-width:100%}
  .ex-break{padding:10px 0 10px 12px}
  .ex-bh{padding:0 12px 8px 0}.ex-bh h3{font-size:12.5px;color:var(--ex-sub)}
@@ -3761,7 +3865,7 @@ const close=focus=>{if(!cur)return;const {list,btn}=cur;cur=null;list.remove();b
 const pick=(sel,v)=>{if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));}};
 const open=(sel,btn)=>{if(cur&&cur.btn===btn)return close(true);close();const list=document.createElement('div');list.className='dd-list';list.setAttribute('role','listbox');
  list.innerHTML=[...sel.options].map((o,i)=>`<button type="button" class="dd-opt" role="option" data-i="${i}" aria-selected="${o.selected}">${o.dataset.dot?`<i class="dd-dot" style="background:${e(o.dataset.dot)}"></i>`:''}<span>${e(o.text)}</span>${o.selected?`<span class="dd-ck">${ic('check')}</span>`:''}</button>`).join('');
- document.body.appendChild(list);const r=btn.getBoundingClientRect(),h=list.offsetHeight,below=innerHeight-r.bottom,up=below<170&&r.top>below;
+ (sel.closest('dialog')||document.body).appendChild(list);const r=btn.getBoundingClientRect(),h=list.offsetHeight,below=innerHeight-r.bottom,up=below<170&&r.top>below;
  list.style.minWidth=r.width+'px';list.style.left=Math.min(r.left,innerWidth-list.offsetWidth-8)+'px';list.style.top=(up?Math.max(8,r.top-h-4):r.bottom+4)+'px';list.classList.toggle('up',up);
  btn.setAttribute('aria-expanded','true');cur={list,btn,sel};let act=sel.selectedIndex;const opts=[...list.querySelectorAll('.dd-opt')];const mark=()=>opts.forEach((o,i)=>o.classList.toggle('act',i===act));mark();opts[act]?.scrollIntoView({block:'nearest'});
  list.addEventListener('pointerdown',ev=>ev.preventDefault());
@@ -3780,7 +3884,7 @@ P.ddInit=root=>{if(!root||globalThis.matchMedia?.('(max-width:900px)').matches)r
 // 카톡에 쓰던 한 줄("11/30 멘토스 2봉지 17,400원 (쿠팡)")을 붙이면 칸이 채워지고, 여러 줄도 한 번에. 자주 산 물건은 눌러서 바로.
 // 위: 이달 합계 + 그래프(이번 달 누적 흐름 / 6개월 분류별) · 아래: 등록 · 날짜별 장부 · 오른쪽 분류·구매처.
 (function(){const P=window.Piano,e=P.escape,ic=P.icon;
-P.ex=P.ex||{month:null,data:null,filter:'',q:'',sort:'date',chart:'flow',form:null};
+P.ex=P.ex||{month:null,data:null,filter:'',q:'',sort:'date',chart:'flow',form:null,selDay:null};
 const CATS=['간식','교재·악보','문구','청소·위생','비품','기타'],CC={'간식':'#C7784E','교재·악보':'#6E5BA6','문구':'#3B6FD4','청소·위생':'#2E8A62','비품':'#B8893B','기타':'#A39B94'};
 const KEY=[['청소·위생',/물티슈|휴지|티슈|세제|소독|청소|걸레|쓰레기|봉투|비누|핸드워시|마스크|방향제|락스|수세미|고무장갑/],['간식',/멘토스|사탕|젤리|과자|초콜|쿠키|음료|주스|우유|간식|껌|비타민|캔디|아이스|빵|생수|커피|요구르트|요거트|마이쮸|하리보|츄파/],['교재·악보',/교재|악보|책|바이엘|체르니|하농|소나티네|부르크뮐러|교본|이론|피스|문제집/],['문구',/볼펜|펜|연필|지우개|스티커|파일|클리어|노트|공책|색연필|사인펜|가위|테이프|풀|A4|용지|도장|포스트잇|메모지|클립|칭찬|색종이|크레파스|자석/i],['비품',/의자|건반|조율|보면대|메트로놈|전구|건전지|배터리|멀티탭|조명|선반|수납|커버|매트|시계|거울|방석|가습기|선풍기|히터|카펫/]];
 const STORES=/(쿠팡|다이소|네이버|스마트스토어|이마트|홈플러스|롯데마트|코스트코|트레이더스|올리브영|편의점|GS25|CU|세븐일레븐|마켓컬리|컬리|11번가|G마켓|지마켓|옥션|알파문구|문구점|교보문고|알라딘|예스24|하나로마트|마트)/i;
@@ -3838,20 +3942,38 @@ P.exDrawChart=function(){const host=document.querySelector('#ex-root .ex-chart')
   const move=ev=>{const r=host.getBoundingClientRect(),i=Math.max(1,Math.min(n,Math.round((ev.clientX-r.left-L)/cw*(n-1))+1)),x=X(i);gd.setAttribute('x1',x);gd.setAttribute('x2',x);gd.setAttribute('opacity','1');hp.setAttribute('cx',x);hp.setAttribute('cy',Y(pc[i]));hp.setAttribute('opacity','1');
    const has=i<=upto;hc.setAttribute('opacity',has?'1':'0');if(has){hc.setAttribute('cx',x);hc.setAttribute('cy',Y(cum[i]));}const dt=m+'-'+String(i).padStart(2,'0');
    tip(host,`<p class="ex-tt">${mNum(m)}월 ${i}일 ${wd(dt)}요일</p>${has?`<p><span><i class="ex-dot cur"></i>이번 달 누적</span><b>${won(cum[i])}원</b></p>${daily[i]?`<p><span>이날 쓴 돈</span><b>${won(daily[i])}원</b></p>`:''}`:''}<p><span><i class="ex-dot prev"></i>${mNum(addM(m,-1))}월 같은 날</span><b>${won(pc[i])}원</b></p>`,x,Math.min(has?Y(cum[i]):Y(pc[i]),Y(pc[i])));};
-  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>tipOff(host));
- }else{const ms=d.months,max=nice(Math.max(...ms.map(x=>x.total),1)),avg=ms.filter(x=>x.total).reduce((n,x,_i,a)=>n+x.total/a.length,0),slot=cw/ms.length,bw=Math.min(34,slot*.46),Y=v=>T+ch-v/max*ch;
+  const at=i=>move({clientX:host.getBoundingClientRect().left+L+(i-1)/(n-1)*cw});P.exChartAt=i=>{if(i)at(i);else tipOff(host);};
+  hit.addEventListener('pointermove',ev=>{move(ev);const r=host.getBoundingClientRect();P.exLink?.(Math.max(1,Math.min(n,Math.round((ev.clientX-r.left-L)/cw*(n-1))+1)));});hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{tipOff(host);P.exLink?.(null);});
+ }else{P.exChartAt=null;const ms=d.months,max=nice(Math.max(...ms.map(x=>x.total),1)),avg=ms.filter(x=>x.total).reduce((n,x,_i,a)=>n+x.total/a.length,0),slot=cw/ms.length,bw=Math.min(34,slot*.46),Y=v=>T+ch-v/max*ch;
   const bars=ms.map((mo,i)=>{const cx=L+slot*i+slot/2;let y=T+ch,segs='';CATS.forEach(c=>{const v=mo.cats?.[c]||0;if(!v)return;const h=v/max*ch;y-=h;segs+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" fill="${CC[c]}"/>`;});
    const on=mo.month===P.ex.month;return `<g class="ex-col${on?' on':''}" data-ex-goto="${mo.month}" data-i="${i}"><rect x="${(L+slot*i).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${ch+B}" class="ex-colhit"/><g class="ex-stackbar">${segs||`<rect x="${(cx-bw/2).toFixed(1)}" y="${T+ch-1}" width="${bw.toFixed(1)}" height="1" fill="#D9CFC4"/>`}</g><text x="${cx}" y="${Math.max(T+9,Y(mo.total)-6)}" class="ex-vl">${mo.total?man(mo.total):''}</text><text x="${cx}" y="${H-6}" class="ex-xl${on?' on':''}">${mNum(mo.month)}월</text></g>`;}).join('');
   host.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid(max)}${avg?`<line x1="${L}" x2="${W-R}" y1="${Y(avg)}" y2="${Y(avg)}" class="ex-avg"/>`:''}${bars}</svg>${avg?`<span class="ex-avgl" style="top:${Y(avg)-9}px">평균 ${man(avg)}</span>`:''}`;
   host.querySelectorAll('.ex-col').forEach(g=>{const i=+g.dataset.i,mo=ms[i];const show=()=>{host.querySelectorAll('.ex-col.hover').forEach(n=>n.classList.remove('hover'));g.classList.add('hover');const rows=CATS.filter(c=>mo.cats?.[c]).sort((a,b)=>mo.cats[b]-mo.cats[a]).map(c=>`<p><span>${dot(c)}${c}</span><b>${won(mo.cats[c])}원</b></p>`).join('');tip(host,`<p class="ex-tt">${mLabel(mo.month)} · ${mo.count}건</p><p class="ex-tsum"><span>합계</span><b>${won(mo.total)}원</b></p>${rows}`,L+slot*i+slot/2,Y(mo.total));};g.addEventListener('pointerenter',show);g.addEventListener('pointerleave',()=>tipOff(host));});}
 };
+// ── 지출 달력: 가계부 홈의 지출 달력 방식 그대로(색만 학원 테마) ──
+const calHtml=()=>{const d=P.ex.data,m=P.ex.month,y=+m.slice(0,4),mo=+m.slice(5,7),n=dim(m),first=new Date(Date.UTC(y,mo-1,1)).getUTCDay(),today=P.data.date,thisMonth=ymOf(today)===m,elapsed=thisMonth?+today.slice(8,10):(m<ymOf(today)?n:0);
+ const day=new Map();d.items.forEach(x=>{const k=+x.date.slice(8,10);day.set(k,(day.get(k)||0)+x.amount);});
+ const vals=[...day.values()].filter(v=>v>0).sort((a,b)=>a-b),q=k=>vals.length?vals[Math.min(vals.length-1,Math.floor(vals.length*k))]:0,cuts=[q(.2),q(.4),q(.6),q(.8)],bin=v=>v<=0?0:1+cuts.filter(c=>v>c).length;
+ let h=WD.split('').map((w,i)=>`<div class="dow${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('');for(let i=0;i<first;i++)h+='<div class="cell blank"></div>';
+ for(let k=1;k<=n;k++){const v=day.get(k)||0,b=bin(v),fut=k>elapsed,w=(first+k-1)%7,dt=m+'-'+String(k).padStart(2,'0');
+  h+=`<button type="button" class="cell${dt===today?' today':''}${fut?' future':''}${b>=4?' hot':''}${w===0||w===6?' wknd':''}${P.ex.selDay===k?' sel':''}" data-ex-day="${k}"${b?` style="background:var(--s${b})"`:''} aria-label="${mo}월 ${k}일 지출 ${won(v)}원"><span class="d">${k}</span>${v?`<span class="v">${man(v)}</span>`:!fut&&d.items.length?'<span class="zero"><i class="stamp">무지출</i></span>':''}</button>`;}
+ return h;};
+const dliHtml=x=>`<button type="button" class="ex-dli" data-ex-open="${e(x.id)}"><i class="ex-dot" style="background:${CC[x.category]||CC['기타']}"></i><span>${e(x.item)}</span><b>${won(x.amount)}</b></button>`;
+const dayHtml=k=>{const m=P.ex.month,dt=m+'-'+String(k).padStart(2,'0'),list=P.ex.data.items.filter(x=>x.date===dt),more=list.length-3;
+ return `<div class="ex-dayh"><b>${mNum(m)}월 ${k}일 (${wd(dt)})</b><span>지출 <b>${won(sumOf(list))}</b>원<button type="button" class="btn ex-dayadd" data-ex-dayadd="${dt}">${ic('plus')}추가</button></span></div><div class="ex-daylist">${list.slice(0,more>0?2:3).map(dliHtml).join('')||'<p class="ex-none">이날은 지출이 없어요.</p>'}${more>0?`<button type="button" class="ex-dmore" data-ex-daymore="${dt}">${list.length-2}건 더 보기${ic('chevron')}</button>`:''}</div>`;};
+P.exDayMore=dt=>{const list=P.ex.data.items.filter(x=>x.date===dt);P.modal(`${mNum(dt)}월 ${+dt.slice(8,10)}일 (${wd(dt)}) 지출`,`<div class="ex-daypop"><p class="ex-dp-sum">${list.length}건 · <b>${won(sumOf(list))}</b>원</p><div class="ex-daylist all">${list.map(dliHtml).join('')}</div></div>`,'view');};
+P.exShowDay=(k,anim)=>{P.ex.selDay=k;const cal=document.querySelector('#ex-root .ex-cal');if(!cal)return;cal.querySelectorAll('.cell[data-ex-day]').forEach(c=>c.classList.toggle('sel',+c.dataset.exDay===k));
+ const box=document.querySelector('#ex-root .ex-dayview');if(box)box.innerHTML=dayHtml(k);
+ if(anim){const c=cal.querySelector(`.cell[data-ex-day="${k}"]`);if(c){c.classList.remove('ws-pick');void c.offsetWidth;c.classList.add('ws-pick');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('ws-pick'),600);}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>[...(box?.querySelectorAll('.ex-daylist>*')||[])].forEach((el,i)=>{el.style.animationDelay=Math.min(i,10)*90+'ms';el.classList.add('ws-stag');setTimeout(()=>{el.classList.remove('ws-stag');el.style.animationDelay='';},2000);}));}};
+P.exLink=k=>document.querySelectorAll('#ex-root .ex-cal .cell[data-ex-day]').forEach(c=>c.classList.toggle('link',+c.dataset.exDay===k));
 const legend=()=>P.ex.chart==='flow'?`<span><i class="ex-lg cur"></i>${mNum(P.ex.month)}월 누적</span><span><i class="ex-lg prev"></i>${mNum(addM(P.ex.month,-1))}월</span>`:`<span><i class="ex-lg avg"></i>6개월 평균</span>`;
 // ── 등록: 날짜 · 내용 · 금액 · 구매처(선택) · 분류(내용을 보고 미리 골라 둠) ──
 // 숨은 도움: 내용 칸에 카톡 한 줄("11/30 멘토스 2봉지 17,400원 (쿠팡)")을 붙이면 날짜·금액·구매처 칸이 채워져요.
 const blank=()=>({date:defDate(),item:'',amount:'',store:'',category:'기타',catSet:0,bad:[],err:''});
 const form=()=>P.ex.form||(P.ex.form=blank());
 const entryHtml=()=>{const f=form(),fq=(P.ex.data?.frequent||[]).slice(0,6),st=P.ex.data?.stores||[],B=k=>f.bad.includes(k)?' bad':'';
- return `<section class="ex-entry"><form class="ex-new" data-ex-new novalidate><h3>지출 등록</h3>
+ return `<section class="ex-entry in-side"><form class="ex-new" data-ex-new novalidate><h3>지출 등록</h3>
  <div class="ex-fields"><label class="ex-fl date${B('date')}"><span>날짜</span><input type="date" name="date" value="${e(f.date)}"></label>
  <label class="ex-fl item${B('item')}"><span>내용</span><input name="item" value="${e(f.item)}" placeholder="예: 멘토스 2봉지" maxlength="80" autocomplete="off"></label>
  <label class="ex-fl amt${B('amount')}"><span>금액</span><span class="ex-amt-in"><input name="amount" value="${f.amount?won(f.amount):''}" placeholder="0" inputmode="numeric" autocomplete="off" data-ex-money><em>원</em></span></label>
@@ -3871,14 +3993,20 @@ P.exRender=function(){const root=document.getElementById('ex-root'),d=P.ex.data;
  const hero=`<section class="ex-hero"><div class="ex-sum">${nav}<p class="ex-k">${thisMonth?'이번 달':mNum(P.ex.month)+'월'} 물품 지출</p><p class="ex-total"><span class="ex-num">${won(total)}</span><span class="ex-won">원</span></p>${delta}
   <dl class="ex-stats"><div><dt>건수</dt><dd>${items.length}<small>건</small></dd></div><div><dt>하루 평균</dt><dd>${won(Math.round(total/Math.max(1,days)))}<small>원</small></dd></div><div><dt>가장 큰 지출</dt><dd title="${big?e(big.item):''}">${big?won(big.amount):'–'}<small>${big?'원':''}</small></dd></div></dl></div>
   <div class="ex-viz"><div class="ex-vh"><div class="seg-tabs ex-ctab" role="group" aria-label="그래프"><button type="button" class="seg-tab${P.ex.chart==='flow'?' active':''}" data-ex-chart="flow" aria-pressed="${P.ex.chart==='flow'}">이번 달 흐름</button><button type="button" class="seg-tab${P.ex.chart==='months'?' active':''}" data-ex-chart="months" aria-pressed="${P.ex.chart==='months'}">6개월 비교</button></div><div class="ex-legend">${legend()}</div></div><div class="ex-chart"></div></div></section>`;
- const brk=(title,list,pre,unit)=>`<section class="ex-break"><div class="ex-bh"><h3>${title}</h3><span>${list.length?list.length+unit:''}</span></div>${list.length?`<ul>${list.map(([k,v])=>{const f=pre+k,on=P.ex.filter===f,c=pre?'':CC[k]||CC['기타'];return `<li><button type="button" class="ex-brow${on?' on':''}" data-ex-filter="${e(f)}" aria-pressed="${on}"><span class="ex-bn">${c?dot(k):''}${e(k)}</span><span class="ex-bp">${Math.round(v/total*100)}%</span><span class="ex-bv">${won(v)}</span><span class="ex-bt"><i style="width:${Math.max(2,v/list[0][1]*100)}%;${c?`background:${c}`:''}"></i></span></button></li>`;}).join('')}</ul>`:'<p class="ex-none">아직 없어요.</p>'}</section>`;
- const side=`<aside class="ex-side">${brk('분류별',cats,'','개')}${brk('구매처별',stores,'@','곳')}</aside>`;
+ const donut=()=>{const R=52,C=64,L=2*Math.PI*R,gap=cats.length>1?5:0;let acc=0;const seg=cats.map(([k,v],i)=>{const len=Math.max(0,v/total*L-gap),off=-acc;acc+=v/total*L;return `<circle class="ex-seg${P.ex.filter===k?' on':''}" data-ex-filter="${e(k)}" data-i="${i}" cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${CC[k]||CC['기타']}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${(L-len).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" style="--len:${len.toFixed(2)}"/>`;}).join('');
+   return `<svg viewBox="0 0 128 128" class="ex-donut" aria-hidden="true"><circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#F3F0ED" stroke-width="11"/><g transform="rotate(-90 64 64)">${seg}</g></svg>`;};
+ const catCard=`<section class="ex-chartc ex-catc"><div class="ex-bh"><h3>분류별</h3><span>${cats.length?cats.length+'개':''}</span></div>${cats.length?`<div class="ex-donutw">${donut()}<div class="ex-dc" data-total="${won(total)}"><small>${mNum(P.ex.month)}월 합계</small><b>${won(total)}<em>원</em></b><span>${cats.length}개 분류</span></div></div><ul class="ex-legl">${cats.map(([k,v],i)=>`<li><button type="button" class="ex-lrow${P.ex.filter===k?' on':''}" data-ex-filter="${e(k)}" data-i="${i}" aria-pressed="${P.ex.filter===k}"><i class="ex-dot" style="background:${CC[k]||CC['기타']}"></i><span class="ex-ln">${e(k)}</span><span class="ex-lbar"><i style="width:${Math.max(3,v/cats[0][1]*100)}%;background:${CC[k]||CC['기타']}"></i></span><span class="ex-lp">${Math.round(v/total*100)}%</span><b>${won(v)}</b></button></li>`).join('')}</ul>`:'<p class="ex-none">아직 없어요.</p>'}</section>`;
+ const smax=stores.length?stores[0][1]:1;
+ const storeCard=`<section class="ex-chartc ex-storec"><div class="ex-bh"><h3>구매처별</h3><span>${stores.length?stores.length+'곳':''}</span></div>${stores.length?`<ul class="ex-hbars">${stores.slice(0,7).map(([k,v],i)=>`<li><button type="button" class="ex-hb${P.ex.filter==='@'+k?' on':''}" data-ex-filter="@${e(k)}" aria-pressed="${P.ex.filter==='@'+k}"><span class="ex-hbn"><em>${i+1}</em>${e(k)}</span><span class="ex-hbv"><b>${won(v)}</b><small>${Math.round(v/total*100)}%</small></span><span class="ex-hbt"><i style="width:${Math.max(3,v/smax*100)}%"></i></span></button></li>`).join('')}</ul>${stores.length>7?`<p class="ex-hbmore">외 ${stores.length-7}곳 · ${won(stores.slice(7).reduce((n,x)=>n+x[1],0))}원</p>`:''}`:'<p class="ex-none">구매처를 적으면 여기에 모여요.</p>'}</section>`;
+ const calCard=`<section class="ex-calc"><div class="ex-bh"><h3>${mNum(P.ex.month)}월 지출 달력</h3><span class="ex-scale">적음<i style="background:var(--ex-cell)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i>많음</span></div><div class="ex-cal">${calHtml()}</div><div class="ex-dayview"></div></section>`;
+ const row2=`<div class="ex-row2">${calCard}${catCard}${storeCard}</div>`;
  const fl=P.ex.filter?`<button type="button" class="ex-chip" data-ex-filter="${e(P.ex.filter)}"><span>${P.ex.filter.startsWith('@')?'구매처':'분류'}</span>${e(P.ex.filter.replace(/^@/,''))}<i aria-hidden="true">${ic('close')}</i></button>`:'';
  const list=`<section class="ex-ledger"><div class="ex-lh"><h3>지출 내역 <span class="ex-count">${countHtml()}</span></h3>${fl}<div class="ex-lh-r"><div class="seg-tabs ex-sort" role="group" aria-label="정렬"><button type="button" class="seg-tab${P.ex.sort==='date'?' active':''}" data-ex-sort="date" aria-pressed="${P.ex.sort==='date'}">날짜순</button><button type="button" class="seg-tab${P.ex.sort==='amount'?' active':''}" data-ex-sort="amount" aria-pressed="${P.ex.sort==='amount'}">금액순</button></div><label class="ex-search">${ic('search')}<input type="search" data-ex-q value="${e(P.ex.q)}" placeholder="품목·구매처 찾기" aria-label="품목·구매처 찾기"></label><button type="button" class="btn ex-csv" data-ex-csv title="이 달 내역을 엑셀(CSV)로 받기">${ic('doc')}<span>엑셀로 받기</span></button></div></div>
-  ${items.length?`<div class="ex-list">${ledger()}</div><div class="ex-foot"><span class="ex-count">${countHtml()}</span><span>합계<b class="ex-foot-sum">${won(sumOf(shown()))}</b>원</span></div>`:`<div class="ex-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8h32v48l-6-4-5 4-5-4-5 4-5-4-6 4z"/><path d="M24 22h16M24 30h16M24 38h9"/></svg><b>${thisMonth?'이번 달':mLabel(P.ex.month)} 지출이 아직 없어요</b><span>위 칸에 카톡에 쓰던 그대로 한 줄 붙여 넣으면 돼요.</span></div>`}</section>`;
- root.innerHTML=`${hero}<div class="ex-grid"><div class="ex-main">${entryHtml()}${list}</div>${side}</div>`;P.ddInit?.(root);P.exDrawChart();};
+  ${items.length?`<div class="ex-list">${ledger()}</div><div class="ex-foot"><span class="ex-count">${countHtml()}</span><span>합계<b class="ex-foot-sum">${won(sumOf(shown()))}</b>원</span></div>`:`<div class="ex-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8h32v48l-6-4-5 4-5-4-5 4-5-4-6 4z"/><path d="M24 22h16M24 30h16M24 38h9"/></svg><b>${thisMonth?'이번 달':mLabel(P.ex.month)} 지출이 아직 없어요</b><span>위 지출 등록 칸에 적어 주세요.</span></div>`}</section>`;
+ root.innerHTML=`<div class="ex-top">${hero}${entryHtml()}</div>${row2}${list}`;P.ddInit?.(root);P.exDrawChart();{const thisM=P.ex.month===ymOf(P.data.date),n=dim(P.ex.month);if(!P.ex.selDay||P.ex.selDay>n)P.ex.selDay=thisM?+P.data.date.slice(8,10):n;P.exShowDay(P.ex.selDay,false);}};
 const box=()=>document.querySelector('#ex-root .ex-new'),F=(fm,n)=>fm?fm.querySelector('[name="'+n+'"]'):null;
 const paintEntry=()=>{const b=box()?.closest('.ex-entry');if(b){b.outerHTML=entryHtml();P.ddInit?.(box()?.closest('.ex-entry'));}};
+P.exOpenEntry=date=>{const fm=box();if(!fm)return;if(date){F(fm,'date').value=date;form().date=date;}fm.closest('.ex-entry').scrollIntoView({block:'nearest',behavior:'smooth'});F(fm,'item')?.focus({preventScroll:true});};
 const readForm=fm=>{const f=form(),g=n=>F(fm,n)?.value??'';f.date=g('date');f.item=g('item');f.amount=g('amount').replace(/[^\d]/g,'');f.store=g('store');f.category=g('category')||'기타';return f;};
 const setCat=(fm,c)=>{const f=form();f.category=c;const s=F(fm,'category');if(s)s.value=c;const d=fm.querySelector('.ex-sel .ex-dot');if(d)d.style.background=CC[c]||CC['기타'];const bt=fm.querySelector('.ex-sel .dd-btn>span');if(bt)bt.textContent=c;};
 P.exSubmit=async function(fm){const f=readForm(fm);f.bad=[];if(!isDate(f.date))f.bad.push('date');if(!f.item.trim())f.bad.push('item');if(!(+f.amount>0))f.bad.push('amount');
@@ -3894,18 +4022,22 @@ const refreshList=()=>{const l=document.querySelector('#ex-root .ex-list');if(l)
 document.addEventListener('click',ev=>{const t=ev.target;
  const ed=t.closest('[data-ex-open]');if(ed){const x=P.ex.data?.items.find(i=>i.id===ed.dataset.exOpen);if(x)P.modal('지출 수정',P.exForm(x));return;}
  const dl=t.closest('[data-ex-delete]');if(dl){const x=P.ex.data?.items.find(i=>i.id===dl.dataset.exDelete);if(!x)return;P.confirmDelete(`${e(x.item)} · ${won(x.amount)}원을 삭제할까요?`,'지운 지출은 목록과 합계에서 빠져요.',async()=>{await P.api('expenses.delete',{id:x.id,version:x.version},crypto.randomUUID());P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('삭제 완료','done');P.loadExpenses();});return;}
- if(!t.closest('#ex-root'))return;
  const fq=t.closest('[data-ex-fq]');if(fq){const x=P.ex.data.frequent[+fq.dataset.exFq],fm=box();if(x&&fm){const f=form();Object.assign(f,{item:[x.item,x.qty].filter(Boolean).join(' '),amount:String(x.amount||''),store:x.store||'',catSet:1,bad:[],err:''});F(fm,'item').value=f.item;F(fm,'amount').value=f.amount?won(f.amount):'';F(fm,'store').value=f.store;setCat(fm,x.category||P.exGuess(x.item));fm.querySelectorAll('.ex-fl.bad').forEach(n=>n.classList.remove('bad'));fm.querySelector('.ex-err').textContent='';const a=F(fm,'amount');a.focus();a.select();}return;}
+ const oe=t.closest('[data-ex-entry]');if(oe){P.exOpenEntry(oe.dataset.exEntry||'');return;}
+ const da=t.closest('[data-ex-dayadd]');if(da){P.exOpenEntry(da.dataset.exDayadd);return;}
+ const dm=t.closest('[data-ex-daymore]');if(dm){P.exDayMore(dm.dataset.exDaymore);return;}
+ if(!t.closest('#ex-root'))return;
+ const cd=t.closest('#ex-root .ex-cal .cell[data-ex-day]');if(cd){P.exShowDay(+cd.dataset.exDay,true);return;}
  const ct=t.closest('[data-ex-chart]');if(ct){P.ex.chart=ct.dataset.exChart;document.querySelectorAll('#ex-root [data-ex-chart]').forEach(b=>{const on=b===ct;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});const lg=document.querySelector('#ex-root .ex-legend');if(lg)lg.innerHTML=legend();P.exDrawChart();return;}
- const mo=t.closest('[data-ex-month]');if(mo){const n=+mo.dataset.exMonth;P.ex.month=n?addM(P.ex.month,n):ymOf(P.data.date);P.ex.filter='';P.loadExpenses();return;}
- const go=t.closest('[data-ex-goto]');if(go){if(go.dataset.exGoto!==P.ex.month){P.ex.month=go.dataset.exGoto;P.ex.filter='';P.loadExpenses();}return;}
+ const mo=t.closest('[data-ex-month]');if(mo){const n=+mo.dataset.exMonth;P.ex.month=n?addM(P.ex.month,n):ymOf(P.data.date);P.ex.filter='';P.ex.selDay=null;P.loadExpenses();return;}
+ const go=t.closest('[data-ex-goto]');if(go){if(go.dataset.exGoto!==P.ex.month){P.ex.month=go.dataset.exGoto;P.ex.filter='';P.ex.selDay=null;P.loadExpenses();}return;}
  const so=t.closest('[data-ex-sort]');if(so){P.ex.sort=so.dataset.exSort;document.querySelectorAll('#ex-root [data-ex-sort]').forEach(b=>{const on=b===so;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});refreshList();return;}
  const fi=t.closest('[data-ex-filter]');if(fi){const f=fi.dataset.exFilter;P.ex.filter=P.ex.filter===f?'':f;P.exRender();return;}
  if(t.closest('[data-ex-csv]'))return P.exCsv();
 });
 document.addEventListener('input',ev=>{const t=ev.target;
  if(t.matches?.('[data-ex-money]')){const p=t.value.length-t.selectionStart,n=t.value.replace(/[^\d]/g,'');t.value=n?won(n):'';const c=Math.max(0,t.value.length-p);t.setSelectionRange(c,c);return;}
- const fm=t.closest?.('#ex-root .ex-new');
+ const fm=t.closest?.('.ex-new');
  if(fm){const f=form();
   if(t.name==='item'&&/(\d[\d,]*\s*원|^\s*\d{1,2}\s*[/.월]\s*\d{1,2}|[(（][^)）]+[)）]\s*$)/.test(t.value)){const x=P.exParse(t.value);if(x&&(x.amount||x.store)){t.value=[x.item,x.qty].filter(Boolean).join(' ');if(x.amount)F(fm,'amount').value=won(x.amount);if(x.store)F(fm,'store').value=x.store;if(isDate(x.date))F(fm,'date').value=x.date;F(fm,'amount').closest('.ex-fl')?.classList.remove('bad');f.bad=f.bad.filter(b=>b!=='amount');}}
   readForm(fm);if(t.name==='category')f.catSet=1;
@@ -3918,6 +4050,14 @@ document.addEventListener('submit',ev=>{const nf=ev.target.closest?.('form[data-
  const p={id:x.id,version:x.version,date:v('date'),item:v('item'),qty:v('qty'),store:v('store'),category:v('category')||'기타',memo:v('memo'),amount:+v('amount').replace(/[^\d]/g,'')},er=f.querySelector('.form-error');
  if(!p.item||!(p.amount>0)||!isDate(p.date)){er.textContent='! 날짜·품목·금액을 확인해 주세요.';return;}
  const btn=f.querySelector('[type=submit]'),done=P.btnBusy?P.btnBusy(btn,'저장 중'):()=>{};P.api('expenses.save',p,crypto.randomUUID()).then(()=>{done();P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('저장 완료','done');P.loadExpenses();}).catch(err=>{done();er.textContent='! '+err.message;});},true);
+document.addEventListener('pointerover',ev=>{const c=ev.target.closest?.('#ex-root .ex-cal .cell[data-ex-day]');if(c&&P.exChartAt)P.exChartAt(+c.dataset.exDay);});
+document.addEventListener('pointerout',ev=>{const c=ev.target.closest?.('#ex-root .ex-cal .cell[data-ex-day]');if(c&&!c.contains(ev.relatedTarget)&&P.exChartAt)P.exChartAt(null);});
+const dcSet=i=>{const dc=document.querySelector('#ex-root .ex-dc');if(!dc)return;const d=P.ex.data;const m={};d.items.forEach(x=>{m[x.category]=(m[x.category]||0)+x.amount;});const cats=Object.entries(m).sort((a,b)=>b[1]-a[1]),tot=sumOf(d.items);
+ document.querySelectorAll('#ex-root .ex-seg').forEach(c=>c.classList.toggle('hl',i!=null&&+c.dataset.i===i));document.querySelector('#ex-root .ex-donut')?.classList.toggle('hov',i!=null);
+ if(i==null||!cats[i]){dc.innerHTML=`<small>${mNum(P.ex.month)}월 합계</small><b>${won(tot)}<em>원</em></b><span>${cats.length}개 분류</span>`;dc.classList.remove('cat');return;}
+ const [k,v]=cats[i];dc.innerHTML=`<small style="color:${CC[k]||CC['기타']}">${e(k)}</small><b>${won(v)}<em>원</em></b><span>${Math.round(v/tot*100)}%</span>`;dc.classList.add('cat');};
+document.addEventListener('pointerover',ev=>{const t=ev.target.closest?.('#ex-root .ex-seg,#ex-root .ex-lrow');if(t)dcSet(+t.dataset.i);});
+document.addEventListener('pointerout',ev=>{const t=ev.target.closest?.('#ex-root .ex-seg,#ex-root .ex-lrow');if(t&&!ev.relatedTarget?.closest?.('#ex-root .ex-seg,#ex-root .ex-lrow'))dcSet(null);});
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const h=document.querySelector('#ex-root .ex-chart');if(h&&+h.dataset.w!==Math.max(240,h.clientWidth))P.exDrawChart();},120);});
 })();
 </script>
