@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202611301705">
+  <meta name="app-build" content="202611301708">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2227,12 +2227,21 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-link{display:inline-flex;align-items:center;gap:4px;height:28px;min-height:0;padding:0 8px;border:0;border-radius:8px;background:none;font-size:12.5px;font-weight:500;color:var(--ex-sub);cursor:pointer}
 .ex-link:hover{background:#F6F3F0;color:var(--ex-ink)}
 .ex-link .icon{width:13px;height:13px}
-/* 뼈대 로딩 (0.3초 뒤) */
-.ex-skel{display:grid;gap:16px;opacity:0;animation:rShow .2s ease-out .3s forwards}
-.ex-skel .r-run{width:100%}
-.ex-skel i{display:block;border-radius:12px;background:#F1EEEA}
-.ex-sk-hero{height:236px}.ex-sk-cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.ex-sk-cols>div{display:grid;gap:8px}
-.ex-sk-in{height:120px}.ex-sk-row{height:46px;border-radius:8px!important}.ex-sk-side{height:320px}
+/* 뼈대 로딩 (0.3초 뒤) — 지금 배치와 같은 모양, 흐르는 선은 맨 위 하나 */
+.ex-skel{opacity:0;animation:rShow .2s ease-out .3s forwards}
+.ex-skel .r-run{width:100%;margin-bottom:12px}
+.sk-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:18px;border:1px solid var(--ex-line);border-radius:12px;background:#fff}
+.sk-card i{display:block;height:12px;border-radius:6px;background:#F2EFEB}
+.sk-card i.big{height:34px;border-radius:8px}
+.sk-card i.fld{height:40px;border-radius:12px}
+.sk-card i.blk{flex:1;min-height:60px;border-radius:8px}
+.sk-card i.row{height:46px;border-radius:8px}
+.sk-card i.ring{width:150px;height:150px;margin:4px auto;border-radius:50%;background:none;box-shadow:inset 0 0 0 20px #F2EFEB}
+.sk-card.hero,.sk-card.ent{min-height:300px}
+.sk-card.r2{height:480px}
+.sk-card.led{min-height:240px}
+@media(min-width:1281px){.ex-top>.sk-card.hero{grid-column:1/3}}
+@media(max-width:900px){.sk-card.r2{height:320px}.sk-card.hero{min-height:260px}.sk-card.ent{min-height:240px}}
 /* ── 위: 합계 + 그래프 ── */
 .ex-hero{display:grid;grid-template-columns:300px minmax(0,1fr);margin-bottom:16px;overflow:visible}
 .ex-sum{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:16px 22px 18px;border-right:1px solid var(--ex-hair)}
@@ -2537,7 +2546,7 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
 .ex-catpick input:checked+span{border-color:var(--ex-choc);background:var(--ex-choc);color:#fff}
 .ex-catpick input:focus-visible+span{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ex-choc)}
 /* PC 좁은 폭 */
-@media(max-width:1280px) and (min-width:901px){.ex-grid,.ex-sk-cols{grid-template-columns:minmax(0,1fr) 300px}.ex-hero{grid-template-columns:268px minmax(0,1fr)}.ex-num{font-size:36px}
+@media(max-width:1280px) and (min-width:901px){.ex-grid{grid-template-columns:minmax(0,1fr) 300px}.ex-hero{grid-template-columns:268px minmax(0,1fr)}.ex-num{font-size:36px}
  .ex-lh{flex-wrap:wrap}.ex-lh-r{margin-left:0;width:100%}.ex-search{flex:1}.ex-search input{width:100%}
  .ex-fields{grid-template-columns:136px minmax(0,1fr) 124px 112px 120px auto}}
 /* ── 휴대폰 (900px 이하) ── */
@@ -2575,7 +2584,6 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
  .ex-row{grid-template-columns:54px minmax(0,1fr) auto;gap:10px;padding:10px 2px}
  .ex-tag{width:54px;font-size:11px}
  .ex-row .ex-c-go,.ex-row::before{display:none}
- .ex-skel .ex-sk-cols{grid-template-columns:1fr}.ex-sk-side{display:none!important}
 }
 </style>
 
@@ -3919,11 +3927,12 @@ P.exParse=function(line){let s=String(line||'').replace(/^[\s\-•·*]+/,'').tri
  if(!x.store&&(m=s.match(STORES))){x.store=m[1];s=s.replace(m[0],' ');}
  x.item=s.replace(/\s+/g,' ').replace(/^[\s,/:\-]+|[\s,/:\-]+$/g,'').trim();x.category=P.exGuess(x.item+' '+x.store);return x;};
 // 첫 로딩: 실제 모양을 닮은 뼈대 + 흐르는 선 (0.3초 뒤에 보임)
-const skel=()=>`<div class="ex-skel" aria-label="지출 기록을 불러오는 중"><span class="r-run"></span><i class="ex-sk-hero"></i><div class="ex-sk-cols"><div><i class="ex-sk-in"></i><i class="ex-sk-row"></i><i class="ex-sk-row"></i><i class="ex-sk-row"></i></div><i class="ex-sk-side"></i></div></div>`;
+const skel=()=>{const card=(cls,inner)=>`<div class="sk-card ${cls}">${inner}</div>`,b=(w,c='')=>`<i class="${c}" style="width:${w}%"></i>`;
+ return `<div class="ex-skel" aria-label="지출 기록을 불러오는 중"><span class="r-run"></span><div class="ex-top">${card('hero',b(28)+b(46,'big')+b(36)+'<i class="blk"></i>')}${card('ent',b(30)+'<i class="fld"></i><i class="fld"></i><i class="fld"></i><i class="fld"></i>')}</div><div class="ex-row2">${card('r2',b(36)+'<i class="blk"></i>'+b(60))}${card('r2',b(30)+'<i class="ring"></i><i class="blk"></i>')}${card('r2',b(30)+'<i class="blk"></i>')}</div>${card('led',b(14)+'<i class="row"></i><i class="row"></i><i class="row"></i>')}</div>`;};
 P.expensesPage=function(){if(!P.ex.month){let pm=null;try{pm=new URLSearchParams(location.search).get('exm');}catch(_e){}P.ex.month=pm==='prev'?addM(ymOf(P.data.date),-1):ymOf(P.data.date);}return `<div id="ex-root" class="ex-root">${skel()}</div>`;};
 // 달 넘기기: 본 달은 기억해 두고 바로 보여 주고(뒤에서 새로 받아 바뀐 게 있을 때만 다시 그림), 앞뒤 달은 미리 받아 둬요.
 P.ex.cache=P.ex.cache||{};
-const exBusy=on=>{const r=document.getElementById('ex-root');if(!r)return;clearTimeout(P.ex._busyT);if(!on){r.classList.remove('ex-busy');return;}const lab=r.querySelector('.ex-month strong');if(lab)lab.textContent=mLabel(P.ex.month);P.ex._busyT=setTimeout(()=>r.classList.add('ex-busy'),300);};
+const exBusy=on=>{const r=document.getElementById('ex-root');if(!r)return;if(on&&r.querySelector('.ex-skel'))return;clearTimeout(P.ex._busyT);if(!on){r.classList.remove('ex-busy');return;}const lab=r.querySelector('.ex-month strong');if(lab)lab.textContent=mLabel(P.ex.month);P.ex._busyT=setTimeout(()=>r.classList.add('ex-busy'),300);};
 const exFetch=month=>P.ex.cache['_p'+month]||(P.ex.cache['_p'+month]=P.api('expenses.list',{month}).then(r=>{P.ex.cache[r.month]=r;return r;}).finally(()=>{delete P.ex.cache['_p'+month];}));
 P.exClearCache=()=>{P.ex.cache={};};
 P.loadExpenses=async function(){if(!P.ex.month)P.ex.month=ymOf(P.data.date);const month=P.ex.month,had=P.ex.cache[month];
