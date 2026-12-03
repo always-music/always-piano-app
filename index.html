@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612031456">
+  <meta name="app-build" content="202612031518">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1344,6 +1344,7 @@ details.att-history[open]>summary::after{background-size:12px 1.5px,1.5px 0;tran
 .rp-sendb .btn.kakao{min-height:44px;height:44px;font-size:14.5px}
 .rp-sendb .rp-linkline{font-size:11.5px;word-break:break-all}
 .rp-imgfallback[hidden],.rp-del[hidden]{display:none!important}
+#rp-root .rp-row.rp-qhide{display:none!important}
 /* 알림은 맨 위 층(popover) — 브라우저 기본 popover 모양을 지움 */
 #save-toast[popover]{margin:0;overflow:visible;width:auto;height:auto;inset:auto;left:50%;top:18px}
 @media (max-width:760px){#save-toast[popover]{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}}
@@ -3524,8 +3525,8 @@ document.addEventListener('click',ev=>{const t=ev.target;
  
  const o=t.closest('[data-rp-open]');if(o){P.rpOpen(o.dataset.rpOpen);return;}
 });
-P.rpApplyQ=()=>{const q=String(P.rp.q||'').trim(),list=document.querySelector('#rp-root .rp-list');if(!list)return;let n=0;const rows=list.querySelectorAll('.rp-row');rows.forEach(r=>{const nm=(r.querySelector('.rp-who strong')||r).textContent;const ok=!q||nm.includes(q);r.style.display=ok?'':'none';if(ok)n++;});
- let em=list.querySelector('.rp-noq');if(q&&rows.length&&!n){if(!em){em=document.createElement('p');em.className='empty-cell rp-noq';list.appendChild(em);}em.textContent='\u201c'+q+'\u201d \ud559\uc0dd\uc774 \uc5c6\uc5b4\uc694';}else if(em)em.remove();};
+P.rpApplyQ=()=>{const q=String(P.rp.q||'').trim();document.querySelectorAll('#rp-root .rpb-body, #rp-root .rp-list').forEach(list=>{let n=0;const rows=list.querySelectorAll('.rp-row');rows.forEach(r=>{const nm=(r.querySelector('.rp-who strong')||r).textContent;const ok=!q||nm.includes(q);r.classList.toggle('rp-qhide',!ok);if(ok)n++;});
+ let em=list.querySelector('.rp-noq');if(q&&rows.length&&!n){if(!em){em=document.createElement('p');em.className='empty-cell rp-noq';list.appendChild(em);}em.textContent='\u201c'+q+'\u201d \ud559\uc0dd\uc774 \uc5c6\uc5b4\uc694';}else if(em)em.remove();});};
 document.addEventListener('input',ev=>{if(ev.target.id!=='rp-search')return;P.rp.q=ev.target.value;P.rpApplyQ();});
 
 // \u2500\u2500 \uc791\uc131\ucc3d \u2500\u2500
