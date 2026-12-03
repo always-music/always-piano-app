@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202611301711">
+  <meta name="app-build" content="202612031456">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3254,9 +3254,10 @@ P.amItems=function(d){
  return h||'<p class="am-none">일정 없음</p>';
 };
 P.appWeekBoard=function(){
- const today=P.ac().today||P.data.date,mon=P.absWeek||P.thisMon(today),sat=shiftDay(mon,5),days=[0,1,2,3,4,5].map(i=>shiftDay(mon,i)),all=days.map(amDay);
+ // 휴대폰: 오늘이 맨 위, 그 뒤 일주일(일요일 빼고 6일). 화살표는 7일씩.
+ const today=P.ac().today||P.data.date,s0=P.amStart||today,days=[0,1,2,3,4,5,6].map(i=>shiftDay(s0,i)).filter(d=>wdOf(d)!==0),mon=days[0],sat=days[days.length-1],all=days.map(amDay),isNow=!P.amStart;
  const n=k=>all.reduce((s,x)=>s+x[k].length,0);
- const head=`<div class="am-head"><div><h2>${mon===P.thisMon(today)?'이번 주':mdOf(mon)+' 주'} 보강·결석</h2><span class="am-rng">${mdOf(mon)} – ${mdOf(sat)}</span></div><div class="am-nav"><button type="button" class="am-nb" data-abs-week="-7" aria-label="이전 주">${ic('chevron','am-prev')}</button><button type="button" class="am-now" data-abs-week="0">이번 주</button><button type="button" class="am-nb" data-abs-week="7" aria-label="다음 주">${ic('chevron')}</button></div></div>`;
+ const head=`<div class="am-head"><div><h2>${isNow?'오늘부터 일주일':mdOf(mon)+'부터 일주일'}</h2><span class="am-rng">${mdOf(mon)} – ${mdOf(sat)}</span></div><div class="am-nav"><button type="button" class="am-nb" data-abs-week="-7" aria-label="이전 일주일">${ic('chevron','am-prev')}</button><button type="button" class="am-now" data-abs-week="0">오늘</button><button type="button" class="am-nb" data-abs-week="7" aria-label="다음 일주일">${ic('chevron')}</button></div></div>`;
  const sum=`<div class="am-sum"><span>${amDot('mk')}보강<b>${n('mks')}</b></span><span>${amDot('ab')}결석<b>${n('abs')}</b></span><span>${amDot('cs')}상담<b>${n('cs')}</b></span><span>${amDot('mm')}메모<b>${n('notes')}</b></span></div>`;
  const rows=days.map(d=>`<div class="am-day${d===today?' today':''}"><button type="button" class="am-dl" data-day-list="${d}" aria-label="${P.dayLabel(d)} 일정 보기"><small>${WD[wdOf(d)]}</small><b>${Number(d.slice(8,10))}</b>${d===today?'<em>오늘</em>':''}</button><button type="button" class="am-plus" data-app-quick="absent" data-date="${d}" aria-label="${P.dayLabel(d)} 등록">${ic('plus')}</button><div class="am-items">${P.amItems(d)}</div></div>`).join('');
  return `<section class="card am-card">${head}${sum}${rows}</section>`;
@@ -4482,7 +4483,8 @@ app().addEventListener('click',async event=>{
 app().addEventListener('click',async event=>{
  const st=event.target.closest('[data-att-step]');if(st){const n=Number(st.dataset.attStep),base=P.attDate||P.ac().today||P.data.date;P.attDate=n?P.shiftDay(base,n):(P.ac().today||P.data.date);P.refreshApp();return;}
  const wkd=event.target.closest('[data-wk-day]');if(wkd){const from=Number(document.querySelector('.wkm-tab.on')?.dataset.wkDay||0);P.wkDay=Number(wkd.dataset.wkDay);const p=document.getElementById('wkm-panel');if(p){p.innerHTML=P.weeklyMobile();P.slide(p.querySelector('.wkm-list'),P.wkDay-from);}return;}
- const aw=event.target.closest('[data-abs-week]');if(aw){const n=Number(aw.dataset.absWeek),today=P.ac().today||P.data.date,base=P.absWeek||P.thisMon(today);const before=P.absWeek||P.thisMon(today);P.absWeek=n?P.shiftDay(base,n):'';const b=document.getElementById('abs-board');if(b){b.innerHTML=P.absenceBoard();const after=P.absWeek||P.thisMon(today);P.slide(b.querySelector('.abs-grid'),after.localeCompare(before));}return;}
+ const aw=event.target.closest('[data-abs-week]');if(aw&&P.appUI?.()){const n=Number(aw.dataset.absWeek),t0=P.ac().today||P.data.date;P.amStart=n?P.shiftDay(P.amStart||t0,n):'';if(P.amStart===t0)P.amStart='';const b=document.getElementById('abs-board');if(b)b.innerHTML=P.absenceBoard();return;}
+ if(aw){const n=Number(aw.dataset.absWeek),today=P.ac().today||P.data.date,base=P.absWeek||P.thisMon(today);const before=P.absWeek||P.thisMon(today);P.absWeek=n?P.shiftDay(base,n):'';const b=document.getElementById('abs-board');if(b){b.innerHTML=P.absenceBoard();const after=P.absWeek||P.thisMon(today);P.slide(b.querySelector('.abs-grid'),after.localeCompare(before));}return;}
  const an=event.target.closest('[data-abs-new]');if(an){P.modal('결석 예정 등록',P.absenceForm(an.dataset.absNew));return;}
  const ap=event.target.closest('[data-abs-pick]');if(ap){P.absToggle(ap.dataset.absPick);return;}
  const am=event.target.closest('[data-abs-month]');if(am){const [y,m]=P.absMonth.split('-').map(Number),d=new Date(Date.UTC(y,m-1+Number(am.dataset.absMonth),1));P.absMonth=d.toISOString().slice(0,7);document.getElementById('abs-cal').innerHTML=P.absCal();return;}
