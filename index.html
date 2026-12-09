@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612090201">
+  <meta name="app-build" content="202612090230">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4216,8 +4216,7 @@ P.xlsxDate=d=>{const [y,m,dd]=String(d).split('-').map(Number);return (Date.UTC(
 P.saveBlob=function(blob,name){let framed=false;try{framed=window.top!==window;}catch(_e){framed=true;}
  if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);return true;}
  const w=window.open('','_blank');if(!w){P.saving?.('새 창이 막혀 있어요. 주소창 오른쪽에서 팝업을 허용해 주세요','error');return false;}
- try{w.document.write('<!doctype html><meta charset="utf-8"><title>파일 받는 중</title><body style="margin:0;display:grid;place-items:center;height:100vh;font:14px/1.6 \'Noto Sans KR\',\'Malgun Gothic\',sans-serif;color:#6F6760;background:#F6F5F3">'+name.replace(/[<>&]/g,'')+' 받는 중…<script>if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;const go=()=>{if(done)return;if(document.querySelector('dialog[open],.wq-pop,.del-confirm,.memo-card.editing')||(t=>t&&t.matches?.('input,textarea')&&!t.closest('#login-form')&&t.value)(document.activeElement)||document.activeElement?.isContentEditable){setTimeout(go,1500);return;}done=true;location.reload();};navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)go();});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='app-updated')go();});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){r.update().catch(()=>{});navigator.serviceWorker.controller?.postMessage('check');}});}).catch(()=>{}));}</script>
-</body>');w.document.close();}catch(_e){}
+ try{w.document.write('<!doctype html><meta charset="utf-8"><title>파일 받는 중</title><body style="margin:0;display:grid;place-items:center;height:100vh;font:14px/1.6 \'Noto Sans KR\',\'Malgun Gothic\',sans-serif;color:#6F6760;background:#F6F5F3">'+name.replace(/[<>&]/g,'')+' 받는 중…<'+'/body>');w.document.close();}catch(_e){}
  blob.arrayBuffer().then(buf=>{const b=new w.Blob([buf],{type:blob.type}),a=w.document.createElement('a');a.href=w.URL.createObjectURL(b);a.download=name;w.document.body.appendChild(a);a.click();setTimeout(()=>{try{w.close();}catch(_e){}},1200);}).catch(()=>{try{w.close();}catch(_e){}});return true;};
 })();
 </script>
@@ -5434,5 +5433,6 @@ P.authBoot();
 })(Piano);
 </script>
 
+<script>if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;const go=()=>{if(done)return;if(document.querySelector('dialog[open],.wq-pop,.del-confirm,.memo-card.editing')||(t=>t&&t.matches?.('input,textarea')&&!t.closest('#login-form')&&t.value)(document.activeElement)||document.activeElement?.isContentEditable){setTimeout(go,1500);return;}done=true;location.reload();};navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)go();});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='app-updated')go();});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){r.update().catch(()=>{});navigator.serviceWorker.controller?.postMessage('check');}});}).catch(()=>{}));}</script>
 </body>
 </html>
