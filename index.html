@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612090150">
+  <meta name="app-build" content="202612090156">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2814,7 +2814,7 @@ body:has(#ex-root .ex-top) .btn-xls{visibility:visible;opacity:1;transition:opac
  :root[data-side="1"] .sidebar nav>:not(.rail){display:none!important}
  :root[data-side="1"] .sidebar nav{height:100%}
  :root[data-side="1"] .sidebar .rail{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:12px 0 16px}
- :root[data-side="1"] .rail-logo{display:block;width:48px;height:48px;margin-bottom:14px;overflow:hidden}
+ :root[data-side="1"] .rail-logo{display:block;width:48px;height:44px;margin-bottom:14px;overflow:hidden}
  :root[data-side="1"] .rail-logo img{display:block;width:96px;height:auto;max-width:none;margin:-6px 0 0 -24px;filter:invert(1) sepia(.25) brightness(.95)}
  :root[data-side="1"] .rail-g{position:static}
  :root[data-side="1"] .rail-btn{position:relative;display:grid;justify-items:center;gap:4px;width:60px;padding:9px 0 7px;border-radius:12px;color:rgba(244,237,228,.6);font-size:11px;font-weight:600;letter-spacing:-.01em;transition:background-color .2s ease,color .2s ease}
@@ -2847,13 +2847,22 @@ body:has(#ex-root .ex-top) .btn-xls{visibility:visible;opacity:1;transition:opac
 :root[data-side="2"] .sidebar .brand-today i{width:5px;height:5px;box-shadow:none}
 :root[data-side="2"] .sidebar nav{padding-left:6px}
 :root[data-side="2"] .sidebar nav::before{content:"";position:absolute;left:16px;top:20px;bottom:20px;width:1px;background:#D3C8BC}
-:root[data-side="2"] .sidebar nav>.nav-item{display:flex;align-items:center;gap:0;min-height:38px;margin:0;padding:0 10px 0 32px;border-radius:0;background:none!important;box-shadow:none!important;font-size:14.5px;font-weight:500;color:#5B5049;transition:color .2s ease,transform .38s var(--ease-ios)}
+:root[data-side="2"] .sidebar nav>.nav-item{display:flex;align-items:center;gap:0;min-height:38px;isolation:isolate;margin:0;padding:0 10px 0 32px;border-radius:0;background:none!important;box-shadow:none!important;font-size:14.5px;font-weight:500;color:#5B5049;transition:color .2s ease,transform .38s var(--ease-ios)}
 :root[data-side="2"] .sidebar nav>.nav-item .icon{display:none}
 :root[data-side="2"] .sidebar nav>.nav-item::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FBF9F6;box-shadow:inset 0 0 0 1.5px #B3A698;transition:transform .38s var(--ease-ios),background-color .2s ease,box-shadow .2s ease}
 :root[data-side="2"] .sidebar nav>.nav-item:hover{color:#1E1915;transform:translateX(2px)}
 :root[data-side="2"] .sidebar nav>.nav-item.active{color:#1E1915;font-weight:700}
 :root[data-side="2"] .sidebar nav>.nav-item.active::before{background:#B8893B;box-shadow:0 0 0 4px rgba(184,137,59,.16);transform:scale(1.35)}
-:root[data-side="2"] .sidebar .nav-sec{position:relative;z-index:1;display:inline-block;margin:16px 0 4px 2px;padding:3px 0;background:#FBF9F6;font-size:11px;font-weight:700;letter-spacing:.14em;color:#A39B94}
+:root[data-side="2"] .sidebar .nav-sec{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:22px 0 4px;padding:4px 0 4px 32px;background:#FBF9F6;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#3D2B1F}
+:root[data-side="2"] .sidebar .nav-sec::before{content:"";position:absolute;left:6.5px;top:50%;width:8px;height:8px;margin-top:-4px;background:#3D2B1F;transform:rotate(45deg)}
+:root[data-side="2"] .sidebar .nav-sec::after{content:"";flex:1;height:1px;background:#E6DDD3}
+:root[data-side="2"] .sidebar nav>.nav-item.active{color:#3D2B1F}
+:root[data-side="2"] .sidebar nav>.nav-item.active::after{content:"";position:absolute;z-index:-1;left:24px;right:0;top:3px;bottom:3px;border-radius:8px;background:#F1E9DF;animation:stBand .5s var(--ease-ios) both}
+:root[data-side="2"] .sidebar nav>.nav-item.active::before{animation:stDot .9s var(--ease-ios) both}
+@keyframes stBand{from{opacity:0;transform:scaleX(.6);transform-origin:left}to{opacity:1;transform:none;transform-origin:left}}
+@keyframes stDot{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(184,137,59,.45)}55%{transform:scale(1.5);box-shadow:0 0 0 8px rgba(184,137,59,0)}100%{transform:scale(1.35);box-shadow:0 0 0 4px rgba(184,137,59,.16)}}
+:root[data-side="2"] .sidebar nav>.nav-item:active::before{transform:scale(1.6)}
+:root[data-side="2"] .sidebar nav>.nav-item:first-of-type{margin-bottom:2px}
 :root[data-side="2"] .sidebar .nav-ink{left:13px;right:auto;width:17px;background:none}
 :root[data-side="2"] .sidebar .nav-ink::before{content:"";position:absolute;left:-5px;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #3D2B1F}
 :root[data-side="2"] .sidebar .nav-ink.over-active{opacity:0}
@@ -4236,7 +4245,13 @@ P.xlsxBook=function(sheets){const ws=sheets.map((s,i)=>[`xl/worksheets/sheet${i+
   ['xl/_rels/workbook.xml.rels',`${XH}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
   ['xl/styles.xml',STYLES],...ws]);};
 P.xlsxDate=d=>{const [y,m,dd]=String(d).split('-').map(Number);return (Date.UTC(y,m-1,dd)-Date.UTC(1899,11,30))/864e5;};
-P.saveBlob=function(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);};
+// 파일 저장: 보통은 바로 받기. 구글 Apps Script 화면(다른 화면 안에 끼워진 상태)은 파일 받기가 막혀 있어서, 잠깐 새 창을 열어 거기서 받고 바로 닫아요.
+P.saveBlob=function(blob,name){let framed=false;try{framed=window.top!==window;}catch(_e){framed=true;}
+ if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);return true;}
+ const w=window.open('','_blank');if(!w){P.saving?.('새 창이 막혀 있어요. 주소창 오른쪽에서 팝업을 허용해 주세요','error');return false;}
+ try{w.document.write('<!doctype html><meta charset="utf-8"><title>파일 받는 중</title><body style="margin:0;display:grid;place-items:center;height:100vh;font:14px/1.6 \'Noto Sans KR\',\'Malgun Gothic\',sans-serif;color:#6F6760;background:#F6F5F3">'+name.replace(/[<>&]/g,'')+' 받는 중…<script>if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;const go=()=>{if(done)return;if(document.querySelector('dialog[open],.wq-pop,.del-confirm,.memo-card.editing')||(t=>t&&t.matches?.('input,textarea')&&!t.closest('#login-form')&&t.value)(document.activeElement)||document.activeElement?.isContentEditable){setTimeout(go,1500);return;}done=true;location.reload();};navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)go();});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='app-updated')go();});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){r.update().catch(()=>{});navigator.serviceWorker.controller?.postMessage('check');}});}).catch(()=>{}));}</script>
+</body>');w.document.close();}catch(_e){}
+ blob.arrayBuffer().then(buf=>{const b=new w.Blob([buf],{type:blob.type}),a=w.document.createElement('a');a.href=w.URL.createObjectURL(b);a.download=name;w.document.body.appendChild(a);a.click();setTimeout(()=>{try{w.close();}catch(_e){}},1200);}).catch(()=>{try{w.close();}catch(_e){}});return true;};
 })();
 </script>
 
@@ -4405,7 +4420,7 @@ P.exCsv=function(){const d=P.ex.data;if(!d)return;const m=P.ex.month,list=[...d.
  cats.forEach(([k,o],i)=>{const z=i%2?6:0;r2.push({h:20,cells:[{v:k,s:5+z},{v:o.n,s:7+z},{v:o.v,s:7+z},{v:tot?o.v/tot:0,s:i%2?15:14}]});});
  r2.push({h:22,cells:[{v:'합계',s:8},{v:n,s:9},{v:tot,s:9},{v:tot?1:0,s:9}]});
  const blob=P.xlsxBook([{name:'지출',cols:[12,10,34,10,12,14,13,30],rows,merges:['A1:H1','A2:H2',`A${last+1}:E${last+1}`],freeze:4,filter:n?`A4:H${last}`:''},{name:'분류별',cols:[16,10,14,10],rows:r2,merges:['A1:D1','A2:D2'],freeze:4}]);
- P.saveBlob(blob,`지출기록_${m}.xlsx`);P.saving('엑셀 파일 받기 완료','done');};
+ if(P.saveBlob(blob,`지출기록_${m}.xlsx`))P.saving('엑셀 파일 받기 완료','done');};
 const refreshList=()=>{const l=document.querySelector('#ex-root .ex-list');if(l)l.innerHTML=ledger();document.querySelectorAll('#ex-root .ex-count').forEach(c=>c.textContent=countHtml());const s=document.querySelector('#ex-root .ex-foot-sum');if(s)s.textContent=won(sumOf(shown()));};
 document.addEventListener('click',ev=>{const t=ev.target;
  const ed=t.closest('[data-ex-open]');if(ed){const x=findX(ed.dataset.exOpen);if(x){P.modal('지출 수정',P.exForm(x));P.ddInit?.(document.getElementById('dialog-content'));}return;}
@@ -5457,6 +5472,5 @@ P.authBoot();
 })(Piano);
 </script>
 
-<script>if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;const go=()=>{if(done)return;if(document.querySelector('dialog[open],.wq-pop,.del-confirm,.memo-card.editing')||(t=>t&&t.matches?.('input,textarea')&&!t.closest('#login-form')&&t.value)(document.activeElement)||document.activeElement?.isContentEditable){setTimeout(go,1500);return;}done=true;location.reload();};navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)go();});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='app-updated')go();});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){r.update().catch(()=>{});navigator.serviceWorker.controller?.postMessage('check');}});}).catch(()=>{}));}</script>
 </body>
 </html>
