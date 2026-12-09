@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612090141">
+  <meta name="app-build" content="202612090150">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2791,10 +2791,79 @@ body:has(#ex-root .ex-top) .btn-xls{visibility:visible;opacity:1;transition:opac
  #detail-dialog .form-actions .btn:not(.danger-link){flex:1;height:48px}
  #detail-dialog .form-actions .danger-link{flex:none}
 }
-/* ── 왼쪽 메뉴 A안(펼친 목록): 작은 묶음 이름 + 바로 가는 페이지 ── */
-.sidebar .nav-sec{margin:18px 14px 6px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#9A9189}
-.sidebar nav>.nav-item+.nav-sec{margin-top:16px}
-.sidebar nav>a.nav-item{margin:1px 0}
+/* ── 왼쪽 메뉴 A안(펼친 목록): 묶음 이름 + 바로 가는 페이지 · 마우스 띠가 미끄러짐 · 열 때 위에서부터 차례로 ── */
+.sidebar nav{position:relative}
+.sidebar nav>:not(.nav-ink){position:relative;z-index:1}
+.sidebar .nav-ink{position:absolute;left:0;right:0;top:0;z-index:0;height:40px;border-radius:9px;pointer-events:none;opacity:0;transition:transform .38s var(--ease-ios),height .38s var(--ease-ios),opacity .2s ease}
+.sidebar .nav-ink.on{opacity:1}
+.sidebar.open nav>:not(.nav-ink){animation:sideIn .46s var(--ease-ios) both;animation-delay:calc(var(--i,0) * 22ms + 60ms)}
+@keyframes sideIn{from{opacity:0;translate:-8px 0}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.sidebar.open nav>*{animation:none}.sidebar .nav-ink{transition:opacity .15s}}
+
+:root[data-side] .sidebar .drawer-close{width:32px;height:32px;border:0;border-radius:8px;background:none;box-shadow:none;outline:0;color:#A39B94}
+:root[data-side] .sidebar .drawer-close:hover{background:#F1EBE3;color:#1E1915}
+:root[data-side] .sidebar .drawer-close .icon{width:15px;height:15px}
+.sidebar .rail{display:none}
+
+/* 시안 1 · 아이콘 띠 + 펼침 판 (PC). 휴대폰은 열리는 목록 그대로 */
+@media(min-width:901px){
+ :root[data-side="1"] .main-wrap{padding-left:76px}
+ :root[data-side="1"] .mobile-menu,:root[data-side="1"] .drawer-backdrop{display:none!important}
+ :root[data-side="1"] .sidebar{transform:none!important;width:76px;padding:0;overflow:visible;border:0;background:#2A1E16;box-shadow:none!important;z-index:40}
+ :root[data-side="1"] .sidebar>:not(nav){display:none!important}
+ :root[data-side="1"] .sidebar nav>:not(.rail){display:none!important}
+ :root[data-side="1"] .sidebar nav{height:100%}
+ :root[data-side="1"] .sidebar .rail{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:12px 0 16px}
+ :root[data-side="1"] .rail-logo{display:block;width:48px;height:48px;margin-bottom:14px;overflow:hidden}
+ :root[data-side="1"] .rail-logo img{display:block;width:96px;height:auto;max-width:none;margin:-6px 0 0 -24px;filter:invert(1) sepia(.25) brightness(.95)}
+ :root[data-side="1"] .rail-g{position:static}
+ :root[data-side="1"] .rail-btn{position:relative;display:grid;justify-items:center;gap:4px;width:60px;padding:9px 0 7px;border-radius:12px;color:rgba(244,237,228,.6);font-size:11px;font-weight:600;letter-spacing:-.01em;transition:background-color .2s ease,color .2s ease}
+ :root[data-side="1"] .rail-btn .icon{width:20px;height:20px;transition:transform .38s var(--ease-ios)}
+ :root[data-side="1"] .rail-btn:hover,:root[data-side="1"] .rail-g:hover>.rail-btn{background:rgba(244,237,228,.08);color:#fff}
+ :root[data-side="1"] .rail-g:hover>.rail-btn .icon{transform:translateY(-1px)}
+ :root[data-side="1"] .rail-btn.on{background:#F4EDE4;color:#2A1E16}
+ :root[data-side="1"] .rail-btn.on .icon{color:#8A6424}
+ :root[data-side="1"] .rail-btn.on::before{content:"";position:absolute;left:-8px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:#C9A15A}
+ :root[data-side="1"] .rail-pan{position:absolute;left:76px;top:0;bottom:0;width:232px;padding:24px 14px;background:#FBF9F6;border-right:1px solid #ECE6DF;box-shadow:16px 0 40px -24px rgba(42,30,22,.35);opacity:0;visibility:hidden;transform:translateX(-10px);transition:opacity .2s ease .12s,transform .32s var(--ease-ios) .12s,visibility 0s .44s}
+ :root[data-side="1"] .rail-g:hover>.rail-pan,:root[data-side="1"] .rail-g:focus-within>.rail-pan{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .32s var(--ease-ios),visibility 0s}
+ :root[data-side="1"] .rail-ttl{margin:0 10px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#A39B94}
+ :root[data-side="1"] .rail-link{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:9px;font-size:14px;font-weight:500;color:#4A403A;opacity:0;translate:-6px 0;transition:background-color .15s ease,color .15s ease}
+ :root[data-side="1"] .rail-g:hover .rail-link,:root[data-side="1"] .rail-g:focus-within .rail-link{animation:sideIn .4s var(--ease-ios) forwards}
+ :root[data-side="1"] .rail-g:hover .rail-link:nth-of-type(2){animation-delay:.03s}:root[data-side="1"] .rail-g:hover .rail-link:nth-of-type(3){animation-delay:.06s}:root[data-side="1"] .rail-g:hover .rail-link:nth-of-type(4){animation-delay:.09s}
+ :root[data-side="1"] .rail-link .icon{width:18px;height:18px;color:#A39B94}
+ :root[data-side="1"] .rail-link:hover{background:#F1EBE3;color:#1E1915}
+ :root[data-side="1"] .rail-link.active{background:#F1EBE3;color:#1E1915;font-weight:700}
+ :root[data-side="1"] .rail-link.active .icon{color:#3D2B1F}
+ :root[data-side="1"] .rail-me{display:grid;place-items:center;width:36px;height:36px;margin-top:auto;border-radius:50%;background:#B8893B;color:#2A1E16;font-size:13px;font-weight:700}
+}
+
+/* 시안 2 · 오선 한 줄 — 아이콘 없이 글자만, 세로 선 하나에 점으로 꿴 메뉴. 지금 페이지 = 황동 점, 마우스 = 빈 고리가 선을 따라 미끄러짐 */
+:root[data-side="2"] .sidebar{background:#FBF9F6;border-right:1px solid #ECE6DF;padding:22px 18px 18px}
+:root[data-side="2"] .sidebar .brand img{width:150px;height:auto;margin:-8px auto -6px}
+:root[data-side="2"] .sidebar .brand-hello{margin:0}
+:root[data-side="2"] .sidebar .brand-hello strong{font-size:15px;font-weight:700}
+:root[data-side="2"] .sidebar .brand-hello span{display:none}
+:root[data-side="2"] .sidebar .brand-today{margin:2px 0 22px;font-size:12px;color:#8F857D}
+:root[data-side="2"] .sidebar .brand-today i{width:5px;height:5px;box-shadow:none}
+:root[data-side="2"] .sidebar nav{padding-left:6px}
+:root[data-side="2"] .sidebar nav::before{content:"";position:absolute;left:16px;top:20px;bottom:20px;width:1px;background:#D3C8BC}
+:root[data-side="2"] .sidebar nav>.nav-item{display:flex;align-items:center;gap:0;min-height:38px;margin:0;padding:0 10px 0 32px;border-radius:0;background:none!important;box-shadow:none!important;font-size:14.5px;font-weight:500;color:#5B5049;transition:color .2s ease,transform .38s var(--ease-ios)}
+:root[data-side="2"] .sidebar nav>.nav-item .icon{display:none}
+:root[data-side="2"] .sidebar nav>.nav-item::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FBF9F6;box-shadow:inset 0 0 0 1.5px #B3A698;transition:transform .38s var(--ease-ios),background-color .2s ease,box-shadow .2s ease}
+:root[data-side="2"] .sidebar nav>.nav-item:hover{color:#1E1915;transform:translateX(2px)}
+:root[data-side="2"] .sidebar nav>.nav-item.active{color:#1E1915;font-weight:700}
+:root[data-side="2"] .sidebar nav>.nav-item.active::before{background:#B8893B;box-shadow:0 0 0 4px rgba(184,137,59,.16);transform:scale(1.35)}
+:root[data-side="2"] .sidebar .nav-sec{position:relative;z-index:1;display:inline-block;margin:16px 0 4px 2px;padding:3px 0;background:#FBF9F6;font-size:11px;font-weight:700;letter-spacing:.14em;color:#A39B94}
+:root[data-side="2"] .sidebar .nav-ink{left:13px;right:auto;width:17px;background:none}
+:root[data-side="2"] .sidebar .nav-ink::before{content:"";position:absolute;left:-5px;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #3D2B1F}
+:root[data-side="2"] .sidebar .nav-ink.over-active{opacity:0}
+:root[data-side="2"] .sidebar .side-user{grid-template-columns:auto 1fr;padding:14px 4px 0;border:0;border-top:1px solid #ECE6DF;border-radius:0;background:none}
+:root[data-side="2"] .sidebar .side-user .avatar{background:#3D2B1F}
+:root[data-side="2"] .sidebar .side-user-actions{gap:0;margin-top:8px}
+:root[data-side="2"] .sidebar .side-user-actions button{flex:none;min-height:30px;padding:0 10px 0 0;border:0;background:none;font-size:12px;font-weight:500;color:#8F857D}
+:root[data-side="2"] .sidebar .side-user-actions button+button::before{content:"·";margin-right:10px;color:#D6CFC6}
+:root[data-side="2"] .sidebar .side-user-actions button:hover{color:#1E1915}
+:root[data-side="2"] .sidebar .sidebar-footer{display:none}
 </style>
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer></script>
@@ -2836,8 +2905,6 @@ Piano.sideMenu=[
  ['학원','operations',[['finance/expenses','won'],['operations/notices','pin']]],
  ['설정','settings',[['students/list','students'],['teachers/list','idCard'],['settings/accounts','key']]]
 ];
-// 시안 비교용(고르면 지움): ?nav=b
-try{Piano.navV=new URLSearchParams(location.search).get('nav')==='b'?'b':'a';}catch(_e){Piano.navV='a';}
 Piano.pageLabel=r=>{const [g,p]=r.split('/');return Piano.navigation.find(x=>x.id===g)?.pages.find(x=>x[0]===p)?.[1]||r;};
 Piano.menuFor=role=>Piano.sideMenu.map(([name,icon,items])=>[name,icon,items.filter(([r])=>{const [g,p]=r.split('/');return Piano.readyPages.includes(r)&&Piano.canVisit(role,g,p);})]).filter(x=>x[2].length);
 Piano.menuSection=r=>(Piano.sideMenu.find(x=>x[2].some(y=>y[0]===r))||[])[0];
@@ -3385,7 +3452,7 @@ P.page=function(state){
  const EN={'lessons/regular':'REGULAR LESSONS','lessons/makeup':'MAKEUP LESSONS','lessons/attendance':'ATTENDANCE','lessons/history':'CHANGE LOG','reports/weekly':'PARENT REPORT','students/list':'STUDENTS','students/consultations':'CONSULTATIONS','teachers/list':'TEACHERS','teachers/workload':'TEACHING LOAD','teachers/payroll':'PAYROLL','teachers/leave':'TEACHER LEAVE','marketing/content':'CONTENT CALENDAR','marketing/campaigns':'CAMPAIGNS','marketing/funnel':'FUNNEL','marketing/reviews':'REVIEWS','finance/summary':'MONTHLY P&L','finance/expenses':'EXPENSES','finance/analysis':'ANALYSIS','operations/notifications':'AUTO NOTICES','operations/notices':'NOTICES','operations/events':'EVENTS','settings/accounts':'ACCOUNTS','settings/hours':'HOURS'};
  const DESC={'lessons/regular':'요일별 정규 수업 시간표에서 학생을 배정하고 옮겨요.','lessons/makeup':'보강 일정을 주간·월간으로 보고, 빈 칸을 눌러 바로 등록해요.','lessons/attendance':'수업별 출결을 확인하고 결석·보강을 이어서 처리해요.','lessons/history':'선생님들이 수업을 등록·변경한 기록을 확인해요.','operations/events':'연주회·콩쿠르마다 참가 학생과 곡을 정리하고, 학생별 참가 이력을 봐요.','finance/expenses':'학원에서 산 물품을 한 줄씩 적고, 달마다 얼마 썼는지 한눈에 봐요. 월세 같은 고정지출은 빼요.','reports/weekly':'학생마다 이번 주 레슨 이야기를 써서 카톡 카드로 보내고, 보냄·열람을 확인해요.','students/list':'재원 학생과 수강 조건을 관리해요. 수업 요일은 정규 수업 시간표에서 정해요.','settings/accounts':'원장 계정과 로그인 권한을 관리해요.','operations/notices':'학원 소식과 공지를 올리고 함께 확인해요.','teachers/list':'강사 기본 정보와 담당 과목, 로그인 계정을 관리해요.'};
  const lead=DESC[key]||P.pageSpecs?.[key]?.desc||(group.label+' · '+(P.user.role==='director'?'원장':'담당 강사')+' 권한');
- const head=`<div class="page-heading"><div><p class="eyebrow">${e(EN[key]||'ALWAYS PIANO')}</p><h1>${e(page[1])}</h1><p class="lead">${e(lead)}</p></div>${key==='finance/expenses'?`<button type="button" class="btn-xls" data-ex-csv title="보고 있는 달(적용월 기준) 내역을 엑셀로 받기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" fill="#fff"/><path d="M6.3 5.6h2.4l1.3 2.6 1.3-2.6h2.4L11.4 10l2.4 4.4h-2.4L10 11.7l-1.3 2.7H6.3L8.6 10z" fill="#1D6F42"/></svg>엑셀 다운로드</button>`:''}</div>`;
+ const head=`<div class="page-heading"><div><p class="eyebrow">${e(EN[key]||'ALWAYS PIANO')}</p><h1>${e(page[1])}</h1><p class="lead">${e(lead)}</p></div>${key==='finance/expenses'?`<button type="button" class="btn-xls" data-ex-csv title="보고 있는 달(적용월 기준) 내역을 엑셀 파일로 받기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" fill="#fff"/><path d="M6.3 5.6h2.4l1.3 2.6 1.3-2.6h2.4L11.4 10l2.4 4.4h-2.4L10 11.7l-1.3 2.7H6.3L8.6 10z" fill="#1D6F42"/></svg>엑셀 다운로드</button>`:''}</div>`;
  let body='';
  if(key==='reports/weekly')body=P.reportsPage();
  else if(key==='finance/expenses')body=P.expensesPage();
@@ -4123,6 +4190,57 @@ P.ddInit=root=>{if(!root||globalThis.matchMedia?.('(max-width:900px)').matches)r
 })();
 </script>
 <script>
+// ── 공통: 꾸민 엑셀(.xlsx) 만들기 (다른 프로그램 없이 브라우저에서) ──
+// P.xlsxBook([{name, cols:[너비…], rows:[{h, cells:[{v, s}]}], merges:['A1:H1'], freeze:4, filter:'A4:H9'}]) → Blob
+// 스타일 번호(s): 0 기본 · 1 제목 · 2 부제 · 3 머리줄 · 4 글자 · 5 가운데 · 6 날짜 · 7 금액 · 8 합계 글자 · 9 합계 금액 · 10~13 = 4~7의 줄무늬 · 14 비율(%) · 15 비율 줄무늬
+(function(){const P=window.Piano;
+const XH='<'+'?xml version="1.0" encoding="UTF-8" standalone="yes"?'+'>';
+const X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+const STYLES=`${XH}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/><numFmt numFmtId="165" formatCode="#,##0"/><numFmt numFmtId="166" formatCode="0.0%"/></numFmts>
+<fonts count="5"><font><sz val="10"/><color rgb="FF1E1915"/><name val="맑은 고딕"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF1E1915"/><name val="맑은 고딕"/><family val="2"/></font><font><sz val="10"/><color rgb="FF6F6760"/><name val="맑은 고딕"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FF1E1915"/><name val="맑은 고딕"/><family val="2"/></font></fonts>
+<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF3D2B1F"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF6EEDF"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFAF8F5"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFE4DDD5"/></left><right style="thin"><color rgb="FFE4DDD5"/></right><top style="thin"><color rgb="FFE4DDD5"/></top><bottom style="thin"><color rgb="FFE4DDD5"/></bottom><diagonal/></border><border><left style="thin"><color rgb="FFE4DDD5"/></left><right style="thin"><color rgb="FFE4DDD5"/></right><top style="medium"><color rgb="FF3D2B1F"/></top><bottom style="thin"><color rgb="FFE4DDD5"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="16">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="3" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="165" fontId="4" fillId="3" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="165" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="166" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+const sheetXml=sh=>{const rows=sh.rows.map((r,ri)=>`<row r="${ri+1}"${r.h?` ht="${r.h}" customHeight="1"`:''}>${(r.cells||[]).map((c,ci)=>{if(c==null)return '';const ref=col(ci)+(ri+1),s=c.s?` s="${c.s}"`:'';if(c.f)return `<c r="${ref}"${s}><f>${X(c.f)}</f>${c.v!=null?`<v>${c.v}</v>`:''}</c>`;if(c.v==null||c.v==='')return `<c r="${ref}"${s}/>`;if(typeof c.v==='number')return `<c r="${ref}"${s}><v>${c.v}</v></c>`;return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${X(c.v)}</t></is></c>`;}).join('')}</row>`).join('');
+ const pane=sh.freeze?`<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${sh.freeze}" topLeftCell="A${sh.freeze+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`:`<sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>`;
+ return `${XH}<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${pane}<sheetFormatPr defaultRowHeight="18"/><cols>${sh.cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData>${sh.filter?`<autoFilter ref="${sh.filter}"/>`:''}${sh.merges&&sh.merges.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;};
+// 압축 없이 묶는 zip (엑셀이 그대로 읽어요)
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+const zip=files=>{const enc=new TextEncoder(),parts=[],cen=[];let off=0;const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+ files.forEach(([name,txt])=>{const nb=enc.encode(name),db=enc.encode(txt),c=crc32(db);const h=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);parts.push(h,nb,db);
+  cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);off+=h.length+nb.length+db.length;});
+ const cs=cen.reduce((n,a)=>n+a.length,0);parts.push(...cen,new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]));return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});};
+P.xlsxBook=function(sheets){const ws=sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s)]);
+ return zip([['[Content_Types].xml',`${XH}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml',`${XH}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>${sheets.some(s=>s.filter)?`<definedNames>${sheets.map((s,i)=>s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${X(s.name)}'!${s.filter.replace(/([A-Z]+)(\d+)/g,'$$1$$2')}</definedName>`:'').join('')}</definedNames>`:''}</workbook>`],
+  ['xl/_rels/workbook.xml.rels',`${XH}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',STYLES],...ws]);};
+P.xlsxDate=d=>{const [y,m,dd]=String(d).split('-').map(Number);return (Date.UTC(y,m-1,dd)-Date.UTC(1899,11,30))/864e5;};
+P.saveBlob=function(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);};
+})();
+</script>
+
+<script>
 // ── 지출 기록 (학원 경영 › 지출 기록, 원장 전용) — A 장부형 (2026-12-01 사용자 선택) ──
 // 카톡에 쓰던 한 줄("11/30 멘토스 2봉지 17,400원 (쿠팡)")을 붙이면 칸이 채워지고, 여러 줄도 한 번에. 자주 산 물건은 눌러서 바로.
 // 위: 이달 합계 + 그래프(이번 달 누적 흐름 / 6개월 분류별) · 아래: 등록 · 날짜별 장부 · 오른쪽 분류·구매처.
@@ -4276,8 +4394,18 @@ P.exSubmit=async function(fm){const f=readForm(fm);f.bad=[];if(!isDate(f.date))f
   P.saving(`${rec.item} · ${won(rec.amount)}원 등록 완료${ymOf(rec.date)!==P.ex.month?` (${mNum(rec.date)}월)`:''}`,'done');P.exClearCache();await P.loadExpenses();F(box(),'item')?.focus();}
  catch(err){done();f.err=err.message;const el=fm.querySelector('.ex-err');if(el)el.textContent='! '+err.message;}};
 P.exForm=function(x){return `<form class="auth-form ex-form" data-ex-form="${e(x.id)}"><div class="live-form-grid"><label class="field">사용일<input type="date" name="date" value="${e(x.date)}" required></label><label class="field">적용월<select name="applyMonth" data-dd>${apOpts(x.date,x.applyMonth)}</select></label></div><label class="field">품목<input name="item" maxlength="80" required value="${e(x.item)}"></label><div class="live-form-grid"><label class="field">금액<span class="ex-amt-in"><input name="amount" value="${won(x.amount)}" inputmode="numeric" required data-ex-money><em>원</em></span></label><label class="field">수량 <span class="optional">선택</span><input name="qty" maxlength="20" value="${e(x.qty)}" placeholder="예: 2봉지"></label></div><div class="live-form-grid ex-one"><label class="field">구매처 <span class="optional">선택</span><input name="store" maxlength="30" value="${e(x.store)}" list="ex-stores2"><datalist id="ex-stores2">${(P.ex.data?.stores||[]).map(s=>`<option value="${e(s)}">`).join('')}</datalist></label></div><div class="field"><span>분류</span><div class="ex-catpick" role="radiogroup" aria-label="분류">${CATS.map(c=>`<label><input type="radio" name="category" value="${c}" ${c===x.category?'checked':''}><span>${dot(c)}${c}</span></label>`).join('')}</div></div><label class="field">메모 <span class="optional">선택</span><textarea name="memo" maxlength="300" rows="2">${e(x.memo)}</textarea></label><p class="form-error" role="alert"></p><button type="button" class="btn danger-link" data-ex-delete="${e(x.id)}">이 지출 삭제</button><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">저장</button></div></form>`;};
-P.exCsv=function(){const d=P.ex.data;if(!d)return;const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};const rows=[['사용일','적용월','품목','수량','분류','구매처','금액','메모']].concat([...d.items].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.applyMonth||ymOf(x.date),x.item,x.qty,x.category,x.store,x.amount,x.memo]));rows.push(['','','합계','','','',sumOf(d.items),'']);
- const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`지출_${P.ex.month}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);P.saving('엑셀 파일 받기 완료','done');};
+// 엑셀 다운로드: 꾸민 .xlsx (지출 시트 + 분류별 시트), 보고 있는 달 · 적용월 기준
+P.exCsv=function(){const d=P.ex.data;if(!d)return;const m=P.ex.month,list=[...d.items].sort((a,b)=>a.date.localeCompare(b.date)||String(a.createdAt).localeCompare(String(b.createdAt))),tot=sumOf(list),n=list.length,last=4+n;
+ const title=`언제나 음악학원 지출 기록 · ${mLabel(m)}`,sub=`적용월 기준 · ${n}건 · 합계 ${won(tot)}원 · 받은 날 ${P.data.date}`;
+ const rows=[{h:26,cells:[{v:title,s:1}]},{h:18,cells:[{v:sub,s:2}]},{h:8,cells:[]},{h:24,cells:['사용일','적용월','품목','수량','분류','구매처','금액','메모'].map(v=>({v,s:3}))}];
+ list.forEach((x,i)=>{const z=i%2?6:0;rows.push({h:20,cells:[{v:P.xlsxDate(x.date),s:6+z},{v:x.applyMonth||ymOf(x.date),s:5+z},{v:x.item,s:4+z},{v:x.qty||'',s:5+z},{v:x.category,s:5+z},{v:x.store||'',s:5+z},{v:x.amount,s:7+z},{v:x.memo||'',s:4+z}]});});
+ rows.push({h:22,cells:[{v:'합계',s:8},{s:8},{s:8},{s:8},{s:8},{v:`${n}건`,s:8},{f:n?`SUM(G5:G${last})`:'0',v:tot,s:9},{s:8}]});
+ const by={};list.forEach(x=>{const k=x.category||'기타';(by[k]=by[k]||{n:0,v:0});by[k].n++;by[k].v+=x.amount;});const cats=Object.entries(by).sort((a,b)=>b[1].v-a[1].v);
+ const r2=[{h:26,cells:[{v:`분류별 지출 · ${mLabel(m)}`,s:1}]},{h:18,cells:[{v:sub,s:2}]},{h:8,cells:[]},{h:24,cells:['분류','건수','금액','비율'].map(v=>({v,s:3}))}];
+ cats.forEach(([k,o],i)=>{const z=i%2?6:0;r2.push({h:20,cells:[{v:k,s:5+z},{v:o.n,s:7+z},{v:o.v,s:7+z},{v:tot?o.v/tot:0,s:i%2?15:14}]});});
+ r2.push({h:22,cells:[{v:'합계',s:8},{v:n,s:9},{v:tot,s:9},{v:tot?1:0,s:9}]});
+ const blob=P.xlsxBook([{name:'지출',cols:[12,10,34,10,12,14,13,30],rows,merges:['A1:H1','A2:H2',`A${last+1}:E${last+1}`],freeze:4,filter:n?`A4:H${last}`:''},{name:'분류별',cols:[16,10,14,10],rows:r2,merges:['A1:D1','A2:D2'],freeze:4}]);
+ P.saveBlob(blob,`지출기록_${m}.xlsx`);P.saving('엑셀 파일 받기 완료','done');};
 const refreshList=()=>{const l=document.querySelector('#ex-root .ex-list');if(l)l.innerHTML=ledger();document.querySelectorAll('#ex-root .ex-count').forEach(c=>c.textContent=countHtml());const s=document.querySelector('#ex-root .ex-foot-sum');if(s)s.textContent=won(sumOf(shown()));};
 document.addEventListener('click',ev=>{const t=ev.target;
  const ed=t.closest('[data-ex-open]');if(ed){const x=findX(ed.dataset.exOpen);if(x){P.modal('지출 수정',P.exForm(x));P.ddInit?.(document.getElementById('dialog-content'));}return;}
@@ -5072,7 +5200,7 @@ function render(){
  if(P.live)state.role=P.user.role;
  const group=P.navigation.find(g=>g.id===state.group),page=group.pages.find(p=>p[0]===state.page),director=state.role==='director';
  const keep=[...app.querySelectorAll(':scope>.app-keep')];keep.forEach(n=>n.remove());
- app.innerHTML=`<button class="drawer-backdrop" data-action="close-menu" aria-label="메뉴 닫기" tabindex="-1"></button><aside class="sidebar" id="sidebar" aria-label="주 메뉴"><button class="icon-btn drawer-close" data-action="close-menu" aria-label="메뉴 닫기">${ic('close')}</button><a class="brand" href="#home/overview" aria-label="Always Piano 홈">${document.getElementById('brand-template').innerHTML}</a>${P.live?`<div class="brand-hello"><strong>${e(P.user?.name||'')} ${P.honor()}</strong><span>반가워요</span></div><p class="brand-today"><i></i>${P.todayText()}</p><button class="sidebar-cta" data-weekly-new><span class="cta-icon">${ic('plus')}</span><span class="cta-label">수업 등록</span><span class="cta-chev">${ic('chevron')}</span></button>`:''}<p class="nav-caption">WORKSPACE</p><nav aria-label="학원 운영 메뉴">${P.sideNav()}</nav><div class="sidebar-bottom">${P.live&&P.user?(()=>{const me=(P.realSession||{}).user||P.user;return `<div class="side-user"><span class="avatar">${e(String(me.name||'').slice(0,1))}</span><span class="side-user-text"><strong>${e(me.name)}</strong><small>${me.role==='director'?'원장':'강사'}</small></span><div class="side-user-actions"><button type="button" data-live-action="push">알림 설정</button><button type="button" data-live-action="password">비밀번호 변경</button><button type="button" data-live-action="logout">로그아웃</button></div></div>`;})():`<div class="workspace-status"><strong><span class="status-dot"></span>함께 만드는 좋은 배움</strong>Always Piano Academy<br>UI 미리보기</div>`}<div class="sidebar-footer">© ALWAYS PIANO ACADEMY</div></div></aside>
+ app.innerHTML=`<button class="drawer-backdrop" data-action="close-menu" aria-label="메뉴 닫기" tabindex="-1"></button><aside class="sidebar" id="sidebar" aria-label="주 메뉴"><button class="icon-btn drawer-close" data-action="close-menu" aria-label="메뉴 닫기">${ic('close')}</button><a class="brand" href="#home/overview" aria-label="Always Piano 홈">${document.getElementById('brand-template').innerHTML}</a>${P.live?`<div class="brand-hello"><strong>${e(P.user?.name||'')} ${P.honor()}</strong><span>반가워요</span></div><p class="brand-today"><i></i>${P.todayText()}</p>`:''}<p class="nav-caption">WORKSPACE</p><nav aria-label="학원 운영 메뉴">${P.sideNav()}</nav><div class="sidebar-bottom">${P.live&&P.user?(()=>{const me=(P.realSession||{}).user||P.user;return `<div class="side-user"><span class="avatar">${e(String(me.name||'').slice(0,1))}</span><span class="side-user-text"><strong>${e(me.name)}</strong><small>${me.role==='director'?'원장':'강사'}</small></span><div class="side-user-actions"><button type="button" data-live-action="push">알림 설정</button><button type="button" data-live-action="password">비밀번호 변경</button><button type="button" data-live-action="logout">로그아웃</button></div></div>`;})():`<div class="workspace-status"><strong><span class="status-dot"></span>함께 만드는 좋은 배움</strong>Always Piano Academy<br>UI 미리보기</div>`}<div class="sidebar-footer">© ALWAYS PIANO ACADEMY</div></div></aside>
  <div class="main-wrap"><header class="topbar"><button class="mobile-menu" data-action="open-menu" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">${ic('menu')}</button><span class="tb-aurora" aria-hidden="true"></span>${(()=>{const src=document.getElementById('brand-template')?.content.querySelector('img')?.getAttribute('src');return src?`<a class="tb-logo-link" href="#home/overview" aria-label="홈으로"><img class="tb-logo" src="${src}" alt="Always Piano Academy"></a>`:'';})()}${P.live?(()=>{const d=new Date((P.data.date||'')+'T12:00:00Z');return `<div class="tb-hello"><span>${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${'일월화수목금토'[d.getUTCDay()]}요일</span><strong>${e(P.user.name)} ${P.honor()}, 반가워요</strong></div>`;})():''}<div class="breadcrumb"><span>워크스페이스</span>${ic('chevron')}<strong>${P.menuSection(state.group+'/'+state.page)||group.label} / ${page[1]}</strong></div><div class="top-actions">${P.live&&P.data.reportDue?`<a class="tb-due" href="#reports/weekly" ${P.data.reportDue.count?'':'hidden'} title="이번 주 수업했는데 아직 안 보낸 학부모 리포트">리포트 <b>${P.data.reportDue.count}</b>명 남음</a>`:''}${P.live?`<details class="user-menu"><summary aria-label="사용자 메뉴"><span class="avatar">${e(P.user.name.slice(0,1))}</span><span class="user-label">${e(P.user.name)} · ${(P.user?.vice?'부원장':director?'원장':'강사')}</span>${ic('chevron')}</summary><div class="user-menu-panel"><p>${e(P.user.name)} · ${(P.user?.vice?'부원장':director?'원장':'강사')}</p><button data-action="notices">${ic('bell')}학원 소식</button><button data-live-action="push">${ic('bell')}알림 설정</button><button data-live-action="password">비밀번호 변경</button><button data-live-action="logout">로그아웃</button></div></details>`:`<label class="role-picker"><span>화면 미리보기</span><select id="role-select" aria-label="역할별 화면 미리보기 (실제 로그인 아님)"><option value="director" ${director?'selected':''}>원장 화면</option><option value="teacher" ${!director?'selected':''}>강사 화면</option></select></label><button class="icon-btn" data-action="notices" aria-label="알림 미리보기">${ic('bell')}</button>`}</div></header>
  <main class="content" id="main" tabindex="-1">${P.live?'':'<div class="demo-banner"><span><strong>DEMO WORKSPACE</strong>오프라인 가상 데이터 미리보기 · 저장되지 않음</span><span>기준일 2026.10.26</span></div>'}<p id="live-status" class="live-status" role="status" aria-live="polite"></p>${P.page(state)}<footer class="footer"><span>ALWAYS PIANO ACADEMY · EVERY LITTLE NOTE COUNTS.</span><span>${P.live?'DEVELOPMENT WORKSPACE':'UI PROTOTYPE'} · ${(P.user?.vice?'부원장':director?'원장':'강사')} 화면</span></footer></main></div>
  ${P.live&&(P.realSession?.user||P.user).role==='director'&&!(P.realSession?.user||P.user).vice?`<button type="button" class="view-as-trigger r-fab" data-view-as-open aria-haspopup="dialog" title="선생님 계정 화면으로 바꿔 봐요"><span class="view-as-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M16.5 6.5h4.5m0 0-2-2m2 2-2 2M21 12.5h-4.5m0 0 2-2m-2 2 2 2"/></svg></span><span class="view-as-text"><strong>다른 사람 화면 보기</strong><small>지금: ${P.viewAs?e(P.user.name)+' '+P.honor():'원장 화면'}</small></span></button>`:''}<dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button class="icon-btn" data-action="close-dialog" aria-label="상세 창 닫기">${ic('close')}</button></div><div class="dialog-content" id="dialog-content"></div><div class="dialog-foot"><span></span><button class="btn" data-action="close-dialog">닫기</button></div></dialog>`;
@@ -5094,9 +5222,20 @@ let aaSpyLock=0;
 P.sideNav=function(){const cur=state.group+'/'+state.page,ic2=P.icon,e2=P.escape,menu=P.menuFor(state.role);
  const home=`<a class="nav-item ${state.group==='home'?'active':''}" data-nav-group="home" href="#home/overview" ${state.group==='home'?'aria-current="page"':''}>${ic2('home')}<span>홈</span></a>`;
  const link=([r,icon,nm],cls)=>`<a class="${cls} ${r===cur?'active':''}" href="#${r}" ${r===cur?'aria-current="page"':''}>${cls==='nav-item'?ic2(icon):''}<span>${e2(nm||P.pageLabel(r))}</span></a>`;
- if(P.navV==='a')return home+menu.map(([name,,items])=>`<p class="nav-sec">${e2(name)}</p>${items.map(x=>link(x,'nav-item')).join('')}`).join('');
- return home+menu.map(([name,icon,items])=>{const on=items.some(x=>x[0]===cur);if(items.length===1)return link([items[0][0],icon,name],'nav-item');
-  return `<details class="nav-group" name="sidebar-navigation" ${on?'open':''}><summary class="nav-item ${on?'active':''}">${ic2(icon)}<span>${e2(name)}</span>${ic2('chevron','nav-chevron')}</summary><div class="nav-submenu">${items.map(x=>link(x,'nav-subitem')).join('')}</div></details>`;}).join('');};
+ let k=1;const idx=h=>h.replace(/^<(a|p) class=/,(m,t)=>`<${t} style="--i:${k++}" class=`);
+ const list=idx(home)+menu.map(([name,,items])=>idx(`<p class="nav-sec"><span>${e2(name)}</span></p>`)+items.map(x=>idx(link(x,'nav-item'))).join('')).join('');
+ if(document.documentElement.dataset.side!=='1')return list;
+ // 시안 1: PC는 왼쪽 아이콘 띠(늘 보임) + 마우스를 올리면 오른쪽에 그 묶음 페이지 판
+ const logo=document.getElementById('brand-template')?.content.querySelector('img')?.getAttribute('src')||'',me=(P.realSession||{}).user||P.user||{};
+ const rb=(href,icon,name,on)=>`<a class="rail-btn ${on?'on':''}" href="#${href}">${ic2(icon)}<span>${e2(name)}</span></a>`;
+ const rail=`<div class="rail"><a class="rail-logo" href="#home/overview" aria-label="홈">${logo?`<img src="${logo}" alt="">`:''}</a>${rb('home/overview','home','홈',state.group==='home')}${menu.map(([name,icon,items])=>{const on=items.some(x=>x[0]===cur);return `<div class="rail-g">${rb(items[0][0],icon,name,on)}<div class="rail-pan" role="menu" aria-label="${e2(name)}"><p class="rail-ttl">${e2(name)}</p>${items.map(([r,ic3,nm])=>`<a class="rail-link ${r===cur?'active':''}" href="#${r}" ${r===cur?'aria-current="page"':''}>${ic2(ic3)}<span>${e2(nm||P.pageLabel(r))}</span></a>`).join('')}</div></div>`;}).join('')}<span class="rail-me" title="${e2(me.name||'')}">${e2(String(me.name||'').slice(0,1))}</span></div>`;
+ return rail+list;};
+// 메뉴 위에 마우스를 올리면 옅은 띠가 그 줄로 부드럽게 미끄러져 감(나가면 사라짐)
+{const ink=nav=>{let i=nav.querySelector(':scope>.nav-ink');if(!i){i=document.createElement('span');i.className='nav-ink';i.setAttribute('aria-hidden','true');nav.prepend(i);}return i;};
+ document.addEventListener('pointerover',ev=>{if(ev.pointerType&&ev.pointerType!=='mouse')return;const it=ev.target.closest?.('.sidebar nav>.nav-item');if(!it)return;const nav=it.parentElement,i=ink(nav),first=!i.classList.contains('on');if(first)i.style.transition='none';i.style.transform=`translateY(${it.offsetTop}px)`;i.style.height=it.offsetHeight+'px';if(first){i.getBoundingClientRect();i.style.transition='';}i.classList.add('on');i.classList.toggle('over-active',it.classList.contains('active'));});
+ document.addEventListener('pointerout',ev=>{const nav=ev.target.closest?.('.sidebar nav');if(!nav||nav.contains(ev.relatedTarget))return;nav.querySelector(':scope>.nav-ink')?.classList.remove('on');});}
+// 사이드바 시안 비교용(고르면 지움): ?side=1|2
+try{const v=new URLSearchParams(location.search).get('side');if(v)document.documentElement.dataset.side=v;}catch(_e){}
 const aaGroups=()=>P.navigation.filter(g=>!((g.id==='reports'||g.id==='finance')&&P.user?.vice)&&(g.roles.includes(state.role)||g.id==='students'&&P.user?.vice));
 // 전체 메뉴 구성(시안 그대로): 분류 → 소분류 → 메뉴(경로, 아이콘, 이름 바꿀 때만 세 번째 값). 권한 없는 메뉴·빈 분류는 빠져요.
 const AA_MENU=P.sideMenu.map(([name,,items],k)=>['m'+k,name,[['',items]]]);
