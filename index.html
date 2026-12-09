@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612031518">
+  <meta name="app-build" content="202612090056">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2586,6 +2586,213 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
  .ex-tag{width:54px;font-size:11px}
  .ex-row .ex-c-go,.ex-row::before{display:none}
 }
+/* ── 연주회·콩쿠르: 위 행사 카드 + 아래 참가 표 / 학생별 이력(연주회·콩쿠르 따로) ── */
+.evt-root{--ev-line:#ECE8E4;--ev-hair:#F3F0ED;--ev-ink:#1E1915;--ev-sub:#6F6760;--ev-faint:#A39B94;--ev-choc:#3D2B1F;--ev-brass:#B8893B;--ev-brass-soft:#F6EEDF;--ev-comp:#8E3B46;color:var(--ev-ink);font-variant-numeric:tabular-nums}
+.evt-root section{background:#fff;border:1px solid var(--ev-line);border-radius:12px}
+.evt-root h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.015em}
+.evt-root h3{margin:0;font-size:15px;font-weight:700}
+.evt-none{margin:0;padding:28px 16px;text-align:center;font-size:13px;color:var(--ev-faint)}
+.evt-kind{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ev-sub);white-space:nowrap}
+.evt-kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ev-brass)}
+.evt-kind.competition::before{background:var(--ev-comp)}
+.evt-dd{font-style:normal;font-size:11.5px;font-weight:700;white-space:nowrap;color:var(--ev-faint)}
+.evt-dd.soon{color:var(--ev-choc)}
+.evt-dd.now{color:#E23D7A}
+.evt-tbd{color:var(--ev-faint);font-weight:400}
+.evt-dash{color:#CFC8C1}
+.evt-res{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--ev-line);border-radius:5px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--ev-sub)}
+.evt-res.top{border-color:#E2CFA6;color:#8A6424;background:var(--ev-brass-soft)}
+.evt-memo{display:flex;gap:10px;align-items:flex-start;margin:0 18px 4px;padding:10px 12px;border-radius:8px;background:#FBF9F6;border:1px solid var(--ev-hair);font-size:13px;color:var(--ev-sub)}
+.evt-memo .icon{flex:none;width:15px;height:15px;margin-top:2px;color:var(--ev-brass)}
+.evt-memo p{margin:0;white-space:pre-wrap;line-height:1.55}
+.evt-tools{display:flex;align-items:center;gap:10px;padding:14px 18px 12px}
+.evt-tools h3{white-space:nowrap}
+.evt-count{margin-left:6px;font-size:13px;font-weight:500;color:var(--ev-faint)}
+.evt-tools-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+.evt-search.wide{display:flex;margin:0 0 10px}.evt-search.wide input{width:100%}
+.evt-csv,.evt-add,.evt-new{display:inline-flex;align-items:center;gap:6px;height:32px;min-height:0;padding:0 12px;font-size:13px}
+.evt-csv .icon,.evt-add .icon,.evt-new .icon{width:14px;height:14px}
+.evt-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 16px 44px;text-align:center}
+.evt-empty b{font-size:14.5px}.evt-empty span{font-size:13px;color:var(--ev-sub)}
+.evt-empty .btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
+.evt-empty.big{background:#fff;border:1px solid var(--ev-line);border-radius:12px}
+/* 표 (참가 학생 · 학생별 이력) */
+.evt-tw{overflow:auto;border-top:1px solid var(--ev-line)}
+.evt-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.evt-table th{position:sticky;top:0;z-index:1;height:38px;padding:0 12px;background:#FBF9F6;border-bottom:1px solid var(--ev-line);text-align:left;font-size:12px;font-weight:500;color:var(--ev-sub);white-space:nowrap}
+.evt-table td{height:48px;padding:6px 12px;border-bottom:1px solid var(--ev-hair);vertical-align:middle}
+.evt-table tbody tr{cursor:pointer;transition:background .15s}
+.evt-table tbody tr:hover{background:#FAF8F6}
+.evt-table tbody tr:focus-visible{outline:2px solid var(--ev-choc);outline-offset:-2px}
+.evt-table tbody tr.on{background:var(--ev-brass-soft)}
+.evt-table .n{width:44px;text-align:right;color:var(--ev-faint);font-size:12.5px}
+.evt-table .g{width:64px;white-space:nowrap}
+.evt-table .r{width:92px}
+.evt-table .c{width:72px;text-align:right;white-space:nowrap;color:var(--ev-sub)}.evt-table .c b{color:var(--ev-ink);margin-right:1px}
+.evt-table .nm{width:96px;white-space:nowrap;font-weight:500}.evt-table .nm b{font-weight:700}
+.evt-table .sc{width:130px;white-space:nowrap;color:var(--ev-sub)}
+.evt-table .nm small,.evt-table .lt small{display:block;margin-top:2px;font-size:12px;color:var(--ev-faint);font-weight:400}
+.evt-table td.pc{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ev-ink)}
+.evt-table th.pc{color:var(--ev-ink);font-weight:700}
+.evt-table .m{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--ev-sub)}
+.evt-table td.m{width:22%}
+.evt-bar{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.evt-year{display:flex;align-items:center;gap:4px}
+.evt-year strong{min-width:64px;text-align:center;font-size:16px;font-weight:700}
+.evt-year .ex-arrow.prev .icon{transform:rotate(180deg)}
+.evt-bar .evt-new{margin-left:auto}
+.evt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px;margin-bottom:14px}
+.evt-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:0;margin:0;padding:14px 16px 13px;border:1px solid var(--ev-line);border-radius:12px;background:#fff;text-align:left;font:inherit;color:var(--ev-ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.evt-card:hover{border-color:#D9CFC4}
+.evt-card.on{border-color:var(--ev-choc);box-shadow:0 0 0 1px var(--ev-choc)}
+.evt-ct{display:flex;align-items:center;justify-content:space-between}
+.evt-cn{font-size:15.5px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evt-cm{font-size:12.5px;color:var(--ev-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evt-cc{margin-top:4px;padding-top:9px;border-top:1px solid var(--ev-hair);font-size:12.5px;color:var(--ev-sub)}.evt-cc b{color:var(--ev-ink);font-size:14px}
+.evt-detail{overflow:hidden}
+.evt-dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 12px}
+.evt-dk{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:12.5px;color:var(--ev-sub)}
+/* 학생별 이력: 왼쪽 학생 표 + 오른쪽 이력 */
+.evt-sv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.evt-spane{padding:14px 0 0}
+.evt-spane>.evt-search{margin:0 14px 12px}
+.evt-spane.detail{padding:16px 18px;position:sticky;top:12px}
+.evt-sh{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.evt-sh span{font-size:13px;color:var(--ev-sub)}
+.evt-tl{position:relative;margin:0;padding:0;list-style:none}
+.evt-tl::before{content:"";position:absolute;left:94px;top:6px;bottom:6px;width:1px;background:var(--ev-line)}
+.evt-tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;padding:0 0 12px}
+.evt-tld{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:11px 8px 0 0;font-size:12.5px}
+.evt-tld b{font-weight:700}
+.evt-tld .evt-kind{font-size:11.5px}
+.evt-tlc{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;min-height:0;margin:0;padding:10px 12px;border:1px solid var(--ev-line);border-radius:10px;background:#fff;text-align:left;font:inherit;color:var(--ev-ink);cursor:pointer;transition:border-color .2s}
+.evt-tlc::before{content:"";position:absolute;left:-17px;top:15px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--ev-choc)}
+.evt-tlc:hover{border-color:#D9CFC4}
+.evt-tlt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ev-sub)}.evt-tlt b{color:var(--ev-ink);font-weight:500}
+.evt-tlp{font-size:14.5px;font-weight:700}
+.evt-tlc small{font-size:12.5px;color:var(--ev-sub)}
+.evt-pmemo{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;color:var(--ev-sub)}
+.evt-pmemo .icon{flex:none;width:13px;height:13px;margin-top:2px;color:var(--ev-brass)}
+.evt-back{display:none}
+/* 학생별 이력: 연주회/콩쿠르 고르기 · 다른 종류로 건너가기 */
+.evt-ktabs{display:grid;grid-template-columns:1fr 1fr;margin:-14px 0 12px;border-bottom:1px solid var(--ev-line)}
+.evt-ktab{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;min-height:0;margin:0 0 -1px;padding:0 12px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ev-faint);cursor:pointer;transition:color .2s,border-color .2s}
+.evt-ktab .evt-kind{font-size:14px;color:inherit}
+.evt-ktab em{font-style:normal;font-size:12.5px;font-weight:500;color:var(--ev-faint)}
+.evt-ktab:hover{color:var(--ev-sub)}
+.evt-ktab.on{color:var(--ev-ink);border-bottom-color:var(--ev-choc)}
+.evt-other{display:inline-flex;align-items:center;gap:2px;height:28px;min-height:0;margin:0 0 0 auto;padding:0 6px 0 10px;border:1px solid var(--ev-line);border-radius:6px;background:#fff;font:inherit;font-size:12.5px;color:var(--ev-sub);cursor:pointer}
+.evt-other .icon{width:12px;height:12px}.evt-other:hover{border-color:#D9CFC4;color:var(--ev-ink)}
+.evt-tld small{font-size:12px;color:var(--ev-sub)}
+.evt-table.stu .r{width:96px}
+/* 입력 창 */
+.evt-fev{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--ev-hair,#F3F0ED);font-size:13px;font-weight:500;color:#6F6760}
+.evt-hint{margin:2px 0 0;font-size:12.5px;color:#8A6424;min-height:0}
+.evt-hint:empty{display:none}
+.evt-view dl{display:grid;gap:10px;margin:0}
+.evt-view dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+.evt-view dt{font-size:12.5px;color:#6F6760}.evt-view dd{margin:0;font-weight:500;white-space:pre-wrap}
+/* 처음 로딩 뼈대 */
+.evt-skel{position:relative}
+.evt-skrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.evt-skrow i,.evt-skbody i{display:block;height:96px;border-radius:12px;background:#F1EEEA}
+.evt-skbody{display:grid;gap:8px;padding:16px;border:1px solid #ECE8E4;border-radius:12px;background:#fff}.evt-skbody i{height:40px;border-radius:6px;background:#F5F2EF}
+/* PC 좁은 폭 */
+@media(max-width:1280px) and (min-width:901px){.evt-tools{flex-wrap:wrap}.evt-tools-r{margin-left:0;width:100%}.evt-search{flex:1}.evt-search input{width:100%}}
+/* ── 휴대폰 (900px 이하) ── */
+@media(max-width:900px){
+ .evt-bar{flex-wrap:wrap;gap:10px}.evt-bar>.seg-tabs:first-child{order:1}.evt-bar .evt-new{order:2}.evt-bar .evt-year{order:3;width:100%;justify-content:center}
+ .evt-ktabs{margin-top:-14px}
+ .evt-table.stu .r{width:auto;grid-column:2;grid-row:1;text-align:right}
+ .evt-cards{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 2px;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none}
+ .evt-cards::-webkit-scrollbar{display:none}
+ .evt-card{flex:none;width:76%;scroll-snap-align:start}
+ .evt-dk{flex-wrap:wrap;row-gap:2px}
+ .evt-root .evt-table td.g{color:var(--ev-sub)}
+ .evt-dh{padding:14px 14px 10px}.evt-dh .btn{height:34px;min-height:0;padding:0 10px;font-size:12.5px}
+ .evt-root h2{font-size:18px}
+ .evt-memo{margin:0 14px 4px}
+ .evt-tools{flex-wrap:wrap;padding:12px 14px 10px}
+ .evt-tools-r{margin-left:0;width:100%}
+ .evt-search{flex:1 1 0;min-width:0}.evt-search input{width:100%;height:40px;font-size:16px}
+ .evt-csv span{display:none}.evt-csv{width:40px;height:40px;padding:0;justify-content:center}
+ .evt-add{height:40px}
+ /* 표 → 카드 줄 */
+ .evt-tw{overflow:visible}
+ .evt-table thead{display:none}
+ .evt-table,.evt-table tbody{display:block}
+ .evt-table tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:10px;row-gap:3px;padding:11px 14px;border-bottom:1px solid var(--ev-hair)}
+ .evt-table td{display:block;height:auto;padding:0;border:0}
+ .evt-table .n{grid-row:1/4;width:auto;padding-top:1px;text-align:left}
+ .evt-table .nm{grid-column:2;grid-row:1}
+ .evt-table .sc{grid-column:2;grid-row:2;width:auto;font-size:12.5px;color:var(--ev-sub)}
+ .evt-table .g{grid-column:3;grid-row:1;width:auto;text-align:right;font-size:12.5px;color:var(--ev-sub)}
+ .evt-table td.pc{grid-column:2/4;grid-row:3;font-size:15.5px}
+ .evt-table .r{grid-column:3;grid-row:2;width:auto;text-align:right}
+ .evt-table .m{grid-column:2/4;grid-row:4;max-width:none;width:auto;white-space:normal;font-size:12.5px}
+ .evt-table .m:empty{display:none}
+ .evt-table.stu tr{grid-template-columns:minmax(0,1fr) auto}
+ .evt-table.stu td{grid-column:auto;grid-row:auto}
+ .evt-table.stu .lt{grid-column:1/3;font-size:12.5px;color:var(--ev-sub)}.evt-table.stu .lt small{display:inline;margin-left:6px}
+ .evt-table.stu .c{width:auto}
+ /* 학생별 이력: 목록 → 고르면 이력 */
+ .evt-sv{grid-template-columns:minmax(0,1fr)}
+ .evt-sv .evt-spane.detail{display:none;position:static;padding:14px}
+ .evt-sv.open .evt-spane:not(.detail){display:none}.evt-sv.open .evt-spane.detail{display:block}
+ .evt-back{display:inline-flex;align-items:center;gap:4px;height:34px;min-height:0;margin:0 0 6px -6px;padding:0 8px;border:0;background:none;font:inherit;font-size:13px;color:var(--ev-sub);cursor:pointer}
+ .evt-back .icon{width:14px;height:14px;transform:rotate(180deg)}
+ .evt-sh{flex-wrap:wrap}.evt-sh .evt-back{width:100%}
+ .evt-tl::before{left:80px}.evt-tl li{grid-template-columns:72px minmax(0,1fr);gap:16px}.evt-tlc::before{left:-15px}
+}
+/* ── 팝업 공통 (2026-12 새 디자인): 제목+한 줄 설명 · 항목 이름 위/입력칸 아래 · 고칠 수 없는 값은 이름표 · 아래 줄 왼쪽 삭제, 오른쪽 취소·저장 ── */
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)){--dl-line:#EEE9E3;--dl-ink:#1E1915;--dl-sub:#6F6760;--dl-faint:#A39B94;--dl-choc:#3D2B1F;--dl-x:24px;padding:0;border:0;border-radius:16px;box-shadow:0 0 0 1px rgba(30,20,12,.06),0 24px 60px -12px rgba(30,20,12,.28)}
+@media(min-width:901px){#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)){width:min(520px,calc(100vw - 32px));max-width:none}}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-heading{align-items:flex-start;margin:0;padding:22px 16px 0 var(--dl-x);border:0}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-heading h2{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.35;padding-top:3px}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-heading .icon-btn{width:36px;height:36px;min-width:36px;min-height:36px;margin:-2px 0 0;border:0;border-radius:10px;background:none;color:var(--dl-faint)}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-heading .icon-btn:hover{background:#F4F1ED;color:var(--dl-ink)}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-heading .icon-btn .icon{width:16px;height:16px}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-heading .icon-btn:focus-visible{outline:2px solid rgba(61,43,31,.35);outline-offset:0;box-shadow:none}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-content{padding:6px var(--dl-x) 0}
+#detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-foot{margin:22px 0 0;padding:14px var(--dl-x) 18px;border-top:1px solid var(--dl-line)}
+/* 제목 아래 한 줄 설명(어느 행사·어느 날짜) */
+#detail-dialog .evt-kind{color:#6F6760}#detail-dialog .evt-kind::before{background:#B8893B}#detail-dialog .evt-kind.competition::before{background:#8E3B46}
+#detail-dialog .evt-fev{display:flex;align-items:center;gap:8px;margin:0 0 22px;padding:0;border:0;font-size:13.5px;font-weight:500;color:var(--dl-sub)}
+/* 항목: 이름(왼쪽) · 선택 표시(오른쪽, 흐리게) / 입력칸(아래 한 줄 전체) */
+#detail-dialog .field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:8px;row-gap:8px;margin:0 0 18px;font-size:13px;font-weight:700;line-height:1.3;color:var(--dl-ink)}
+#detail-dialog .field>:is(input,select,textarea,div,.ex-amt-in,.dd,.dd-btn){grid-column:1/-1}
+#detail-dialog .field>span:first-child:not(.optional){grid-column:1}
+#detail-dialog .field .optional{justify-self:end;font-size:12px;font-weight:500;color:var(--dl-faint)}
+#detail-dialog .field :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){display:block;width:100%;height:46px;min-height:46px;margin:0;padding:0 14px;border:1px solid #E2DBD3;border-radius:10px;background-color:#fff;font:inherit;font-size:15px;font-weight:500;line-height:1.4;color:var(--dl-ink);box-shadow:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
+#detail-dialog .field :is(input,select,textarea):hover:not(:disabled):not(:focus){border-color:#CBBFB2}
+#detail-dialog .field :is(input,select,textarea):focus{outline:0;border-color:var(--dl-choc);box-shadow:0 0 0 3px rgba(61,43,31,.1)}
+#detail-dialog .field :is(input,textarea)::placeholder{color:#B7AFA7;font-weight:400}
+#detail-dialog .field textarea{height:auto;min-height:92px;padding:12px 14px;line-height:1.6;resize:vertical}
+#detail-dialog .field select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236F6760' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
+/* 고칠 수 없는 값(예: 학생) = 입력칸이 아니라 이름표 */
+#detail-dialog .field input:is(:disabled,[readonly]):not([type=checkbox]):not([type=radio]):not([type=range]){border-color:transparent;background:#F6F3EF;font-weight:700;color:var(--dl-ink);-webkit-text-fill-color:var(--dl-ink);opacity:1;cursor:default}
+#detail-dialog .live-form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+#detail-dialog .form-error{margin:0 0 4px;font-size:13px;font-weight:500;color:#B23A30}
+#detail-dialog .form-error:empty{display:none}
+#detail-dialog .evt-hint{margin:-6px 0 14px}
+/* 아래 줄: 왼쪽 삭제(글자) · 오른쪽 취소·저장 */
+#detail-dialog .form-actions{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;margin:24px calc(var(--dl-x) * -1) 0;padding:14px var(--dl-x) 18px;border-top:1px solid var(--dl-line);background:#fff}
+#detail-dialog .form-actions .btn{height:44px;min-height:44px;min-width:88px;padding:0 18px;border-radius:10px;font-size:14.5px;font-weight:700}
+#detail-dialog .form-actions .btn:not(.primary):not(.danger-link){border:1px solid #E2DBD3;background:#fff;color:var(--dl-ink)}
+#detail-dialog .form-actions .btn:not(.primary):not(.danger-link):hover{background:#F8F6F3}
+#detail-dialog .form-actions .btn.primary{min-width:108px}
+#detail-dialog .form-actions .danger-link{margin:0 auto 0 -10px;min-width:0;padding:0 10px;border:0;background:none;color:#B23A30;font-size:14px;font-weight:600}
+#detail-dialog .form-actions .danger-link:hover{background:#FBEFED;color:#9A2F26}
+#detail-dialog .form-actions .danger-link:first-child:last-child{margin-right:0}
+@media(max-width:900px){
+ #detail-dialog:not(:has(.rp2,.rp-form,.rp-view)){--dl-x:20px}
+ #detail-dialog:not(:has(.rp2,.rp-form,.rp-view)) .dialog-heading{padding-top:18px}
+ #detail-dialog .field :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select){height:48px;min-height:48px;font-size:16px}
+ #detail-dialog .field textarea{font-size:16px}
+ #detail-dialog .form-actions{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ #detail-dialog .form-actions .btn:not(.danger-link){flex:1;height:48px}
+ #detail-dialog .form-actions .danger-link{flex:none}
+}
 </style>
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer></script>
@@ -2618,7 +2825,7 @@ Piano.navigation=[
 {id:'settings',label:'관리자 설정',icon:'settings',roles:['director'],pages:[['accounts','계정·권한'],['hours','운영시간']]}
 ];
 // Pages wired to live data; others show a "준비" badge in the sidebar.
-Piano.readyPages=['memo/board','reports/weekly','finance/expenses','lessons/regular','lessons/makeup','lessons/attendance','lessons/history','students/list','teachers/list','operations/notices','settings/accounts'];
+Piano.readyPages=['memo/board','reports/weekly','finance/expenses','lessons/regular','lessons/makeup','lessons/attendance','lessons/history','students/list','teachers/list','operations/notices','operations/events','settings/accounts'];
 // 휴대폰 앱 화면(아래 탭·전체·메모 탭·주간/월간 A안)은 앱이면서 좁은 화면(900px 이하)일 때만. PC에서 앱을 열면 원래 넓은 화면.
 Piano.appUI=()=>!!globalThis.APP_MODE&&!!globalThis.matchMedia?.('(max-width:900px)').matches;
 Piano.honor=()=>Piano.user?.vice?'부원장님':Piano.user?.role==='director'?'원장님':'선생님';
@@ -2962,7 +3169,7 @@ P.weeklyForm=function(w){
  const days=w?`<label class="field">요일<select name="weekday" required>${[1,2,3,4,5,6].map(d=>`<option value="${d}" ${d===w.weekday?'selected':''}>${WD[d]}요일</option>`).join('')}</select></label>`
   :`<fieldset class="weekday-set" aria-describedby="err-weekdays"><legend>요일 (여러 개 선택 가능)</legend><div class="weekday-row six">${[1,2,3,4,5,6].map(d=>`<label class="weekday-pick"><input type="checkbox" name="weekday" value="${d}" ${String(d)===String(P.presetWeekday)?'checked':''}><span>${WD[d]}</span></label>`).join('')}</div>${fieldError('weekdays')}</fieldset>`;
  const duration=`<label class="field">수업 길이<select name="duration" required>${durs.map(m=>`<option value="${m}" ${Number(w?.duration||50)===m?'selected':''}>${m}분</option>`).join('')}</select></label>`;
- return `<form class="auth-form" data-operation="${w?'weekly.save':'weekly.quick'}" data-lesson-form="weekly" novalidate>${w?`<input type="hidden" name="id" value="${e(w.id)}"><input type="hidden" name="version" value="${w.version}">`:''}${w?student:`<label class="field">학생 이름 <span class="optional">(여러 명은 쉼표로)</span>${P.wqInput()}${fieldError('studentId')}</label><div class="wq-hint"></div>`}${w?'':days}<div class="live-form-grid">${w?days:''}${timeField(allSlots(),time)}${duration}</div><p class="series-preview" aria-live="polite"></p>${w?`<button type="button" class="btn abs-open-btn" data-abs-new="${e(w.studentId)}">결석 예정 등록</button>`:''}${w?`<button type="button" class="btn danger-link" data-weekly-delete="${e(w.id)}">이 수업 삭제</button>`:''}${lessonActions(w?'저장':'수업 추가',w?'저장 중…':'추가 중…')}</form>`;
+ return `<form class="auth-form" data-operation="${w?'weekly.save':'weekly.quick'}" data-lesson-form="weekly" novalidate>${w?`<input type="hidden" name="id" value="${e(w.id)}"><input type="hidden" name="version" value="${w.version}">`:''}${w?student:`<label class="field">학생 이름 <span class="optional">여러 명은 쉼표로</span>${P.wqInput()}${fieldError('studentId')}</label><div class="wq-hint"></div>`}${w?'':days}<div class="live-form-grid">${w?days:''}${timeField(allSlots(),time)}${duration}</div><p class="series-preview" aria-live="polite"></p>${w?`<button type="button" class="btn abs-open-btn" data-abs-new="${e(w.studentId)}">결석 예정 등록</button>`:''}${w?`<button type="button" class="btn danger-link" data-weekly-delete="${e(w.id)}">이 수업 삭제</button>`:''}${lessonActions(w?'저장':'수업 추가',w?'저장 중…':'추가 중…')}</form>`;
 };
 P.checkWeeklyForm=function(form,showAll){
  const f=new FormData(form),err={},editing=!!f.get('id'),time=String(f.get('time')||''),dur=Number(f.get('duration')),days=editing?[Number(f.get('weekday'))]:f.getAll('weekday').map(Number);
@@ -3008,7 +3215,7 @@ P.rosterStudentForm=function(s){
 P.teacherAccountFields=function(t){
  const a=t?.account;
  if(a)return `<fieldset class="weekday-set acct-set"><legend>로그인 계정</legend><p class="acct-id">아이디 <strong>${e(a.username)}</strong>${a.mustChange?' <span class="sub">· 첫 로그인 때 비밀번호 변경</span>':''}</p><div class="live-form-grid">${select('계정 사용','accountStatus',[['active','사용'],['disabled','중지']],a.status)}${input('새 임시 비밀번호 (바꿀 때만)','newPassword','',false,'password','autocomplete="new-password" minlength="8" maxlength="128"')}</div><button type="button" class="btn danger-link" data-del="account" data-id="${e(a.id)}">계정 삭제</button></fieldset>`;
- return `<fieldset class="weekday-set acct-set"><legend>로그인 계정 <span class="optional">(만들 때만 입력)</span></legend><div class="live-form-grid">${input('로그인 아이디','username','',false,'text','autocomplete="off" pattern="[a-z][a-z0-9_.-]{2,31}" maxlength="32" placeholder="예: kimjieun"')}${input('초기 비밀번호 (8자 이상)','newPassword','',false,'password','autocomplete="new-password" minlength="8" maxlength="128"')}</div><p class="sub">영문 소문자로 시작해요. 첫 로그인 때 비밀번호를 바꾸게 돼요.</p></fieldset>`;
+ return `<fieldset class="weekday-set acct-set"><legend>로그인 계정 <span class="optional">만들 때만 입력</span></legend><div class="live-form-grid">${input('로그인 아이디','username','',false,'text','autocomplete="off" pattern="[a-z][a-z0-9_.-]{2,31}" maxlength="32" placeholder="예: kimjieun"')}${input('초기 비밀번호 (8자 이상)','newPassword','',false,'password','autocomplete="new-password" minlength="8" maxlength="128"')}</div><p class="sub">영문 소문자로 시작해요. 첫 로그인 때 비밀번호를 바꾸게 돼요.</p></fieldset>`;
 };
 P.rosterTeacherForm=function(t){
  const p=t?(P.data.teacherProfiles||[]).find(x=>x.id===t.id)||{instruments:[]}:{instruments:[]};
@@ -3064,7 +3271,7 @@ P.taskForm=t=>{
  const a=t?.assignee||'me',teachers=P.user.role==='director'?(P.data.teachers||[]).filter(x=>x.status==='active').sort((x,y)=>x.name.localeCompare(y.name,'ko')):[];
  const opt=(v,label)=>`<option value="${e(v)}" ${a===v?'selected':''}>${e(label)}</option>`;
  const who=`<label class="field">담당<select name="assignee">${opt('me',P.user.role==='director'?'나 (원장)':'나')}${opt('all','전체 공유 (모두 보기)')}${teachers.length?`<optgroup label="선생님에게 배정">${teachers.map(x=>opt('t:'+x.id,x.name+' 선생님')).join('')}</optgroup>`:''}</select></label>`;
- return `<form class="auth-form task-dialog" data-operation="tasks.manage"><input type="hidden" name="op" value="${t?'edit':'create'}">${t?`<input type="hidden" name="id" value="${e(t.id)}"><input type="hidden" name="version" value="${t.version}">`:''}<label class="field">할 일<input name="title" maxlength="80" required placeholder="예) 11월 원비 안내 문자 보내기" value="${t?e(t.title):''}"></label><div class="live-form-grid">${who}<label class="field">마감일 <span class="optional">(선택)</span><input type="date" name="dueDate" value="${e(t?.dueDate||'')}"></label></div><label class="field">메모 <span class="optional">(선택)</span><textarea name="detail" maxlength="200" rows="3" placeholder="필요하면 자세한 내용을 적어 주세요.">${t?e(t.detail||''):''}</textarea></label><label class="task-flag"><input type="checkbox" name="priority" value="high" ${t?.priority==='high'?'checked':''}><span>중요 업무로 표시</span></label>${lessonActions(t?'저장':'할 일 등록',t?'저장 중…':'등록 중…')}</form>`;
+ return `<form class="auth-form task-dialog" data-operation="tasks.manage"><input type="hidden" name="op" value="${t?'edit':'create'}">${t?`<input type="hidden" name="id" value="${e(t.id)}"><input type="hidden" name="version" value="${t.version}">`:''}<label class="field">할 일<input name="title" maxlength="80" required placeholder="예) 11월 원비 안내 문자 보내기" value="${t?e(t.title):''}"></label><div class="live-form-grid">${who}<label class="field">마감일 <span class="optional">선택</span><input type="date" name="dueDate" value="${e(t?.dueDate||'')}"></label></div><label class="field">메모 <span class="optional">선택</span><textarea name="detail" maxlength="200" rows="3" placeholder="필요하면 자세한 내용을 적어 주세요.">${t?e(t.detail||''):''}</textarea></label><label class="task-flag"><input type="checkbox" name="priority" value="high" ${t?.priority==='high'?'checked':''}><span>중요 업무로 표시</span></label>${lessonActions(t?'저장':'할 일 등록',t?'저장 중…':'등록 중…')}</form>`;
 };
 const dueText=d=>{if(!d)return '';const diff=Math.round((new Date(d+'T00:00:00Z')-new Date(P.data.date+'T00:00:00Z'))/864e5);return `<em class="task-due ${diff<0?'over':diff<=1?'soon':''}">마감 ${Number(d.slice(5,7))}.${Number(d.slice(8))}${diff<0?' · 지남':diff===0?' · 오늘':''}</em>`;};
 const taskTags=t=>`${t.priority==='high'?'<em class="task-tag high">중요</em>':''}${t.assignedToMe?'<em class="task-tag from">원장님 배정</em>':''}${t.unseen?'<em class="task-tag new">NEW</em>':''}${P.user.role==='director'&&t.assigneeName?`<em class="task-tag who">${e(t.assigneeName)} 담당</em>`:''}${t.visibility==='all'?'<em class="task-tag">공유</em>':''}`;
@@ -3161,12 +3368,13 @@ P.page=function(state){
  if(state.group==='memo')return P.appMemo();
  const group=P.navigation.find(g=>g.id===state.group),page=group.pages.find(p=>p[0]===state.page),key=state.group+'/'+state.page;
  const EN={'lessons/regular':'REGULAR LESSONS','lessons/makeup':'MAKEUP LESSONS','lessons/attendance':'ATTENDANCE','lessons/history':'CHANGE LOG','reports/weekly':'PARENT REPORT','students/list':'STUDENTS','students/consultations':'CONSULTATIONS','teachers/list':'TEACHERS','teachers/workload':'TEACHING LOAD','teachers/payroll':'PAYROLL','teachers/leave':'TEACHER LEAVE','marketing/content':'CONTENT CALENDAR','marketing/campaigns':'CAMPAIGNS','marketing/funnel':'FUNNEL','marketing/reviews':'REVIEWS','finance/summary':'MONTHLY P&L','finance/expenses':'EXPENSES','finance/analysis':'ANALYSIS','operations/notifications':'AUTO NOTICES','operations/notices':'NOTICES','operations/events':'EVENTS','settings/accounts':'ACCOUNTS','settings/hours':'HOURS'};
- const DESC={'lessons/regular':'요일별 정규 수업 시간표에서 학생을 배정하고 옮겨요.','lessons/makeup':'보강 일정을 주간·월간으로 보고, 빈 칸을 눌러 바로 등록해요.','lessons/attendance':'수업별 출결을 확인하고 결석·보강을 이어서 처리해요.','lessons/history':'선생님들이 수업을 등록·변경한 기록을 확인해요.','finance/expenses':'학원에서 산 물품을 한 줄씩 적고, 달마다 얼마 썼는지 한눈에 봐요. 월세 같은 고정지출은 빼요.','reports/weekly':'학생마다 이번 주 레슨 이야기를 써서 카톡 카드로 보내고, 보냄·열람을 확인해요.','students/list':'재원 학생과 수강 조건을 관리해요. 수업 요일은 정규 수업 시간표에서 정해요.','settings/accounts':'원장 계정과 로그인 권한을 관리해요.','operations/notices':'학원 소식과 공지를 올리고 함께 확인해요.','teachers/list':'강사 기본 정보와 담당 과목, 로그인 계정을 관리해요.'};
+ const DESC={'lessons/regular':'요일별 정규 수업 시간표에서 학생을 배정하고 옮겨요.','lessons/makeup':'보강 일정을 주간·월간으로 보고, 빈 칸을 눌러 바로 등록해요.','lessons/attendance':'수업별 출결을 확인하고 결석·보강을 이어서 처리해요.','lessons/history':'선생님들이 수업을 등록·변경한 기록을 확인해요.','operations/events':'연주회·콩쿠르마다 참가 학생과 곡을 정리하고, 학생별 참가 이력을 봐요.','finance/expenses':'학원에서 산 물품을 한 줄씩 적고, 달마다 얼마 썼는지 한눈에 봐요. 월세 같은 고정지출은 빼요.','reports/weekly':'학생마다 이번 주 레슨 이야기를 써서 카톡 카드로 보내고, 보냄·열람을 확인해요.','students/list':'재원 학생과 수강 조건을 관리해요. 수업 요일은 정규 수업 시간표에서 정해요.','settings/accounts':'원장 계정과 로그인 권한을 관리해요.','operations/notices':'학원 소식과 공지를 올리고 함께 확인해요.','teachers/list':'강사 기본 정보와 담당 과목, 로그인 계정을 관리해요.'};
  const lead=DESC[key]||P.pageSpecs?.[key]?.desc||(group.label+' · '+(P.user.role==='director'?'원장':'담당 강사')+' 권한');
  const head=`<div class="page-heading"><div><p class="eyebrow">${e(EN[key]||'ALWAYS PIANO')}</p><h1>${e(page[1])}</h1><p class="lead">${e(lead)}</p></div></div>`;
  let body='';
  if(key==='reports/weekly')body=P.reportsPage();
  else if(key==='finance/expenses')body=P.expensesPage();
+ else if(key==='operations/events')body=P.eventsPage();
  else if(key==='students/list')body=P.rosterStudentsPage();
  else if(key==='teachers/list')body=P.rosterTeachersPage();
  else if(state.group==='lessons'){
@@ -3234,7 +3442,7 @@ P.attendanceForm=function(source,date){
  <fieldset class="att-set"><legend>출결</legend><div class="att-row">${pick('status','present','출석',r?.status==='present')}${pick('status','absent','결석',r?.status==='absent'||r?.status==='planned')}${r&&r.status!=='planned'?pick('status','void','기록 취소',false):''}</div></fieldset>
  <fieldset class="att-set att-deduct"><legend>결석 처리</legend><div class="att-row">${pick('deduct','yes','1회 차감',r?.status==='absent'&&r.deduct==='yes',lock?'disabled':'')}${pick('deduct','no','차감 안 함',r?.status==='absent'&&r.deduct==='no')}</div><p class="sub">사유와 상관없이 직접 골라 주세요.</p></fieldset>
  ${r?.status==='planned'?'<p class="att-note">결석 예정으로 등록된 수업이에요. 1회 차감 / 차감 안 함을 골라 확정해 주세요.</p>':''}${lock?'<p class="att-note">원수업에서 이미 1회 차감했어요. 이 보강은 출석해도 차감하지 않아요.</p>':''}
- <label class="field">사유·메모 <span class="optional">(선택)</span><input name="reason" maxlength="200" value="${e(r?.reason||'')}"></label>
+ <label class="field">사유·메모 <span class="optional">선택</span><input name="reason" maxlength="200" value="${e(r?.reason||'')}"></label>
  ${s.rec?.history?`<details class="att-history"><summary>정정 이력</summary><pre>${e(s.rec.history)}</pre></details>`:''}${s.rec?`<p class="sub">마지막 처리: ${e(s.rec.recordedByName)} · ${e((s.rec.recordedAt||'').slice(0,16).replace('T',' '))}</p>`:''}
  ${lessonActions(r&&r.status!=='planned'?'정정 저장':'출결 저장','저장 중…')}</form>`;
 };
@@ -3321,7 +3529,7 @@ P.absenceDetail=function(id){
  const hist=a.history?`<details class="att-history"><summary>변경 이력</summary><pre>${e(a.history)}</pre></details>`:'';
  const confirm=a.date<=today?`<button type="button" class="btn" data-att-open="${e(a.source)}|${e(a.date)}">${a.status==='planned'?'출결 확정하기':'출결 정정'}</button>`:'';
  if(a.status!=='planned')return `<div class="auth-form">${info}${a.reason?`<p class="att-line"><span class="sub">사유</span> ${e(a.reason)}</p>`:''}${hist}<div class="form-actions"><button type="button" class="btn" data-action="close-dialog">닫기</button>${confirm}</div></div>`;
- return `<form class="auth-form" data-operation="absence.plan"><input type="hidden" name="op" value="edit"><input type="hidden" name="id" value="${e(a.id)}"><input type="hidden" name="version" value="${a.version}">${info}<label class="field">사유 <span class="optional">(선택)</span><input name="reason" maxlength="200" value="${e(a.reason)}"></label>${hist}${confirm?`<p class="att-note">수업일이 되면 출결에서 1회 차감 / 차감 안 함을 골라 확정해 주세요.</p>${confirm}`:''}<button type="button" class="btn danger-link" data-abs-cancel>결석 예정 취소</button>${lessonActions('사유 저장','저장 중…')}</form>`;
+ return `<form class="auth-form" data-operation="absence.plan"><input type="hidden" name="op" value="edit"><input type="hidden" name="id" value="${e(a.id)}"><input type="hidden" name="version" value="${a.version}">${info}<label class="field">사유 <span class="optional">선택</span><input name="reason" maxlength="200" value="${e(a.reason)}"></label>${hist}${confirm?`<p class="att-note">수업일이 되면 출결에서 1회 차감 / 차감 안 함을 골라 확정해 주세요.</p>${confirm}`:''}<button type="button" class="btn danger-link" data-abs-cancel>결석 예정 취소</button>${lessonActions('사유 저장','저장 중…')}</form>`;
 };
 // 결석 보드 요일 칸 → 이름 바로 입력 팝업: 그날 수업이 있는 학생만, 그날 수업 전부를 결석 예정으로.
 P.absDaySessions=date=>P.sessionsOn(date,true).filter(s=>!(s.rec&&s.rec.status!=='void'));
@@ -3362,7 +3570,7 @@ P.dayNotes=date=>(P.data.dateNotes||[]).filter(n=>n.date===date);
 P.dayNoteForm=(date,n)=>`<form class="auth-form" data-dn-form="${e(n?n.id:'')}" data-date="${e(date)}"><label class="field">${e(P.dayLabel(date))} 메모<textarea name="text" maxlength="300" rows="3" required placeholder="예: 휴원, 발표회 리허설">${e(n?.text||'')}</textarea></label><p class="att-note">모든 선생님께 보여요.</p><p class="form-error" role="alert"></p><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">${n?'저장':'추가'}</button></div></form>`;
 P.consultsOn=date=>(P.data.consults||[]).filter(c=>c.date===date).sort((a,b)=>String(a.time).localeCompare(String(b.time))||a.name.localeCompare(b.name,'ko'));
 P.csTimes=()=>{const r=[];for(let m=9*60;m<=21*60;m+=30)r.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return r;};
-P.csFields=(c,date)=>`<div class="live-form-grid"><label class="field">상담일<input type="date" name="date" value="${e(c?.date||date)}" required></label><label class="field">시간<select name="time"><option value="">시간 미정</option>${P.csTimes().map(t=>`<option ${t===(c?c.time:'15:00')?'selected':''}>${t}</option>`).join('')}</select></label></div><label class="field">이름<input name="name" maxlength="80" required value="${e(c?.name||'')}" placeholder="예: 김하린 어머님, 신규 문의"></label><label class="field">메모 <span class="optional">(선택 · 원장·부원장만 보여요)</span><textarea name="memo" maxlength="500" rows="3">${e(c?.memo||'')}</textarea></label>`;
+P.csFields=(c,date)=>`<div class="live-form-grid"><label class="field">상담일<input type="date" name="date" value="${e(c?.date||date)}" required></label><label class="field">시간<select name="time"><option value="">시간 미정</option>${P.csTimes().map(t=>`<option ${t===(c?c.time:'15:00')?'selected':''}>${t}</option>`).join('')}</select></label></div><label class="field">이름<input name="name" maxlength="80" required value="${e(c?.name||'')}" placeholder="예: 김하린 어머님, 신규 문의"></label><label class="field">메모 <span class="optional">선택 · 원장·부원장만 보여요</span><textarea name="memo" maxlength="500" rows="3">${e(c?.memo||'')}</textarea></label>`;
 // 상담 상세: 원장·부원장은 수정·삭제, 강사는 보기만.
 P.consultDetail=function(id){const c=(P.data.consults||[]).find(x=>x.id===id);if(!c)return '<p class="empty-cell">상담 일정을 찾을 수 없습니다.</p>';
  if(P.user.role!=='director')return `<div class="auth-form"><p class="att-line"><strong>${e(c.name)}</strong> · 상담</p><p>${e(P.dayLabel(c.date))} ${e(c.time||'시간 미정')}</p><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">닫기</button></div></div>`;
@@ -3377,7 +3585,7 @@ P.dayForm=function(date,mode){const ss=P.absDaySessions(date),absNames=[...new S
 P.absSel=P.absSel||new Map();
 P.absenceForm=function(sid){
  const today=P.ac().today||P.data.date;P.absSid=sid;P.absSel=new Map();P.absMonth=today.slice(0,7);
- return `<form class="auth-form abs-form" data-operation="absence.plan"><input type="hidden" name="op" value="create"><p class="att-line"><strong>${e(nameOf(sid))}</strong> · 결석할 수업을 달력에서 눌러 주세요 (여러 개 선택 가능)</p><div id="abs-cal">${P.absCal()}</div><div id="abs-sel">${P.absSelList()}</div><label class="field">사유 <span class="optional">(선택)</span><input name="reason" maxlength="200" placeholder="예: 가족 여행"></label>${lessonActions('결석 예정 저장','저장 중…')}</form>`;
+ return `<form class="auth-form abs-form" data-operation="absence.plan"><input type="hidden" name="op" value="create"><p class="att-line"><strong>${e(nameOf(sid))}</strong> · 결석할 수업을 달력에서 눌러 주세요 (여러 개 선택 가능)</p><div id="abs-cal">${P.absCal()}</div><div id="abs-sel">${P.absSelList()}</div><label class="field">사유 <span class="optional">선택</span><input name="reason" maxlength="200" placeholder="예: 가족 여행"></label>${lessonActions('결석 예정 저장','저장 중…')}</form>`;
 };
 P.absCal=function(){
  const today=P.ac().today||P.data.date,m=P.absMonth,first=m+'-01',start=shiftDay(first,-wdOf(first)),cells=[];
@@ -3408,7 +3616,7 @@ P.originOptions=function(sid,current=''){
  const inst=id=>a.courses.find(c=>c.courseId===id)?.instrument||'';
  return `<option value="">연결 안 함</option>${abs.map(x=>`<option value="${e(x.id)}" ${x.id===current?'selected':''}>${e(inst(x.courseId))} ${mdText(x.date)} 결석 (${x.deduct==='yes'?'차감됨':'차감 안 함'})</option>`).join('')}${short.map(o=>`<option value="${e(o.v)}" ${o.v===current?'selected':''}>${e(o.t)}</option>`).join('')}`;
 };
-P.originField=function(r,sid){const k=r&&P.ac().makeupLinks[r.id],cur=k?(k.originId||`month:${k.courseId}:${k.month}`):'';return `<label class="field origin-field">원수업 연결 <span class="optional">(선택)</span><select name="origin" data-origin-for>${P.originOptions(sid,cur)}</select></label>`;};
+P.originField=function(r,sid){const k=r&&P.ac().makeupLinks[r.id],cur=k?(k.originId||`month:${k.courseId}:${k.month}`):'';return `<label class="field origin-field">원수업 연결 <span class="optional">선택</span><select name="origin" data-origin-for>${P.originOptions(sid,cur)}</select></label>`;};
 // 학생 관리: course conditions edited inline in the student dialog and saved with the same 저장 (roster.student courses[]).
 const cfOpt=(v,l,s)=>`<option value="${e(v)}" ${s?'selected':''}>${e(l)}</option>`;
 const cfTeachers=sel=>cfOpt('','없음 (공동)',!sel)+P.data.teachers.filter(t=>t.status==='active').map(t=>cfOpt(t.id,t.name,t.id===sel)).join('');
@@ -3427,7 +3635,7 @@ P.courseFields=function(sid){
  const list=sid?P.ac().courses.filter(c=>c.studentId===sid):[],active=list.filter(c=>c.terms.some(t=>!t.endDate)),ended=list.filter(c=>!c.terms.some(t=>!t.endDate));
  return `<div class="student-courses"><div class="sc-head"><h3 class="pay-title">수강 조건</h3><button type="button" class="btn" data-cf-add>${ic('plus')}수강 과정 추가</button></div>
  <div class="cf-list">${active.map((c,i)=>P.cfRow(i,c)).join('')}</div>${active.length?'':'<p class="cf-empty">아직 수강 조건이 없어요. 수강 과정 추가를 눌러 입력해 주세요.</p>'}
- <label class="field cf-date">적용일 <span class="optional">(새 과정 시작 · 조건 변경 · 종료에 쓰여요)</span><input type="date" name="cfDate" value="${e(P.ac().today||P.data.date)}"></label>
+ <label class="field cf-date">적용일 <span class="optional">새 과정 시작 · 조건 변경 · 종료에 쓰여요</span><input type="date" name="cfDate" value="${e(P.ac().today||P.data.date)}"></label>
  ${ended.length?`<p class="cf-info">종료된 과정: ${ended.map(c=>e(c.instrument)).join(', ')}</p>`:''}<p class="cf-info">월정액 = 한 달 금액만 · 월 횟수형 = 한 달 N회 약정 · 회차권형 = N회 묶음(다 쓰면 다음 수강료 요청)</p></div>`;
 };
 // Read the inline rows into courses.save payloads; untouched rows are skipped.
@@ -4046,7 +4254,7 @@ P.exSubmit=async function(fm){const f=readForm(fm);f.bad=[];if(!isDate(f.date))f
  try{await P.api('expenses.save',rec,crypto.randomUUID());done();P.ex.form=Object.assign(blank(),{date:f.date});
   P.saving(`${rec.item} · ${won(rec.amount)}원 등록 완료${ymOf(rec.date)!==P.ex.month?` (${mNum(rec.date)}월)`:''}`,'done');P.exClearCache();await P.loadExpenses();F(box(),'item')?.focus();}
  catch(err){done();f.err=err.message;const el=fm.querySelector('.ex-err');if(el)el.textContent='! '+err.message;}};
-P.exForm=function(x){return `<form class="auth-form ex-form" data-ex-form="${e(x.id)}"><div class="live-form-grid"><label class="field">날짜<input type="date" name="date" value="${e(x.date)}" required></label><label class="field">금액<span class="ex-amt-in"><input name="amount" value="${won(x.amount)}" inputmode="numeric" required data-ex-money><em>원</em></span></label></div><label class="field">품목<input name="item" maxlength="80" required value="${e(x.item)}"></label><div class="live-form-grid"><label class="field">수량 <span class="optional">(선택)</span><input name="qty" maxlength="20" value="${e(x.qty)}" placeholder="예: 2봉지"></label><label class="field">구매처 <span class="optional">(선택)</span><input name="store" maxlength="30" value="${e(x.store)}" list="ex-stores2"><datalist id="ex-stores2">${(P.ex.data?.stores||[]).map(s=>`<option value="${e(s)}">`).join('')}</datalist></label></div><div class="field"><span>분류</span><div class="ex-catpick" role="radiogroup" aria-label="분류">${CATS.map(c=>`<label><input type="radio" name="category" value="${c}" ${c===x.category?'checked':''}><span>${dot(c)}${c}</span></label>`).join('')}</div></div><label class="field">메모 <span class="optional">(선택)</span><textarea name="memo" maxlength="300" rows="2">${e(x.memo)}</textarea></label><p class="form-error" role="alert"></p><button type="button" class="btn danger-link" data-ex-delete="${e(x.id)}">이 지출 삭제</button><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">저장</button></div></form>`;};
+P.exForm=function(x){return `<form class="auth-form ex-form" data-ex-form="${e(x.id)}"><div class="live-form-grid"><label class="field">날짜<input type="date" name="date" value="${e(x.date)}" required></label><label class="field">금액<span class="ex-amt-in"><input name="amount" value="${won(x.amount)}" inputmode="numeric" required data-ex-money><em>원</em></span></label></div><label class="field">품목<input name="item" maxlength="80" required value="${e(x.item)}"></label><div class="live-form-grid"><label class="field">수량 <span class="optional">선택</span><input name="qty" maxlength="20" value="${e(x.qty)}" placeholder="예: 2봉지"></label><label class="field">구매처 <span class="optional">선택</span><input name="store" maxlength="30" value="${e(x.store)}" list="ex-stores2"><datalist id="ex-stores2">${(P.ex.data?.stores||[]).map(s=>`<option value="${e(s)}">`).join('')}</datalist></label></div><div class="field"><span>분류</span><div class="ex-catpick" role="radiogroup" aria-label="분류">${CATS.map(c=>`<label><input type="radio" name="category" value="${c}" ${c===x.category?'checked':''}><span>${dot(c)}${c}</span></label>`).join('')}</div></div><label class="field">메모 <span class="optional">선택</span><textarea name="memo" maxlength="300" rows="2">${e(x.memo)}</textarea></label><p class="form-error" role="alert"></p><button type="button" class="btn danger-link" data-ex-delete="${e(x.id)}">이 지출 삭제</button><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">저장</button></div></form>`;};
 P.exCsv=function(){const d=P.ex.data;if(!d)return;const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};const rows=[['날짜','품목','수량','분류','구매처','금액','메모']].concat([...d.items].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.item,x.qty,x.category,x.store,x.amount,x.memo]));rows.push(['','합계','','','',sumOf(d.items),'']);
  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`지출_${P.ex.month}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);P.saving('엑셀 파일 받기 완료','done');};
 const refreshList=()=>{const l=document.querySelector('#ex-root .ex-list');if(l)l.innerHTML=ledger();document.querySelectorAll('#ex-root .ex-count').forEach(c=>c.textContent=countHtml());const s=document.querySelector('#ex-root .ex-foot-sum');if(s)s.textContent=won(sumOf(shown()));};
@@ -4090,6 +4298,112 @@ const dcSet=i=>{const dc=document.querySelector('#ex-root .ex-dc');if(!dc)return
 document.addEventListener('pointerover',ev=>{const t=ev.target.closest?.('#ex-root .ex-seg,#ex-root .ex-lrow');if(t)dcSet(+t.dataset.i);});
 document.addEventListener('pointerout',ev=>{const t=ev.target.closest?.('#ex-root .ex-seg,#ex-root .ex-lrow');if(t&&!ev.relatedTarget?.closest?.('#ex-root .ex-seg,#ex-root .ex-lrow'))dcSet(null);});
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const h=document.querySelector('#ex-root .ex-chart');if(h&&+h.dataset.w!==Math.max(240,h.clientWidth))P.exDrawChart();},120);});
+})();
+// ── 연주회·콩쿠르: 행사(원장이 만듦) + 참가 학생(원장·담당 강사가 입력). 위 행사 카드 + 아래 참가 표, 학생별 이력은 연주회·콩쿠르 따로.
+(function(){const P=window.Piano,e=P.escape,ic=P.icon;
+P.evs=P.evs||{data:null,sel:null,view:'event',q:'',year:null,stu:null,sk:'concert'};
+const KIND={concert:'연주회',competition:'콩쿠르'};
+const GRADES=['5세','6세','7세','초1','초2','초3','초4','초5','초6','중1','중2','중3','고1','고2','고3','성인'];
+const RESULTS=['대상','최우수상','금상','은상','동상','장려상','입상','참가'];
+const WD='일월화수목금토',wd=d=>WD[new Date(d+'T00:00:00Z').getUTCDay()];
+const md=d=>`${+d.slice(5,7)}.${+d.slice(8,10)}`,ymd=d=>`${d.slice(0,4)}.${md(d)}`;
+const today=()=>P.ac?.().today||P.data.date;
+const dday=d=>{const n=Math.round((Date.parse(d+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5);return n===0?{t:'오늘',c:'now'}:n>0?{t:'D-'+n,c:'soon'}:{t:'끝남',c:'past'};};
+const gRank=g=>{const i=GRADES.indexOf(g);return i<0?99:i;};
+const rRank=r=>{const i=RESULTS.indexOf(r);return i<0?50:i;};
+const D=()=>P.evs.data;
+const evById=id=>D()?.events.find(x=>x.id===id);
+const entriesOf=id=>(D()?.entries||[]).filter(x=>x.eventId===id).sort((a,b)=>gRank(a.grade)-gRank(b.grade)||a.studentName.localeCompare(b.studentName,'ko'));
+const years=()=>{const ys=new Set((D()?.events||[]).map(x=>+x.date.slice(0,4)));ys.add(+today().slice(0,4));return [...ys].sort((a,b)=>b-a);};
+// 처음 고를 행사: 다가오는 것 중 가장 가까운 것, 없으면 가장 최근
+const pickDefault=()=>{const ev=D().events,t=today(),up=ev.filter(x=>x.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];return (up||ev[0]||{}).id||null;};
+const kindTag=k=>`<span class="evt-kind ${k}">${KIND[k]||''}</span>`;
+const resTag=r=>r?`<span class="evt-res${/대상|최우수|금상/.test(r)?' top':''}">${e(r)}</span>`:'';
+const shown=id=>{const q=P.evs.q.trim().toLowerCase();return entriesOf(id).filter(x=>!q||[x.studentName,x.school,x.grade,x.piece,x.memo,x.result].join(' ').toLowerCase().includes(q));};
+// 학생별 이력: 종류(연주회/콩쿠르)마다 따로, 최근 행사부터
+const history=(sid,kind)=>(D()?.entries||[]).filter(x=>x.studentId===sid).map(x=>({x,ev:evById(x.eventId)})).filter(o=>o.ev&&(!kind||o.ev.kind===kind)).sort((a,b)=>b.ev.date.localeCompare(a.ev.date));
+const people=kind=>{const m=new Map();(D()?.entries||[]).forEach(x=>{const ev=evById(x.eventId);if(!ev||ev.kind!==kind)return;const o=m.get(x.studentId)||{id:x.studentId,name:x.studentName,n:0,last:null,lx:null,best:''};o.n++;if(!o.last||ev.date>o.last.date){o.last=ev;o.lx=x;}if(x.result&&(!o.best||rRank(x.result)<rRank(o.best)))o.best=x.result;m.set(x.studentId,o);});
+ const q=P.evs.q.trim().toLowerCase();return [...m.values()].filter(o=>!q||[o.name,o.lx?.school,o.lx?.piece].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));};
+const skel=()=>`<div class="evt-skel" aria-label="연주회·콩쿠르를 불러오는 중"><span class="r-run"></span><div class="evt-skrow"><i></i><i></i><i></i></div><div class="evt-skbody"><i></i><i></i><i></i><i></i></div></div>`;
+P.eventsPage=function(){return `<div id="evt-root" class="evt-root">${skel()}</div>`;};
+P.loadEvents=async function(){try{const r=await P.api('events.list',{});P.evs.data=r;if(!P.evs.sel||!evById(P.evs.sel))P.evs.sel=pickDefault();if(!P.evs.year)P.evs.year=+(evById(P.evs.sel)?.date||today()).slice(0,4);P.evRender();}
+ catch(err){const el=document.getElementById('evt-root');if(el&&!P.evs.data)el.innerHTML=`<p class="evt-none">${e(err.message)}</p>`;else P.saving?.('불러오지 못했어요: '+err.message,'error');}};
+const reload=async()=>{const r=await P.api('events.list',{});P.evs.data=r;if(!evById(P.evs.sel))P.evs.sel=pickDefault();P.evRender();};
+// ── 행사별: 위 행사 카드 + 아래 참가 표 ──
+const toolbar=ev=>{const list=shown(ev.id),all=entriesOf(ev.id);
+ return `<div class="evt-tools"><h3>참가 학생 <span class="evt-count">${list.length!==all.length?`${list.length} / `:''}${all.length}명</span></h3><div class="evt-tools-r"><label class="ex-search evt-search">${ic('search')}<input type="search" data-evt-q value="${e(P.evs.q)}" placeholder="이름·학교·곡 찾기" aria-label="이름·학교·곡 찾기"></label><button type="button" class="btn evt-csv" data-evt-csv title="참가 학생을 엑셀(CSV)로 받기">${ic('doc')}<span>엑셀로 받기</span></button><button type="button" class="btn primary evt-add" data-evt-add>${ic('plus')}<span>학생 추가</span></button></div></div>`;};
+const memoBox=ev=>ev.memo?`<div class="evt-memo">${ic('memo')}<p>${e(ev.memo)}</p></div>`:'';
+const emptyList=()=>`<div class="evt-empty"><b>아직 참가 학생이 없어요</b><span>'학생 추가'로 이름·학교·학년·곡명을 넣어 주세요.</span><button type="button" class="btn primary" data-evt-add>${ic('plus')}학생 추가</button></div>`;
+const noEvent=()=>`<div class="evt-empty big"><b>${P.evs.year}년 행사가 아직 없어요</b><span>${D().canManage?'연주회·콩쿠르를 만들면 여기에 모여요.':'원장님이 행사를 만들면 여기에 보여요.'}</span>${D().canManage?`<button type="button" class="btn primary" data-evt-new>${ic('plus')}행사 만들기</button>`:''}</div>`;
+const cardsHtml=()=>{const y=P.evs.year,ys=years(),evs=D().events.filter(x=>+x.date.slice(0,4)===y).sort((a,b)=>a.date.localeCompare(b.date)),i=ys.indexOf(y);
+ const nav=`<div class="evt-year"><button type="button" class="icon-btn ex-arrow prev" data-evt-year="${ys[i+1]||''}" ${ys[i+1]?'':'disabled'} aria-label="이전 해">${ic('chevron')}</button><strong>${y}년</strong><button type="button" class="icon-btn ex-arrow" data-evt-year="${ys[i-1]||''}" ${ys[i-1]?'':'disabled'} aria-label="다음 해">${ic('chevron')}</button></div>`;
+ const cards=evs.map(ev=>{const dd=dday(ev.date),n=entriesOf(ev.id).length;return `<button type="button" class="evt-card${ev.id===P.evs.sel?' on':''}" data-evt-sel="${e(ev.id)}" aria-pressed="${ev.id===P.evs.sel}"><span class="evt-ct">${kindTag(ev.kind)}<em class="evt-dd ${dd.c}">${dd.t}</em></span><b class="evt-cn">${e(ev.title)}</b><span class="evt-cm">${ymd(ev.date)} (${wd(ev.date)})${ev.place?` · ${e(ev.place)}`:''}</span><span class="evt-cc">참가 <b>${n}</b>명</span></button>`;}).join('');
+ return {nav,cards,has:evs.length};};
+const tableHtml=ev=>{const list=shown(ev.id),comp=ev.kind==='competition';if(!entriesOf(ev.id).length)return emptyList();if(!list.length)return `<p class="evt-none">조건에 맞는 학생이 없어요.</p>`;
+ return `<div class="evt-tw"><table class="evt-table${comp?' comp':''}"><thead><tr><th class="n">#</th><th class="nm">이름</th><th class="sc">학교</th><th class="g">학년</th><th class="pc">곡명</th>${comp?'<th class="r">결과</th>':''}<th class="m">메모</th></tr></thead><tbody>${list.map((x,i)=>`<tr data-evt-entry="${e(x.id)}" tabindex="0" class="${x.canEdit?'':'ro'}"><td class="n">${i+1}</td><td class="nm">${e(x.studentName)}</td><td class="sc">${e(x.school)||'<span class="evt-dash">–</span>'}</td><td class="g">${e(x.grade)||'<span class="evt-dash">–</span>'}</td><td class="pc">${x.piece?e(x.piece):'<span class="evt-tbd">곡 미정</span>'}</td>${comp?`<td class="r">${resTag(x.result)||'<span class="evt-dash">–</span>'}</td>`:''}<td class="m"${x.memo?` title="${e(x.memo)}"`:''}>${x.memo?e(x.memo):''}</td></tr>`).join('')}</tbody></table></div>`;};
+// ── 학생별 이력: 위에서 연주회/콩쿠르를 골라 따로 봐요 ──
+const kindSeg=()=>`<div class="evt-ktabs" role="tablist" aria-label="이력 종류">${Object.entries(KIND).map(([k,l])=>`<button type="button" role="tab" class="evt-ktab ${k}${P.evs.sk===k?' on':''}" data-evt-sk="${k}" aria-selected="${P.evs.sk===k}">${kindTag(k)}<span>이력</span><em>${people(k).length}명</em></button>`).join('')}</div>`;
+const stuDetail=()=>{const sid=P.evs.stu,k=P.evs.sk;if(!sid)return `<div class="evt-empty"><b>학생을 고르면 ${KIND[k]} 이력이 나와요</b><span>${k==='competition'?'어느 콩쿠르에서 몇 학년 때 무슨 곡으로 어떤 상을 받았는지':'어느 연주회에서 몇 학년 때 무슨 곡을 쳤는지'} 차례로 보여 줘요.</span></div>`;
+ const all=history(sid),h=all.filter(o=>o.ev.kind===k),other=k==='concert'?'competition':'concert',on=all.filter(o=>o.ev.kind===other).length,nm=(all[0]?.x.studentName)||'';
+ return `<div class="evt-sh"><button type="button" class="evt-back" data-evt-back>${ic('chevron')}목록</button><h2>${e(nm)}</h2><span>${KIND[k]} ${h.length}회</span>${on?`<button type="button" class="evt-other" data-evt-sk="${other}">${KIND[other]} 이력 ${on}회 보기${ic('chevron')}</button>`:''}</div>${h.length?`<ol class="evt-tl">${h.map(({x,ev})=>`<li><span class="evt-tld"><b>${ymd(ev.date)}</b><small>${e(x.grade||'')}</small></span><button type="button" class="evt-tlc${x.canEdit?'':' ro'}" data-evt-entry="${e(x.id)}"><span class="evt-tlt"><b>${e(ev.title)}</b>${resTag(x.result)}</span><span class="evt-tlp">${x.piece?e(x.piece):'<span class="evt-tbd">곡 미정</span>'}</span><small>${e([x.school,x.grade].filter(Boolean).join(' ')||'학교·학년 없음')}</small>${x.memo?`<span class="evt-pmemo">${ic('memo')}${e(x.memo)}</span>`:''}</button></li>`).join('')}</ol>`:`<p class="evt-none">${KIND[k]} 참가 기록이 없어요.</p>`}`;};
+const stuRows=()=>{const comp=P.evs.sk==='competition',ps=people(P.evs.sk);return ps.map(o=>`<tr data-evt-stu="${e(o.id)}" tabindex="0" class="${o.id===P.evs.stu?'on':''}"><td class="nm"><b>${e(o.name)}</b><small>${e([o.lx?.school,o.lx?.grade].filter(Boolean).join(' '))}</small></td><td class="lt">${e(o.last.title)}<small>${ymd(o.last.date)}</small></td>${comp?`<td class="r">${resTag(o.best)||'<span class="evt-dash">–</span>'}</td>`:''}<td class="c"><b>${o.n}</b>회</td></tr>`).join('')||`<tr><td colspan="4" class="evt-none">${KIND[P.evs.sk]} 참가 기록이 있는 학생이 없어요.</td></tr>`;};
+const studentView=()=>{const comp=P.evs.sk==='competition';
+ return `<div class="evt-sv${P.evs.stu?' open':''}"><section class="evt-spane">${kindSeg()}<label class="ex-search evt-search wide">${ic('search')}<input type="search" data-evt-q value="${e(P.evs.q)}" placeholder="학생 이름 찾기" aria-label="학생 이름 찾기"></label><div class="evt-tw"><table class="evt-table stu"><thead><tr><th>이름</th><th>최근 ${KIND[P.evs.sk]}</th>${comp?'<th class="r">최고 결과</th>':''}<th class="c">참가</th></tr></thead><tbody>${stuRows()}</tbody></table></div></section><section class="evt-spane detail">${stuDetail()}</section></div>`;};
+P.evRender=function(){const root=document.getElementById('evt-root');if(!root||!D())return;const d=D(),focusQ=document.activeElement?.matches?.('[data-evt-q]')?document.activeElement.selectionStart:null;
+ const head=`<div class="evt-bar"><div class="seg-tabs" role="group" aria-label="보기"><button type="button" class="seg-tab${P.evs.view==='event'?' active':''}" data-evt-view="event" aria-pressed="${P.evs.view==='event'}">행사별</button><button type="button" class="seg-tab${P.evs.view==='student'?' active':''}" data-evt-view="student" aria-pressed="${P.evs.view==='student'}">학생별 이력</button></div>${P.evs.view==='event'?cardsHtml().nav:''}${d.canManage?`<button type="button" class="btn evt-new" data-evt-new>${ic('plus')}행사 만들기</button>`:''}</div>`;
+ if(P.evs.view==='student')root.innerHTML=head+studentView();
+ else{const c=cardsHtml(),ev=evById(P.evs.sel),inYear=ev&&+ev.date.slice(0,4)===P.evs.year;
+  const detail=inYear?`<section class="evt-detail"><div class="evt-dh"><div><p class="evt-dk">${kindTag(ev.kind)}<span>${ymd(ev.date)} (${wd(ev.date)})${ev.place?` · ${e(ev.place)}`:''}</span><em class="evt-dd ${dday(ev.date).c}">${dday(ev.date).t}</em></p><h2>${e(ev.title)}</h2></div>${d.canManage?`<button type="button" class="btn" data-evt-edit="${e(ev.id)}">행사 수정</button>`:''}</div>${memoBox(ev)}${toolbar(ev)}${tableHtml(ev)}</section>`:'';
+  root.innerHTML=head+(c.has?`<div class="evt-cards">${c.cards}</div>${detail}`:noEvent());
+  const on=root.querySelector('.evt-card.on');if(on&&matchMedia('(max-width:900px)').matches)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-16;}
+ if(focusQ!=null){const q=root.querySelector('[data-evt-q]');if(q){q.focus();try{q.setSelectionRange(focusQ,focusQ);}catch(_e){}}}};
+// 검색은 줄만 다시 그림(입력칸을 다시 만들지 않아 한글 입력이 안 깨짐)
+const refreshList=()=>{const root=document.getElementById('evt-root');if(!root)return;
+ if(P.evs.view==='student'){const tb=root.querySelector('.evt-table.stu tbody');if(tb)tb.innerHTML=stuRows();return;}
+ const ev=evById(P.evs.sel);if(!ev)return;const old=root.querySelector('.evt-detail .evt-tw,.evt-detail>.evt-none,.evt-detail>.evt-empty'),tmp=document.createElement('div');tmp.innerHTML=tableHtml(ev);if(old)old.replaceWith(...tmp.childNodes);
+ const c=root.querySelector('.evt-count');if(c){const all=entriesOf(ev.id).length,n=shown(ev.id).length;c.textContent=`${n!==all?n+' / ':''}${all}명`;}};
+// ── 입력 창 ──
+const eventForm=ev=>{const x=ev||{kind:'concert',title:'',date:'',place:'',memo:''};return `<form class="auth-form evt-form" data-evt-eform="${e(x.id||'')}" novalidate><div class="field"><span>종류</span><div class="ex-catpick" role="radiogroup" aria-label="종류">${Object.entries(KIND).map(([k,l])=>`<label><input type="radio" name="kind" value="${k}" ${x.kind===k?'checked':''}><span>${l}</span></label>`).join('')}</div></div><label class="field">행사 이름<input name="title" maxlength="60" required value="${e(x.title)}" placeholder="예: 2026 정기 연주회"></label><div class="live-form-grid"><label class="field">날짜<input type="date" name="date" required value="${e(x.date)}"></label><label class="field">장소 <span class="optional">선택</span><input name="place" maxlength="60" value="${e(x.place)}" placeholder="예: 학원 홀"></label></div><label class="field">메모 <span class="optional">선택</span><textarea name="memo" maxlength="1000" rows="3" placeholder="준비물·리허설 시간 등">${e(x.memo)}</textarea></label><p class="form-error" role="alert"></p>${x.id?`<button type="button" class="btn danger-link" data-evt-edel="${e(x.id)}">이 행사 삭제</button>`:''}<div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">${x.id?'저장':'만들기'}</button></div></form>`;};
+const myStudents=()=>(P.data.students||[]).filter(s=>s.status==='active'&&(P.user?.role==='director'||s.teacherId===P.user?.teacherId)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+const entryForm=(ev,x)=>{const comp=ev.kind==='competition',taken=new Set(entriesOf(ev.id).map(y=>y.studentId)),schools=[...new Set((D().entries||[]).map(y=>y.school).filter(Boolean))].sort();x=x||{id:'',studentId:'',school:'',grade:'',piece:'',result:'',memo:''};
+ const opts=myStudents().map(s=>{const t=taken.has(s.id)&&s.id!==x.studentId;return `<option value="${e(s.id)}" ${s.id===x.studentId?'selected':''} ${t?'disabled':''}>${e(s.name)}${t?' (이미 있음)':''}</option>`;}).join('');
+ const stuSel=x.id?`<label class="field">학생<input value="${e(x.studentName)}" disabled></label><input type="hidden" name="studentId" value="${e(x.studentId)}">`:`<label class="field">학생<select name="studentId" required data-evt-pick><option value="">학생 고르기</option>${opts}</select></label>`;
+ return `<form class="auth-form evt-form" data-evt-nform="${e(x.id)}" data-evt-ev="${e(ev.id)}" novalidate><p class="evt-fev">${kindTag(ev.kind)}${e(ev.title)} · ${ymd(ev.date)}</p>${stuSel}<div class="live-form-grid"><label class="field">학교 <span class="optional">선택</span><input name="school" maxlength="40" value="${e(x.school)}" list="evt-schools" placeholder="예: 해솔초"><datalist id="evt-schools">${schools.map(s=>`<option value="${e(s)}">`).join('')}</datalist></label><label class="field">학년 <span class="optional">선택</span><select name="grade"><option value="">고르기</option>${GRADES.map(g=>`<option ${g===x.grade?'selected':''}>${g}</option>`).join('')}</select></label></div><label class="field">곡명 <span class="optional">정해지면</span><input name="piece" maxlength="120" value="${e(x.piece)}" placeholder="예: 쇼팽 녹턴 Op.9 No.2"></label>${comp?`<label class="field">결과 <span class="optional">끝난 뒤</span><input name="result" maxlength="20" value="${e(x.result)}" list="evt-results" placeholder="예: 금상"><datalist id="evt-results">${RESULTS.map(r=>`<option value="${r}">`).join('')}</datalist></label>`:''}<label class="field">메모 <span class="optional">선택</span><textarea name="memo" maxlength="500" rows="2" placeholder="반주·순서·의상 등">${e(x.memo)}</textarea></label><p class="evt-hint" data-evt-hint></p><p class="form-error" role="alert"></p>${x.id?`<button type="button" class="btn danger-link" data-evt-ndel="${e(x.id)}">참가 취소</button>`:''}<div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">${x.id?'저장':'추가'}</button></div></form>`;};
+const entryView=(ev,x)=>`<div class="evt-view"><p class="evt-fev">${kindTag(ev.kind)}${e(ev.title)} · ${ymd(ev.date)}</p><dl>${[['학생',x.studentName],['학교',x.school],['학년',x.grade],['곡명',x.piece||'곡 미정'],...(ev.kind==='competition'?[['결과',x.result]]:[]),['메모',x.memo]].map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v||'–')}</dd></div>`).join('')}</dl><p class="evt-hint">담당 선생님만 고칠 수 있어요.</p></div>`;
+// 학생을 고르면 지난 참가에서 학교·학년을 가져와요(해가 바뀌었으면 학년을 그만큼 올려서)
+const prefill=(fm,sid)=>{const ev=evById(fm.dataset.evtEv),h=history(sid),hint=fm.querySelector('[data-evt-hint]');if(!h.length||!ev){if(hint)hint.textContent='';return;}const {x,ev:pe}=h[0],gap=+ev.date.slice(0,4)-+pe.date.slice(0,4);
+ const sc=fm.querySelector('[name=school]'),gr=fm.querySelector('[name=grade]');if(sc&&!sc.value)sc.value=x.school;let g=x.grade,gi=GRADES.indexOf(g);if(gi>=0&&gap>0&&g!=='성인')g=GRADES[Math.min(GRADES.length-2,gi+gap)];if(gr&&!gr.value&&g)gr.value=g;
+ if(hint)hint.textContent=`지난 참가(${pe.title}, ${x.grade||'학년 없음'})를 보고 학교·학년을 채웠어요.${gap>0?' 학년은 '+gap+'년 올렸어요.':''}`;};
+P.evCsv=function(){const ev=evById(P.evs.sel);if(!ev)return;const comp=ev.kind==='competition',q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+ const rows=[['순서','이름','학교','학년','곡명',...(comp?['결과']:[]),'메모']].concat(entriesOf(ev.id).map((x,i)=>[i+1,x.studentName,x.school,x.grade,x.piece,...(comp?[x.result]:[]),x.memo]));
+ const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${ev.title}_${ev.date}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);P.saving('엑셀 파일 받기 완료','done');};
+const closeDlg=()=>P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();
+const toTop=()=>{if(matchMedia('(max-width:900px)').matches)scrollTo({top:0});};
+document.addEventListener('click',ev=>{const t=ev.target;
+ const ed=t.closest('[data-evt-edel]');if(ed){const x=evById(ed.dataset.evtEdel);if(!x)return;P.confirmDelete(`${e(x.title)}을(를) 삭제할까요?`,`참가 학생 ${entriesOf(x.id).length}명의 기록도 목록에서 빠져요.`,async()=>{await P.api('events.delete',{id:x.id,version:x.version},crypto.randomUUID());closeDlg();P.saving('삭제 완료','done');P.evs.sel=null;await reload();});return;}
+ const nd=t.closest('[data-evt-ndel]');if(nd){const x=D()?.entries.find(y=>y.id===nd.dataset.evtNdel);if(!x)return;P.confirmDelete(`${e(x.studentName)} 학생을 참가 목록에서 뺄까요?`,'이력에서도 빠져요.',async()=>{await P.api('events.entryDelete',{id:x.id,version:x.version},crypto.randomUUID());closeDlg();P.saving('뺐어요','done');await reload();});return;}
+ if(!t.closest('#evt-root'))return;
+ const sel=t.closest('[data-evt-sel]');if(sel){if(sel.dataset.evtSel!==P.evs.sel){P.evs.sel=sel.dataset.evtSel;P.evs.q='';P.evRender();}return;}
+ const bk=t.closest('[data-evt-back]');if(bk){P.evs.stu=null;P.evRender();return;}
+ const yr=t.closest('[data-evt-year]');if(yr&&yr.dataset.evtYear){P.evs.year=+yr.dataset.evtYear;const evs=D().events.filter(x=>+x.date.slice(0,4)===P.evs.year).sort((a,b)=>a.date.localeCompare(b.date));if(!evs.some(x=>x.id===P.evs.sel))P.evs.sel=(evs.find(x=>x.date>=today())||evs.at(-1)||{}).id||null;P.evRender();return;}
+ const vw=t.closest('[data-evt-view]');if(vw){if(P.evs.view!==vw.dataset.evtView){P.evs.view=vw.dataset.evtView;P.evs.q='';P.evRender();}return;}
+ const sk=t.closest('[data-evt-sk]');if(sk){P.evs.sk=sk.dataset.evtSk;P.evRender();toTop();return;}
+ const st=t.closest('[data-evt-stu]');if(st){P.evs.stu=st.dataset.evtStu;P.evRender();toTop();return;}
+ if(t.closest('[data-evt-new]')){P.modal('행사 만들기',eventForm(null));return;}
+ const eb=t.closest('[data-evt-edit]');if(eb){const x=evById(eb.dataset.evtEdit);if(x)P.modal('행사 수정',eventForm(x));return;}
+ if(t.closest('[data-evt-add]')){const x=evById(P.evs.sel);if(x)P.modal('참가 학생 추가',entryForm(x,null));return;}
+ const en=t.closest('[data-evt-entry]');if(en){const x=D().entries.find(y=>y.id===en.dataset.evtEntry),evx=x&&evById(x.eventId);if(!x||!evx)return;P.modal(x.canEdit?'참가 정보 수정':'참가 정보',x.canEdit?entryForm(evx,x):entryView(evx,x),x.canEdit?'edit':'view');return;}
+ if(t.closest('[data-evt-csv]'))return P.evCsv();});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const r=ev.target.closest?.('#evt-root tr[data-evt-entry],#evt-root tr[data-evt-stu]');if(r){ev.preventDefault();r.click();}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.matches?.('#evt-root [data-evt-q]')){P.evs.q=t.value;refreshList();}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.matches?.('[data-evt-pick]'))prefill(t.form,t.value);});
+document.addEventListener('submit',ev=>{const f=ev.target.closest?.('form[data-evt-eform],form[data-evt-nform]');if(!f)return;ev.preventDefault();ev.stopPropagation();const fd=new FormData(f),v=n=>String(fd.get(n)||'').trim(),er=f.querySelector('.form-error'),btn=f.querySelector('[type=submit]');
+ let action,p,msg;
+ if(f.matches('[data-evt-eform]')){const id=f.dataset.evtEform,x=id?evById(id):null;p={kind:v('kind'),title:v('title'),date:v('date'),place:v('place'),memo:v('memo')};if(x){p.id=x.id;p.version=x.version;}
+  if(!p.title||!/^\d{4}-\d{2}-\d{2}$/.test(p.date)){er.textContent='! 행사 이름과 날짜를 적어 주세요.';f.querySelector(p.title?'[name=date]':'[name=title]')?.focus();return;}action='events.save';msg=x?'저장 완료':'행사를 만들었어요';}
+ else{const id=f.dataset.evtNform,x=id?D().entries.find(y=>y.id===id):null;p={eventId:f.dataset.evtEv,studentId:v('studentId'),school:v('school'),grade:v('grade'),piece:v('piece'),result:v('result'),memo:v('memo')};if(x){p.id=x.id;p.version=x.version;}
+  if(!p.studentId){er.textContent='! 학생을 골라 주세요.';f.querySelector('[name=studentId]')?.focus();return;}action='events.entry';msg=x?'저장 완료':'추가했어요';}
+ const done=P.btnBusy?P.btnBusy(btn,'저장 중'):()=>{};P.api(action,p,crypto.randomUUID()).then(async r=>{done();closeDlg();P.saving(msg,'done');if(action==='events.save'&&!p.id){P.evs.sel=r.id;P.evs.year=+p.date.slice(0,4);P.evs.view='event';}await reload();}).catch(err=>{done();er.textContent='! '+err.message;});},true);
 })();
 </script>
 
@@ -4750,6 +5064,7 @@ function render(){
  if(P.live&&state.group==='lessons'&&state.page==='history')P.loadHistory();
  if(P.live&&state.group==='reports'){P.rpRender?.();P.loadReports?.();}
  if(P.live&&state.group==='finance'&&state.page==='expenses'){P.exRender?.();P.loadExpenses?.();}
+ if(P.live&&state.group==='operations'&&state.page==='events'){P.evRender?.();P.loadEvents?.();}
 }
 // 휴대폰 앱(좁은 화면): 아래 탭(홈·수업·메모·리포트·전체)과 '전체' 메뉴. 화면을 다시 그려도 떼었다 다시 붙여서(app-keep) 전환 모션이 이어져요.
 // '전체'는 기존 서랍 메뉴(state.drawer)를 그대로 써서 뒤로가기·링크 이동 때 닫히는 동작을 공유해요.
@@ -4848,7 +5163,7 @@ function openDialog(title,body,mode='view'){
  const d=document.getElementById('detail-dialog');if(!d.open){P.histPush('modal');dialogOpener=document.activeElement;const menu=dialogOpener?.closest('.user-menu');if(menu)dialogOpener=menu.querySelector('summary');}
  document.querySelector('.user-menu')?.removeAttribute('open');
  document.getElementById('dialog-title').textContent=title;
- const dcEl=document.getElementById('dialog-content');dcEl.innerHTML=body;if(d.open){dcEl.classList.remove('dc-swap');void dcEl.offsetWidth;dcEl.classList.add('dc-swap');}
+ const dcEl=document.getElementById('dialog-content');dcEl.innerHTML=body;dcEl.querySelectorAll('form>.danger-link').forEach(b=>{const fa=b.parentElement.querySelector(':scope>.form-actions');if(fa)fa.prepend(b);});if(d.open){dcEl.classList.remove('dc-swap');void dcEl.offsetWidth;dcEl.classList.add('dc-swap');}
  d.dataset.mode=mode;d.querySelector('.dialog-foot>span').textContent=mode==='edit'?(P.live?'저장 버튼을 눌러 변경사항을 반영하세요.':'가상 데이터 · 실제 저장되지 않습니다.'):'읽기 전용';
  d._initial=JSON.stringify([...new FormData(d.querySelector('form')||document.createElement('form'))]);
  d.showModal();
