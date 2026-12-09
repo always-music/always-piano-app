@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612090124">
+  <meta name="app-build" content="202612090136">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2217,6 +2217,7 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .dd-dot{flex:none;width:7px;height:7px;border-radius:50%}
 .dd-ck{display:grid;place-items:center;margin-left:auto;padding-left:12px;color:#3D2B1F}.dd-ck .icon{width:14px;height:14px}
 .ex-sel .dd-btn{padding-left:26px}
+.ex-sel.nodot .dd-btn{padding-left:12px}
 .ex-sel .ex-dot{z-index:1}
 /* ===== 지출 기록 (2026-12, 원장 전용 · A 장부형) ===== */
 .ex-root{--ex-line:#ECE8E4;--ex-hair:#F3F0ED;--ex-ink:#1E1915;--ex-sub:#6F6760;--ex-faint:#A39B94;--ex-choc:#3D2B1F;--ex-brass:#B8893B;--ex-brass-soft:#F6EEDF;--ex-warm:#FBF9F6;color:var(--ex-ink);font-variant-numeric:tabular-nums}
@@ -2303,7 +2304,7 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 /* 등록 */
 .ex-entry{padding:14px 16px}
 .ex-new h3{margin-bottom:10px}
-.ex-fields{display:grid;grid-template-columns:150px minmax(0,1fr) 148px 136px 132px auto;gap:8px;align-items:end}
+.ex-fields{display:grid;grid-template-columns:140px 112px minmax(0,1fr) 140px 128px 124px auto;gap:8px;align-items:end}
 .ex-fl{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0;padding:0!important;border:0!important;background:none!important}
 .ex-fl>span:first-child{font-size:12px;font-weight:500;line-height:16px;color:var(--ex-sub)}
 .ex-fl small{margin-left:2px;font-size:11px;font-weight:400;color:var(--ex-faint)}
@@ -2319,6 +2320,7 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 .ex-sel select{display:block}
 .ex-sel .ex-dot{position:absolute;left:12px;top:50%;margin-top:-3.5px;pointer-events:none;transition:background-color .15s}
 .ex-fl .ex-sel select{padding:0 26px 0 26px;font-weight:500;cursor:pointer}
+.ex-fl .ex-sel.nodot select,.ex-sel.nodot .dd-btn{padding-left:12px}
 .ex-fields .ex-go{height:40px;min-height:0;min-width:76px;padding:0 18px;font-size:13.5px}
 .ex-err{margin:8px 0 0;font-size:12.5px;font-weight:500;color:#B83A30}
 .ex-err:empty{display:none}
@@ -2511,12 +2513,24 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
 @keyframes exRun{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
 .ex-entry{transition:box-shadow .3s,border-color .3s}
 .ex-entry.ex-flash{border-color:var(--ex-choc);box-shadow:0 0 0 3px rgba(61,43,31,.12)}
+/* 엑셀 다운로드 (페이지 머리 오른쪽, 엑셀 초록 + 흰 로고) */
+.btn-xls{display:inline-flex;align-items:center;gap:8px;align-self:flex-end;height:40px;min-height:0;margin:0;padding:0 16px 0 12px;border:0;border-radius:8px;background:#1D6F42;font:inherit;font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;cursor:pointer;transition:background-color .15s}
+.btn-xls:hover{background:#185C37}.btn-xls:active{transform:scale(.98)}
+.btn-xls svg{width:20px;height:20px;flex:none}
+.btn-xls:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1D6F42}
+@media(max-width:900px){.btn-xls{height:36px;padding:0 12px 0 10px;font-size:12.5px}}
+/* 적용월: 다른 달에 산 것 묶음 · 달력 안내 */
+.ex-other .ex-dh>b{color:#7A5A20}.ex-other .ex-dh>b span{margin-left:4px;font-weight:500;color:var(--ex-faint)}
+.ex-other .ex-dbar i{background:#D9C3A0}
+.ex-form .live-form-grid.ex-one{grid-template-columns:minmax(0,1fr)!important}
+.ex-calnote{margin-left:8px;padding:0 6px;border-radius:4px;background:var(--ex-brass-soft);font-size:11px;font-weight:500;line-height:18px;color:#7A5A20;vertical-align:1px;cursor:help}
 /* 맨 위: 합계·그래프 | 지출 등록 (1280px 넘을 때 나란히) */
 .ex-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
 .ex-top>.ex-hero{margin-bottom:0}
 @media(min-width:1281px){.ex-top{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch}.ex-top>.ex-hero{grid-column:1/3}
  .ex-entry.in-side{display:flex;flex-direction:column}
- .ex-entry.in-side .ex-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"date amt" "item item" "store cat" "go go";gap:10px 10px}
+ .ex-entry.in-side .ex-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"date apm" "item item" "amt store" "cat go";gap:10px 10px}
+ .ex-entry.in-side .ex-fl.apm{grid-area:apm}
  .ex-entry.in-side .ex-fl.date{grid-area:date}.ex-entry.in-side .ex-fl.item{grid-area:item}.ex-entry.in-side .ex-fl.amt{grid-area:amt}.ex-entry.in-side .ex-fl.store{grid-area:store}.ex-entry.in-side .ex-fl.cat{grid-area:cat}.ex-entry.in-side .ex-go{grid-area:go;height:40px}
  .ex-entry.in-side .ex-fq{margin-top:auto}}
 @media(max-width:1280px) and (min-width:901px){.ex-row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cal cal" "cat store"}.ex-row2>.ex-calc{grid-area:cal}}
@@ -2534,7 +2548,7 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
 /* PC 좁은 폭 */
 @media(max-width:1280px) and (min-width:901px){.ex-grid{grid-template-columns:minmax(0,1fr) 300px}.ex-hero{grid-template-columns:268px minmax(0,1fr)}.ex-num{font-size:36px}
  .ex-lh{flex-wrap:wrap}.ex-lh-r{margin-left:0;width:100%}.ex-search{flex:1}.ex-search input{width:100%}
- .ex-fields{grid-template-columns:136px minmax(0,1fr) 124px 112px 120px auto}}
+ .ex-fields{grid-template-columns:132px 104px minmax(0,1fr) 118px 104px 116px auto}}
 /* ── 휴대폰 (900px 이하) ── */
 @media(max-width:900px){
  .ex-hero{grid-template-columns:minmax(0,1fr);margin-bottom:12px}
@@ -2559,7 +2573,8 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
  .ex-brow.on{border-color:var(--ex-choc);background:var(--ex-choc);color:#fff}.ex-brow.on .ex-bv{color:#fff}
  .ex-bv{font-size:12.5px;color:var(--ex-sub)}
  .ex-entry{padding:12px}
- .ex-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"date amt" "item item" "store cat" "go go";gap:10px 8px}
+ .ex-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"date apm" "item item" "amt store" "cat cat" "go go";gap:10px 8px}
+ .ex-fl.apm{grid-area:apm}
  .ex-fl.date{grid-area:date}.ex-fl.item{grid-area:item}.ex-fl.amt{grid-area:amt}.ex-fl.store{grid-area:store}.ex-fl.cat{grid-area:cat}.ex-fields .ex-go{grid-area:go;height:44px}
  .ex-fl input,.ex-fl select{height:44px;font-size:16px}
  .ex-lh{flex-wrap:wrap;padding:12px}
@@ -3351,7 +3366,7 @@ P.page=function(state){
  const EN={'lessons/regular':'REGULAR LESSONS','lessons/makeup':'MAKEUP LESSONS','lessons/attendance':'ATTENDANCE','lessons/history':'CHANGE LOG','reports/weekly':'PARENT REPORT','students/list':'STUDENTS','students/consultations':'CONSULTATIONS','teachers/list':'TEACHERS','teachers/workload':'TEACHING LOAD','teachers/payroll':'PAYROLL','teachers/leave':'TEACHER LEAVE','marketing/content':'CONTENT CALENDAR','marketing/campaigns':'CAMPAIGNS','marketing/funnel':'FUNNEL','marketing/reviews':'REVIEWS','finance/summary':'MONTHLY P&L','finance/expenses':'EXPENSES','finance/analysis':'ANALYSIS','operations/notifications':'AUTO NOTICES','operations/notices':'NOTICES','operations/events':'EVENTS','settings/accounts':'ACCOUNTS','settings/hours':'HOURS'};
  const DESC={'lessons/regular':'요일별 정규 수업 시간표에서 학생을 배정하고 옮겨요.','lessons/makeup':'보강 일정을 주간·월간으로 보고, 빈 칸을 눌러 바로 등록해요.','lessons/attendance':'수업별 출결을 확인하고 결석·보강을 이어서 처리해요.','lessons/history':'선생님들이 수업을 등록·변경한 기록을 확인해요.','operations/events':'연주회·콩쿠르마다 참가 학생과 곡을 정리하고, 학생별 참가 이력을 봐요.','finance/expenses':'학원에서 산 물품을 한 줄씩 적고, 달마다 얼마 썼는지 한눈에 봐요. 월세 같은 고정지출은 빼요.','reports/weekly':'학생마다 이번 주 레슨 이야기를 써서 카톡 카드로 보내고, 보냄·열람을 확인해요.','students/list':'재원 학생과 수강 조건을 관리해요. 수업 요일은 정규 수업 시간표에서 정해요.','settings/accounts':'원장 계정과 로그인 권한을 관리해요.','operations/notices':'학원 소식과 공지를 올리고 함께 확인해요.','teachers/list':'강사 기본 정보와 담당 과목, 로그인 계정을 관리해요.'};
  const lead=DESC[key]||P.pageSpecs?.[key]?.desc||(group.label+' · '+(P.user.role==='director'?'원장':'담당 강사')+' 권한');
- const head=`<div class="page-heading"><div><p class="eyebrow">${e(EN[key]||'ALWAYS PIANO')}</p><h1>${e(page[1])}</h1><p class="lead">${e(lead)}</p></div></div>`;
+ const head=`<div class="page-heading"><div><p class="eyebrow">${e(EN[key]||'ALWAYS PIANO')}</p><h1>${e(page[1])}</h1><p class="lead">${e(lead)}</p></div>${key==='finance/expenses'?`<button type="button" class="btn-xls" data-ex-csv title="보고 있는 달(적용월 기준) 내역을 엑셀로 받기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" fill="#fff"/><path d="M6.3 5.6h2.4l1.3 2.6 1.3-2.6h2.4L11.4 10l2.4 4.4h-2.4L10 11.7l-1.3 2.7H6.3L8.6 10z" fill="#1D6F42"/></svg>엑셀 다운로드</button>`:''}</div>`;
  let body='';
  if(key==='reports/weekly')body=P.reportsPage();
  else if(key==='finance/expenses')body=P.expensesPage();
@@ -4133,15 +4148,19 @@ P.loadExpenses=async function(){if(!P.ex.month)P.ex.month=ymOf(P.data.date);cons
 const shown=()=>{const d=P.ex.data,f=P.ex.filter,q=P.ex.q.trim().toLowerCase();const l=d.items.filter(x=>(!f||(f.startsWith('@')?x.store===f.slice(1):x.category===f))&&(!q||(x.item+' '+x.store+' '+x.memo+' '+x.qty+' '+x.category).toLowerCase().includes(q)));
  if(P.ex.sort==='amount')l.sort((a,b)=>b.amount-a.amount||b.date.localeCompare(a.date));return l;};
 const sumOf=l=>l.reduce((n,x)=>n+x.amount,0);
+const findX=id=>P.ex.data?.items.find(i=>i.id===id)||P.ex.data?.used?.find(i=>i.id===id);
+// 적용월 고르기: 산 달 앞뒤(지난달·산 달·다음 달) + 이미 고른 달
+const apOpts=(date,sel)=>{const base=isDate(date)?ymOf(date):ymOf(P.data.date),list=[addM(base,-1),base,addM(base,1)];if(sel&&!list.includes(sel))list.push(sel);const cur=sel||base;return list.sort().map(m=>`<option value="${m}"${m===cur?' selected':''}>${m.slice(0,4)!==base.slice(0,4)?String(m.slice(2,4))+'년 ':''}${mNum(m)}월${m===base?' (산 달)':''}</option>`).join('');};
 const dot=c=>`<i class="ex-dot" style="background:${CC[c]||CC['기타']}"></i>`;
 const none=()=>`<p class="ex-none">조건에 맞는 내역이 없어요.</p>`;
 // 장부 한 줄: 품목(+수량·메모) | 분류 | 구매처 | 금액 — 휴대폰은 두 줄
 // 장부 한 줄: 분류 이름표(단어 그대로 한 줄) | 품목·수량 / 구매처 | 금액 →
-const row=(x,withDate)=>`<button type="button" class="ex-row" data-ex-open="${e(x.id)}"><span class="ex-tag${String(x.category).includes('·')?' two':''}" style="--c:${CC[x.category]||CC['기타']}"><span>${String(x.category).split('·').map(w=>`<i>${e(w)}</i>`).join('')}</span></span><span class="ex-c-main"><span class="ex-c-item"><b>${e(x.item)}</b>${x.qty?`<small>${e(x.qty)}</small>`:''}${x.memo?`<span class="ex-memo" title="${e(x.memo)}">${ic('memo')}</span>`:''}</span>${withDate||x.store?`<span class="ex-c-sub">${e([withDate?md(x.date)+' '+wd(x.date):'',x.store].filter(Boolean).join(' · '))}</span>`:''}</span><span class="ex-c-amt">${won(x.amount)}</span><span class="ex-c-go" aria-hidden="true">${ic('chevron')}</span></button>`;
+const row=(x,withDate)=>`<button type="button" class="ex-row" data-ex-open="${e(x.id)}"><span class="ex-tag${String(x.category).includes('·')?' two':''}" style="--c:${CC[x.category]||CC['기타']}"><span>${String(x.category).split('·').map(w=>`<i>${e(w)}</i>`).join('')}</span></span><span class="ex-c-main"><span class="ex-c-item"><b>${e(x.item)}</b>${x.qty?`<small>${e(x.qty)}</small>`:''}${x.memo?`<span class="ex-memo" title="${e(x.memo)}">${ic('memo')}</span>`:''}</span>${withDate||x.store||(x.applyMonth&&x.applyMonth!==P.ex.month)?`<span class="ex-c-sub">${e([withDate?(ymOf(x.date)!==P.ex.month?`${mNum(x.date)}월 ${+x.date.slice(8,10)}일에 삼`:md(x.date)+' '+wd(x.date)):'',x.store,x.applyMonth&&x.applyMonth!==P.ex.month?mNum(x.applyMonth)+'월 적용':''].filter(Boolean).join(' · '))}</span>`:''}</span><span class="ex-c-amt">${won(x.amount)}</span><span class="ex-c-go" aria-hidden="true">${ic('chevron')}</span></button>`;
 const ledger=()=>{const list=shown();if(!list.length)return none();
  if(P.ex.sort==='amount')return `<div class="ex-day">${list.map(x=>row(x,true)).join('')}</div>`;
- const days={};list.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));const keys=Object.keys(days).sort().reverse(),top=Math.max(1,...keys.map(k=>sumOf(days[k])));
- return keys.map(dt=>{const g=days[dt],w=wdi(dt),t=sumOf(g);return `<div class="ex-day"><div class="ex-dh${w===0?' sun':w===6?' sat':''}${dt===P.data.date?' today':''}"><b>${md(dt)} <span>${wd(dt)}</span></b><span class="ex-dbar" aria-hidden="true"><i style="width:${Math.max(2,t/top*100)}%"></i></span><em>${g.length>1?`<small>${g.length}건</small>`:''}${won(t)}</em></div>${g.map(x=>row(x,false)).join('')}</div>`;}).join('');};
+ const other=list.filter(x=>ymOf(x.date)!==P.ex.month),days={};list.filter(x=>ymOf(x.date)===P.ex.month).forEach(x=>(days[x.date]=days[x.date]||[]).push(x));const keys=Object.keys(days).sort().reverse(),top=Math.max(1,...keys.map(k=>sumOf(days[k])),sumOf(other));
+ const oth=other.length?`<div class="ex-day ex-other"><div class="ex-dh"><b>다른 달에 산 것 <span>${mNum(P.ex.month)}월 적용</span></b><span class="ex-dbar" aria-hidden="true"><i style="width:${Math.max(2,sumOf(other)/top*100)}%"></i></span><em><small>${other.length}건</small>${won(sumOf(other))}</em></div>${other.map(x=>row(x,true)).join('')}</div>`:'';
+ return oth+keys.map(dt=>{const g=days[dt],w=wdi(dt),t=sumOf(g);return `<div class="ex-day"><div class="ex-dh${w===0?' sun':w===6?' sat':''}${dt===P.data.date?' today':''}"><b>${md(dt)} <span>${wd(dt)}</span></b><span class="ex-dbar" aria-hidden="true"><i style="width:${Math.max(2,t/top*100)}%"></i></span><em>${g.length>1?`<small>${g.length}건</small>`:''}${won(t)}</em></div>${g.map(x=>row(x,false)).join('')}</div>`;}).join('');};
 const countHtml=()=>{const l=shown();return `${l.length}건${P.ex.filter||P.ex.q.trim()?` · ${won(sumOf(l))}원`:''}`;};
 // ── 그래프: 실제 폭을 재서 SVG를 그려요 (글자가 늘어나지 않게) ──
 const tip=(host,html,x,y)=>{let t=host.querySelector('.ex-tip');if(!t){t=document.createElement('div');t.className='ex-tip';t.setAttribute('role','status');host.appendChild(t);}t.innerHTML=html;t.hidden=false;const W=host.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(4,Math.min(W-tw-4,x-tw/2))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px';};
@@ -4149,7 +4168,7 @@ const tipOff=host=>{const t=host.querySelector('.ex-tip');if(t)t.hidden=true;hos
 const nice=v=>{if(v<=0)return 10000;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;};
 P.exDrawChart=function(){const host=document.querySelector('#ex-root .ex-chart');const d=P.ex.data;if(!host||!d)return;const W=Math.max(240,host.clientWidth),H=host.clientHeight||176,L=40,R=10,T=12,B=24,cw=W-L-R,ch=H-T-B;host.dataset.w=W;
  const grid=(max)=>[0,.5,1].map(f=>{const y=T+ch-ch*f;return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="ex-gl${f?'':' base'}"/><text x="${L-8}" y="${y+4}" class="ex-yl">${f?man(max*f):'0'}</text>`;}).join('');
- if(P.ex.chart==='flow'){const m=P.ex.month,n=dim(m),thisMonth=m===ymOf(P.data.date),upto=thisMonth?+P.data.date.slice(8,10):n,daily=Array(n+1).fill(0);d.items.forEach(x=>{daily[+x.date.slice(8,10)]+=x.amount;});
+ if(P.ex.chart==='flow'){const m=P.ex.month,n=dim(m),thisMonth=m===ymOf(P.data.date),upto=thisMonth?+P.data.date.slice(8,10):n,daily=Array(n+1).fill(0);d.items.forEach(x=>{daily[ymOf(x.date)===m?+x.date.slice(8,10):1]+=x.amount;});
   const cum=[0];for(let i=1;i<=n;i++)cum[i]=cum[i-1]+daily[i];const pd=d.prevDaily||{},pn=dim(addM(m,-1)),pc=[0];for(let i=1;i<=n;i++)pc[i]=pc[i-1]+(i<=pn?(+pd[i]||0):0);if(n<pn)for(let i=n+1;i<=pn;i++)pc[n]+=(+pd[i]||0);
   const max=nice(Math.max(cum[upto],pc[n],1)),X=i=>L+(i-1)/(n-1)*cw,Y=v=>T+ch-v/max*ch;
   const path=(arr,to)=>arr.slice(1,to+1).map((v,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
@@ -4170,16 +4189,16 @@ P.exDrawChart=function(){const host=document.querySelector('#ex-root .ex-chart')
 };
 // ── 지출 달력: 가계부 홈의 지출 달력 방식 그대로(색만 학원 테마) ──
 const calHtml=()=>{const d=P.ex.data,m=P.ex.month,y=+m.slice(0,4),mo=+m.slice(5,7),n=dim(m),first=new Date(Date.UTC(y,mo-1,1)).getUTCDay(),today=P.data.date,thisMonth=ymOf(today)===m,elapsed=thisMonth?+today.slice(8,10):(m<ymOf(today)?n:0);
- const day=new Map();d.items.forEach(x=>{const k=+x.date.slice(8,10);day.set(k,(day.get(k)||0)+x.amount);});
+ const day=new Map();(d.used||d.items).forEach(x=>{const k=+x.date.slice(8,10);day.set(k,(day.get(k)||0)+x.amount);});
  const vals=[...day.values()].filter(v=>v>0).sort((a,b)=>a-b),q=k=>vals.length?vals[Math.min(vals.length-1,Math.floor(vals.length*k))]:0,cuts=[q(.2),q(.4),q(.6),q(.8)],bin=v=>v<=0?0:1+cuts.filter(c=>v>c).length;
  let h=WD.split('').map((w,i)=>`<div class="dow${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('');for(let i=0;i<first;i++)h+='<div class="cell blank"></div>';
  for(let k=1;k<=n;k++){const v=day.get(k)||0,b=bin(v),fut=k>elapsed,w=(first+k-1)%7,dt=m+'-'+String(k).padStart(2,'0');
-  h+=`<button type="button" class="cell${dt===today?' today':''}${fut?' future':''}${b>=4?' hot':''}${w===0||w===6?' wknd':''}${P.ex.selDay===k?' sel':''}" data-ex-day="${k}"${b?` style="background:var(--s${b})"`:''} aria-label="${mo}월 ${k}일 지출 ${won(v)}원"><span class="d">${k}</span>${v?`<span class="v">${man(v)}</span>`:!fut&&d.items.length?'<span class="zero"><i class="stamp">무지출</i></span>':''}</button>`;}
+  h+=`<button type="button" class="cell${dt===today?' today':''}${fut?' future':''}${b>=4?' hot':''}${w===0||w===6?' wknd':''}${P.ex.selDay===k?' sel':''}" data-ex-day="${k}"${b?` style="background:var(--s${b})"`:''} aria-label="${mo}월 ${k}일 지출 ${won(v)}원"><span class="d">${k}</span>${v?`<span class="v">${man(v)}</span>`:!fut&&(d.used||d.items).length?'<span class="zero"><i class="stamp">무지출</i></span>':''}</button>`;}
  return h;};
 const dliHtml=x=>`<button type="button" class="ex-dli" data-ex-open="${e(x.id)}"><i class="ex-dot" style="background:${CC[x.category]||CC['기타']}"></i><span>${e(x.item)}</span><b>${won(x.amount)}</b></button>`;
-const dayHtml=k=>{const m=P.ex.month,dt=m+'-'+String(k).padStart(2,'0'),list=P.ex.data.items.filter(x=>x.date===dt),more=list.length-3;
+const dayHtml=k=>{const m=P.ex.month,dt=m+'-'+String(k).padStart(2,'0'),list=(P.ex.data.used||P.ex.data.items).filter(x=>x.date===dt),more=list.length-3;
  return `<div class="ex-dayh"><b>${mNum(m)}월 ${k}일 (${wd(dt)})</b><span>지출 <b>${won(sumOf(list))}</b>원<button type="button" class="btn ex-dayadd" data-ex-dayadd="${dt}">${ic('plus')}이날 등록</button></span></div><div class="ex-daylist">${list.slice(0,more>0?2:3).map(dliHtml).join('')||'<p class="ex-none">이날은 지출이 없어요.</p>'}${more>0?`<button type="button" class="ex-dmore" data-ex-daymore="${dt}">${list.length-2}건 더 보기${ic('chevron')}</button>`:''}</div>`;};
-P.exDayMore=dt=>{const list=P.ex.data.items.filter(x=>x.date===dt);P.modal(`${mNum(dt)}월 ${+dt.slice(8,10)}일 (${wd(dt)}) 지출`,`<div class="ex-daypop"><p class="ex-dp-sum">${list.length}건 · <b>${won(sumOf(list))}</b>원</p><div class="ex-daylist all">${list.map(dliHtml).join('')}</div></div>`,'view');};
+P.exDayMore=dt=>{const list=(P.ex.data.used||P.ex.data.items).filter(x=>x.date===dt);P.modal(`${mNum(dt)}월 ${+dt.slice(8,10)}일 (${wd(dt)}) 지출`,`<div class="ex-daypop"><p class="ex-dp-sum">${list.length}건 · <b>${won(sumOf(list))}</b>원</p><div class="ex-daylist all">${list.map(dliHtml).join('')}</div></div>`,'view');};
 P.exShowDay=(k,anim)=>{P.ex.selDay=k;const cal=document.querySelector('#ex-root .ex-cal');if(!cal)return;cal.querySelectorAll('.cell[data-ex-day]').forEach(c=>c.classList.toggle('sel',+c.dataset.exDay===k));
  const box=document.querySelector('#ex-root .ex-dayview');if(box)box.innerHTML=dayHtml(k);
  if(anim){const c=cal.querySelector(`.cell[data-ex-day="${k}"]`);if(c){c.classList.remove('ws-pick');void c.offsetWidth;c.classList.add('ws-pick');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('ws-pick'),600);}
@@ -4188,11 +4207,12 @@ P.exLink=k=>document.querySelectorAll('#ex-root .ex-cal .cell[data-ex-day]').for
 const legend=()=>P.ex.chart==='flow'?`<span><i class="ex-lg cur"></i>${mNum(P.ex.month)}월 누적</span><span><i class="ex-lg prev"></i>${mNum(addM(P.ex.month,-1))}월</span>`:`<span><i class="ex-lg avg"></i>6개월 평균</span>`;
 // ── 등록: 날짜 · 내용 · 금액 · 구매처(선택) · 분류(내용을 보고 미리 골라 둠) ──
 // 숨은 도움: 내용 칸에 카톡 한 줄("11/30 멘토스 2봉지 17,400원 (쿠팡)")을 붙이면 날짜·금액·구매처 칸이 채워져요.
-const blank=()=>({date:defDate(),item:'',amount:'',store:'',category:'기타',catSet:0,bad:[],err:''});
+const blank=()=>({date:defDate(),apply:'',apSet:0,item:'',amount:'',store:'',category:'기타',catSet:0,bad:[],err:''});
 const form=()=>P.ex.form||(P.ex.form=blank());
 const entryHtml=()=>{const f=form(),fq=(P.ex.data?.frequent||[]).slice(0,6),st=P.ex.data?.stores||[],B=k=>f.bad.includes(k)?' bad':'';
  return `<section class="ex-entry in-side"><form class="ex-new" data-ex-new novalidate><h3>지출 등록</h3>
  <div class="ex-fields"><label class="ex-fl date${B('date')}"><span>날짜</span><input type="date" name="date" value="${e(f.date)}"></label>
+ <label class="ex-fl apm"><span>적용월</span><span class="ex-sel nodot"><select name="applyMonth" data-dd aria-label="적용월">${apOpts(f.date,f.apply)}</select></span></label>
  <label class="ex-fl item${B('item')}"><span>내용</span><input name="item" value="${e(f.item)}" placeholder="예: 멘토스 2봉지" maxlength="80" autocomplete="off"></label>
  <label class="ex-fl amt${B('amount')}"><span>금액</span><span class="ex-amt-in"><input name="amount" value="${f.amount?won(f.amount):''}" placeholder="0" inputmode="numeric" autocomplete="off" data-ex-money><em>원</em></span></label>
  <label class="ex-fl store"><span>구매처 <small>선택</small></span><input name="store" value="${e(f.store)}" placeholder="예: 쿠팡" maxlength="30" list="ex-stores" autocomplete="off"></label>
@@ -4217,34 +4237,36 @@ P.exRender=function(){const root=document.getElementById('ex-root'),d=P.ex.data;
  const catCard=`<section class="ex-chartc ex-catc"><div class="ex-bh"><h3>분류별</h3><span>${cats.length?cats.length+'개':''}</span></div>${cats.length?`<div class="ex-donutw">${donut()}<div class="ex-dc" data-total="${won(total)}"><small>${mNum(P.ex.month)}월 합계</small><b>${won(total)}<em>원</em></b><span>${cats.length}개 분류</span></div></div><ul class="ex-legl">${cats.map(([k,v],i)=>`<li><button type="button" class="ex-lrow${P.ex.filter===k?' on':''}" data-ex-filter="${e(k)}" data-i="${i}" aria-pressed="${P.ex.filter===k}"><i class="ex-dot" style="background:${CC[k]||CC['기타']}"></i><span class="ex-ln">${e(k)}</span><span class="ex-lbar"><i style="width:${Math.max(3,v/cats[0][1]*100)}%;background:${CC[k]||CC['기타']}"></i></span><span class="ex-lp">${Math.round(v/total*100)}%</span><b>${won(v)}</b></button></li>`).join('')}</ul>`:'<p class="ex-none">아직 없어요.</p>'}</section>`;
  const smax=stores.length?stores[0][1]:1;
  const storeCard=`<section class="ex-chartc ex-storec"><div class="ex-bh"><h3>구매처별</h3><span>${stores.length?stores.length+'곳':''}</span></div>${stores.length?`<ul class="ex-hbars">${stores.slice(0,7).map(([k,v],i)=>`<li><button type="button" class="ex-hb${P.ex.filter==='@'+k?' on':''}" data-ex-filter="@${e(k)}" aria-pressed="${P.ex.filter==='@'+k}"><span class="ex-hbn"><em>${i+1}</em>${e(k)}</span><span class="ex-hbv"><b>${won(v)}</b><small>${Math.round(v/total*100)}%</small></span><span class="ex-hbt"><i style="width:${Math.max(3,v/smax*100)}%"></i></span></button></li>`).join('')}</ul>${stores.length>7?`<p class="ex-hbmore">외 ${stores.length-7}곳 · ${won(stores.slice(7).reduce((n,x)=>n+x[1],0))}원</p>`:''}`:'<p class="ex-none">구매처를 적으면 여기에 모여요.</p>'}</section>`;
- const calCard=`<section class="ex-calc"><div class="ex-bh"><h3>${mNum(P.ex.month)}월 지출 달력</h3><span class="ex-scale">적음<i style="background:var(--ex-cell)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i>많음</span></div><div class="ex-cal">${calHtml()}</div><div class="ex-dayview"></div></section>`;
+ const calOther=(d.used||[]).filter(x=>x.applyMonth!==P.ex.month).length;
+ const calCard=`<section class="ex-calc"><div class="ex-bh"><h3>${mNum(P.ex.month)}월 지출 달력${calOther?`<small class="ex-calnote" title="이 달에 샀지만 다른 달로 적용한 지출이에요. 위 합계에는 들어가지 않아요.">다른 달 적용 ${calOther}건 포함</small>`:''}</h3><span class="ex-scale">적음<i style="background:var(--ex-cell)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i>많음</span></div><div class="ex-cal">${calHtml()}</div><div class="ex-dayview"></div></section>`;
  const row2=`<div class="ex-row2">${calCard}${catCard}${storeCard}</div>`;
  const fl=P.ex.filter?`<button type="button" class="ex-chip" data-ex-filter="${e(P.ex.filter)}"><span>${P.ex.filter.startsWith('@')?'구매처':'분류'}</span>${e(P.ex.filter.replace(/^@/,''))}<i aria-hidden="true">${ic('close')}</i></button>`:'';
- const list=`<section class="ex-ledger"><div class="ex-lh"><h3>지출 내역 <span class="ex-count">${countHtml()}</span></h3>${fl}<div class="ex-lh-r"><div class="seg-tabs ex-sort" role="group" aria-label="정렬"><button type="button" class="seg-tab${P.ex.sort==='date'?' active':''}" data-ex-sort="date" aria-pressed="${P.ex.sort==='date'}">날짜순</button><button type="button" class="seg-tab${P.ex.sort==='amount'?' active':''}" data-ex-sort="amount" aria-pressed="${P.ex.sort==='amount'}">금액순</button></div><label class="ex-search">${ic('search')}<input type="search" data-ex-q value="${e(P.ex.q)}" placeholder="품목·구매처 찾기" aria-label="품목·구매처 찾기"></label><button type="button" class="btn ex-csv" data-ex-csv title="이 달 내역을 엑셀(CSV)로 받기">${ic('doc')}<span>엑셀로 받기</span></button></div></div>
+ const list=`<section class="ex-ledger"><div class="ex-lh"><h3>지출 내역 <span class="ex-count">${countHtml()}</span></h3>${fl}<div class="ex-lh-r"><div class="seg-tabs ex-sort" role="group" aria-label="정렬"><button type="button" class="seg-tab${P.ex.sort==='date'?' active':''}" data-ex-sort="date" aria-pressed="${P.ex.sort==='date'}">날짜순</button><button type="button" class="seg-tab${P.ex.sort==='amount'?' active':''}" data-ex-sort="amount" aria-pressed="${P.ex.sort==='amount'}">금액순</button></div><label class="ex-search">${ic('search')}<input type="search" data-ex-q value="${e(P.ex.q)}" placeholder="품목·구매처 찾기" aria-label="품목·구매처 찾기"></label></div></div>
   ${items.length?`<div class="ex-list">${ledger()}</div><div class="ex-foot"><span class="ex-count">${countHtml()}</span><span>합계<b class="ex-foot-sum">${won(sumOf(shown()))}</b>원</span></div>`:`<div class="ex-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8h32v48l-6-4-5 4-5-4-5 4-5-4-6 4z"/><path d="M24 22h16M24 30h16M24 38h9"/></svg><b>${thisMonth?'이번 달':mLabel(P.ex.month)} 지출이 아직 없어요</b><span>위 지출 등록 칸에 적어 주세요.</span></div>`}</section>`;
  root.innerHTML=`<div class="ex-top">${hero}${entryHtml()}</div>${row2}${list}`;P.ddInit?.(root);P.exDrawChart();{const thisM=P.ex.month===ymOf(P.data.date),n=dim(P.ex.month);if(!P.ex.selDay||P.ex.selDay>n)P.ex.selDay=thisM?+P.data.date.slice(8,10):n;P.exShowDay(P.ex.selDay,false);}};
 const box=()=>document.querySelector('#ex-root .ex-new'),F=(fm,n)=>fm?fm.querySelector('[name="'+n+'"]'):null;
 const paintEntry=()=>{const b=box()?.closest('.ex-entry');if(b){b.outerHTML=entryHtml();P.ddInit?.(box()?.closest('.ex-entry'));}};
-P.exOpenEntry=date=>{const fm=box();if(!fm)return;if(date){F(fm,'date').value=date;form().date=date;}const card=fm.closest('.ex-entry');card.scrollIntoView({block:'center',behavior:'smooth'});card.classList.remove('ex-flash');void card.offsetWidth;card.classList.add('ex-flash');clearTimeout(card._fl);card._fl=setTimeout(()=>card.classList.remove('ex-flash'),1400);setTimeout(()=>F(fm,'item')?.focus({preventScroll:true}),350);if(date)P.saving?.(`${mNum(date)}월 ${+date.slice(8,10)}일로 등록 칸을 맞췄어요`,'info');};
-const readForm=fm=>{const f=form(),g=n=>F(fm,n)?.value??'';f.date=g('date');f.item=g('item');f.amount=g('amount').replace(/[^\d]/g,'');f.store=g('store');f.category=g('category')||'기타';return f;};
+P.exOpenEntry=date=>{const fm=box();if(!fm)return;if(date){F(fm,'date').value=date;form().date=date;const sel=F(fm,'applyMonth');if(sel){sel.innerHTML=apOpts(date,form().apSet?sel.value:'');sel.dispatchEvent(new Event('change'));}}const card=fm.closest('.ex-entry');card.scrollIntoView({block:'center',behavior:'smooth'});card.classList.remove('ex-flash');void card.offsetWidth;card.classList.add('ex-flash');clearTimeout(card._fl);card._fl=setTimeout(()=>card.classList.remove('ex-flash'),1400);setTimeout(()=>F(fm,'item')?.focus({preventScroll:true}),350);if(date)P.saving?.(`${mNum(date)}월 ${+date.slice(8,10)}일로 등록 칸을 맞췄어요`,'info');};
+const readForm=fm=>{const f=form(),g=n=>F(fm,n)?.value??'';f.date=g('date');f.apply=g('applyMonth');f.item=g('item');f.amount=g('amount').replace(/[^\d]/g,'');f.store=g('store');f.category=g('category')||'기타';return f;};
 const setCat=(fm,c)=>{const f=form();f.category=c;const s=F(fm,'category');if(s)s.value=c;const d=fm.querySelector('.ex-sel .ex-dot');if(d)d.style.background=CC[c]||CC['기타'];const bt=fm.querySelector('.ex-sel .dd-btn>span');if(bt)bt.textContent=c;};
 P.exSubmit=async function(fm){const f=readForm(fm);f.bad=[];if(!isDate(f.date))f.bad.push('date');if(!f.item.trim())f.bad.push('item');if(!(+f.amount>0))f.bad.push('amount');
  if(f.bad.length){f.err=f.bad.includes('item')&&f.bad.includes('amount')?'내용과 금액을 적어 주세요':f.bad.includes('item')?'내용을 적어 주세요':f.bad.includes('amount')?'금액을 적어 주세요':'날짜를 확인해 주세요';paintEntry();F(box(),f.bad[0])?.focus();return;}
- const btn=fm.querySelector('.ex-go'),done=P.btnBusy?P.btnBusy(btn,'등록 중'):()=>{},rec={date:f.date,item:f.item.trim(),store:f.store.trim(),category:f.category,amount:+f.amount,qty:''};
+ const btn=fm.querySelector('.ex-go'),done=P.btnBusy?P.btnBusy(btn,'등록 중'):()=>{},rec={date:f.date,applyMonth:f.apply||ymOf(f.date),item:f.item.trim(),store:f.store.trim(),category:f.category,amount:+f.amount,qty:''};
  try{await P.api('expenses.save',rec,crypto.randomUUID());done();P.ex.form=Object.assign(blank(),{date:f.date});
   P.saving(`${rec.item} · ${won(rec.amount)}원 등록 완료${ymOf(rec.date)!==P.ex.month?` (${mNum(rec.date)}월)`:''}`,'done');P.exClearCache();await P.loadExpenses();F(box(),'item')?.focus();}
  catch(err){done();f.err=err.message;const el=fm.querySelector('.ex-err');if(el)el.textContent='! '+err.message;}};
-P.exForm=function(x){return `<form class="auth-form ex-form" data-ex-form="${e(x.id)}"><div class="live-form-grid"><label class="field">날짜<input type="date" name="date" value="${e(x.date)}" required></label><label class="field">금액<span class="ex-amt-in"><input name="amount" value="${won(x.amount)}" inputmode="numeric" required data-ex-money><em>원</em></span></label></div><label class="field">품목<input name="item" maxlength="80" required value="${e(x.item)}"></label><div class="live-form-grid"><label class="field">수량 <span class="optional">선택</span><input name="qty" maxlength="20" value="${e(x.qty)}" placeholder="예: 2봉지"></label><label class="field">구매처 <span class="optional">선택</span><input name="store" maxlength="30" value="${e(x.store)}" list="ex-stores2"><datalist id="ex-stores2">${(P.ex.data?.stores||[]).map(s=>`<option value="${e(s)}">`).join('')}</datalist></label></div><div class="field"><span>분류</span><div class="ex-catpick" role="radiogroup" aria-label="분류">${CATS.map(c=>`<label><input type="radio" name="category" value="${c}" ${c===x.category?'checked':''}><span>${dot(c)}${c}</span></label>`).join('')}</div></div><label class="field">메모 <span class="optional">선택</span><textarea name="memo" maxlength="300" rows="2">${e(x.memo)}</textarea></label><p class="form-error" role="alert"></p><button type="button" class="btn danger-link" data-ex-delete="${e(x.id)}">이 지출 삭제</button><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">저장</button></div></form>`;};
-P.exCsv=function(){const d=P.ex.data;if(!d)return;const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};const rows=[['날짜','품목','수량','분류','구매처','금액','메모']].concat([...d.items].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.item,x.qty,x.category,x.store,x.amount,x.memo]));rows.push(['','합계','','','',sumOf(d.items),'']);
+P.exForm=function(x){return `<form class="auth-form ex-form" data-ex-form="${e(x.id)}"><div class="live-form-grid"><label class="field">사용일<input type="date" name="date" value="${e(x.date)}" required></label><label class="field">적용월<select name="applyMonth" data-dd>${apOpts(x.date,x.applyMonth)}</select></label></div><label class="field">품목<input name="item" maxlength="80" required value="${e(x.item)}"></label><div class="live-form-grid"><label class="field">금액<span class="ex-amt-in"><input name="amount" value="${won(x.amount)}" inputmode="numeric" required data-ex-money><em>원</em></span></label><label class="field">수량 <span class="optional">선택</span><input name="qty" maxlength="20" value="${e(x.qty)}" placeholder="예: 2봉지"></label></div><div class="live-form-grid ex-one"><label class="field">구매처 <span class="optional">선택</span><input name="store" maxlength="30" value="${e(x.store)}" list="ex-stores2"><datalist id="ex-stores2">${(P.ex.data?.stores||[]).map(s=>`<option value="${e(s)}">`).join('')}</datalist></label></div><div class="field"><span>분류</span><div class="ex-catpick" role="radiogroup" aria-label="분류">${CATS.map(c=>`<label><input type="radio" name="category" value="${c}" ${c===x.category?'checked':''}><span>${dot(c)}${c}</span></label>`).join('')}</div></div><label class="field">메모 <span class="optional">선택</span><textarea name="memo" maxlength="300" rows="2">${e(x.memo)}</textarea></label><p class="form-error" role="alert"></p><button type="button" class="btn danger-link" data-ex-delete="${e(x.id)}">이 지출 삭제</button><div class="form-actions"><button type="button" class="btn" data-action="close-dialog">취소</button><button type="submit" class="btn primary">저장</button></div></form>`;};
+P.exCsv=function(){const d=P.ex.data;if(!d)return;const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};const rows=[['사용일','적용월','품목','수량','분류','구매처','금액','메모']].concat([...d.items].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.applyMonth||ymOf(x.date),x.item,x.qty,x.category,x.store,x.amount,x.memo]));rows.push(['','','합계','','','',sumOf(d.items),'']);
  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`지출_${P.ex.month}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);P.saving('엑셀 파일 받기 완료','done');};
 const refreshList=()=>{const l=document.querySelector('#ex-root .ex-list');if(l)l.innerHTML=ledger();document.querySelectorAll('#ex-root .ex-count').forEach(c=>c.textContent=countHtml());const s=document.querySelector('#ex-root .ex-foot-sum');if(s)s.textContent=won(sumOf(shown()));};
 document.addEventListener('click',ev=>{const t=ev.target;
- const ed=t.closest('[data-ex-open]');if(ed){const x=P.ex.data?.items.find(i=>i.id===ed.dataset.exOpen);if(x)P.modal('지출 수정',P.exForm(x));return;}
- const dl=t.closest('[data-ex-delete]');if(dl){const x=P.ex.data?.items.find(i=>i.id===dl.dataset.exDelete);if(!x)return;P.confirmDelete(`${e(x.item)} · ${won(x.amount)}원을 삭제할까요?`,'지운 지출은 목록과 합계에서 빠져요.',async()=>{await P.api('expenses.delete',{id:x.id,version:x.version},crypto.randomUUID());P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('삭제 완료','done');P.exClearCache();P.loadExpenses();});return;}
+ const ed=t.closest('[data-ex-open]');if(ed){const x=findX(ed.dataset.exOpen);if(x){P.modal('지출 수정',P.exForm(x));P.ddInit?.(document.getElementById('dialog-content'));}return;}
+ const dl=t.closest('[data-ex-delete]');if(dl){const x=findX(dl.dataset.exDelete);if(!x)return;P.confirmDelete(`${e(x.item)} · ${won(x.amount)}원을 삭제할까요?`,'지운 지출은 목록과 합계에서 빠져요.',async()=>{await P.api('expenses.delete',{id:x.id,version:x.version},crypto.randomUUID());P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('삭제 완료','done');P.exClearCache();P.loadExpenses();});return;}
  const fq=t.closest('[data-ex-fq]');if(fq){const x=P.ex.data.frequent[+fq.dataset.exFq],fm=box();if(x&&fm){const f=form();Object.assign(f,{item:[x.item,x.qty].filter(Boolean).join(' '),amount:String(x.amount||''),store:x.store||'',catSet:1,bad:[],err:''});F(fm,'item').value=f.item;F(fm,'amount').value=f.amount?won(f.amount):'';F(fm,'store').value=f.store;setCat(fm,x.category||P.exGuess(x.item));fm.querySelectorAll('.ex-fl.bad').forEach(n=>n.classList.remove('bad'));fm.querySelector('.ex-err').textContent='';const a=F(fm,'amount');a.focus();a.select();}return;}
  const oe=t.closest('[data-ex-entry]');if(oe){P.exOpenEntry(oe.dataset.exEntry||'');return;}
  const da=t.closest('[data-ex-dayadd]');if(da){P.exOpenEntry(da.dataset.exDayadd);return;}
  const dm=t.closest('[data-ex-daymore]');if(dm){P.exDayMore(dm.dataset.exDaymore);return;}
+ if(t.closest('[data-ex-csv]'))return P.exCsv();
  if(!t.closest('#ex-root'))return;
  const cd=t.closest('#ex-root .ex-cal .cell[data-ex-day]');if(cd){P.exShowDay(+cd.dataset.exDay,true);return;}
  const ct=t.closest('[data-ex-chart]');if(ct){P.ex.chart=ct.dataset.exChart;document.querySelectorAll('#ex-root [data-ex-chart]').forEach(b=>{const on=b===ct;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});const lg=document.querySelector('#ex-root .ex-legend');if(lg)lg.innerHTML=legend();P.exDrawChart();return;}
@@ -4259,14 +4281,16 @@ document.addEventListener('input',ev=>{const t=ev.target;
  const fm=t.closest?.('.ex-new');
  if(fm){const f=form();
   if(t.name==='item'&&/(\d[\d,]*\s*원|^\s*\d{1,2}\s*[/.월]\s*\d{1,2}|[(（][^)）]+[)）]\s*$)/.test(t.value)){const x=P.exParse(t.value);if(x&&(x.amount||x.store)){t.value=[x.item,x.qty].filter(Boolean).join(' ');if(x.amount)F(fm,'amount').value=won(x.amount);if(x.store)F(fm,'store').value=x.store;if(isDate(x.date))F(fm,'date').value=x.date;F(fm,'amount').closest('.ex-fl')?.classList.remove('bad');f.bad=f.bad.filter(b=>b!=='amount');}}
+  if(t.name==='applyMonth')f.apSet=1;
+  if(t.name==='date'){const sel=F(fm,'applyMonth');if(sel&&isDate(t.value)){sel.innerHTML=apOpts(t.value,f.apSet?sel.value:'');sel.dispatchEvent(new Event('change'));}}
   readForm(fm);if(t.name==='category')f.catSet=1;
   if((t.name==='item'||t.name==='store')&&!f.catSet)setCat(fm,P.exGuess(f.item+' '+f.store));
   if(t.name==='category')setCat(fm,t.value);
   if(f.bad.includes(t.name)){f.bad=f.bad.filter(b=>b!==t.name);t.closest('.ex-fl')?.classList.remove('bad');}if(!f.bad.length&&f.err){f.err='';fm.querySelector('.ex-err').textContent='';}
   return;}
  if(t.matches?.('#ex-root [data-ex-q]')){P.ex.q=t.value;refreshList();}});
-document.addEventListener('submit',ev=>{const nf=ev.target.closest?.('form[data-ex-new]');if(nf){ev.preventDefault();P.exSubmit(nf);return;}const f=ev.target.closest?.('form[data-ex-form]');if(!f)return;ev.preventDefault();ev.stopPropagation();const x=P.ex.data?.items.find(i=>i.id===f.dataset.exForm);if(!x)return;const fd=new FormData(f),v=n=>String(fd.get(n)||'').trim();
- const p={id:x.id,version:x.version,date:v('date'),item:v('item'),qty:v('qty'),store:v('store'),category:v('category')||'기타',memo:v('memo'),amount:+v('amount').replace(/[^\d]/g,'')},er=f.querySelector('.form-error');
+document.addEventListener('submit',ev=>{const nf=ev.target.closest?.('form[data-ex-new]');if(nf){ev.preventDefault();P.exSubmit(nf);return;}const f=ev.target.closest?.('form[data-ex-form]');if(!f)return;ev.preventDefault();ev.stopPropagation();const x=findX(f.dataset.exForm);if(!x)return;const fd=new FormData(f),v=n=>String(fd.get(n)||'').trim();
+ const p={id:x.id,version:x.version,date:v('date'),applyMonth:v('applyMonth'),item:v('item'),qty:v('qty'),store:v('store'),category:v('category')||'기타',memo:v('memo'),amount:+v('amount').replace(/[^\d]/g,'')},er=f.querySelector('.form-error');
  if(!p.item||!(p.amount>0)||!isDate(p.date)){er.textContent='! 날짜·품목·금액을 확인해 주세요.';return;}
  const btn=f.querySelector('[type=submit]'),done=P.btnBusy?P.btnBusy(btn,'저장 중'):()=>{};P.api('expenses.save',p,crypto.randomUUID()).then(()=>{done();P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();P.saving('저장 완료','done');P.exClearCache();P.loadExpenses();}).catch(err=>{done();er.textContent='! '+err.message;});},true);
 document.addEventListener('pointerover',ev=>{const c=ev.target.closest?.('#ex-root .ex-cal .cell[data-ex-day]');if(c&&P.exChartAt)P.exChartAt(+c.dataset.exDay);});
