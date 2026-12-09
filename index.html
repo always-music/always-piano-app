@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612091547">
+  <meta name="app-build" content="202612091552">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4498,9 +4498,16 @@ const entryView=(ev,x)=>`<div class="evt-view"><p class="evt-fev">${kindTag(ev.k
 const prefill=(fm,sid)=>{const ev=evById(fm.dataset.evtEv),h=history(sid),hint=fm.querySelector('[data-evt-hint]');if(!h.length||!ev){if(hint)hint.textContent='';return;}const {x,ev:pe}=h[0],gap=+ev.date.slice(0,4)-+pe.date.slice(0,4);
  const sc=fm.querySelector('[name=school]'),gr=fm.querySelector('[name=grade]');if(sc&&!sc.value)sc.value=x.school;let g=x.grade,gi=GRADES.indexOf(g);if(gi>=0&&gap>0&&g!=='성인')g=GRADES[Math.min(GRADES.length-2,gi+gap)];if(gr&&!gr.value&&g)gr.value=g;
  if(hint)hint.textContent=`지난 참가(${pe.title}, ${x.grade||'학년 없음'})를 보고 학교·학년을 채웠어요.${gap>0?' 학년은 '+gap+'년 올렸어요.':''}`;};
-P.evCsv=function(){const ev=evById(P.evs.sel);if(!ev)return;const comp=ev.kind==='competition',q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
- const rows=[['순서','이름','학교','학년','곡명',...(comp?['결과']:[]),'메모']].concat(entriesOf(ev.id).map((x,i)=>[i+1,x.studentName,x.school,x.grade,x.piece,...(comp?[x.result]:[]),x.memo]));
- const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${ev.title}_${ev.date}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);P.saving('엑셀 파일 받기 완료','done');};
+// 연주회·콩쿠르 엑셀: 지출 기록과 같은 꾸민 .xlsx (P.xlsxBook · 맑은 고딕 · 머리줄 · 줄무늬 · 고정 · 필터)
+P.evCsv=function(){try{return P.evXlsx();}catch(err){P.saving('엑셀 파일을 만들지 못했어요: '+(err&&err.message||err),'error');console.error(err);}};
+P.evXlsx=function(){const ev=evById(P.evs.sel);if(!ev)return;const comp=ev.kind==='competition',list=entriesOf(ev.id),n=list.length;
+ const head=['순서','이름','학교','학년','곡명',...(comp?['결과']:[]),'메모'],W=[7,12,18,8,36,...(comp?[16]:[]),30],last=4+n,C=String.fromCharCode(64+head.length);
+ const sub=[comp?'콩쿠르':'연주회',ev.date,ev.place,`참가 ${n}명`,`받은 날 ${P.data.date}`].filter(Boolean).join(' · ');
+ const rows=[{h:26,cells:[{v:`언제나 음악학원 · ${ev.title}`,s:1}]},{h:18,cells:[{v:sub,s:2}]},{h:8,cells:[]},{h:24,cells:head.map(v=>({v,s:3}))}];
+ list.forEach((x,i)=>{const z=i%2?6:0;rows.push({h:20,cells:[{v:i+1,s:5+z},{v:x.studentName||'',s:5+z},{v:x.school||'',s:5+z},{v:x.grade||'',s:5+z},{v:x.piece||'',s:4+z},...(comp?[{v:x.result||'',s:5+z}]:[]),{v:x.memo||'',s:4+z}]});});
+ rows.push({h:22,cells:[{v:'합계',s:8},{v:`${n}명`,s:8},...head.slice(2).map(()=>({s:8}))]});
+ const blob=P.xlsxBook([{name:comp?'콩쿠르':'연주회',cols:W,rows,merges:[`A1:${C}1`,`A2:${C}2`],freeze:4,filter:n?`A4:${C}${last}`:''}]);
+ if(P.saveBlob(blob,`${ev.title}_${ev.date}.xlsx`.replace(/[\\/:*?"|]/g,'')))P.saving('엑셀 파일 받기 완료','done');};
 const closeDlg=()=>P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();
 const toTop=()=>{if(matchMedia('(max-width:900px)').matches)scrollTo({top:0});};
 document.addEventListener('click',ev=>{const t=ev.target;
