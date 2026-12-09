@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612091541">
+  <meta name="app-build" content="202612091547">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2511,8 +2511,8 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
 .ex-root.ex-busy>*:not(.ex-busyline){opacity:.55;pointer-events:none}
 .ex-root.ex-busy .ex-hero .ex-month{opacity:1;pointer-events:auto}
 /* 엑셀 다운로드는 내용이 뜬 뒤에 나타남 */
-.btn-xls{visibility:hidden;opacity:0}
-body:has(#ex-root .ex-top) .btn-xls{visibility:visible;opacity:1;transition:opacity .2s}
+.btn-xls.is-ex{visibility:hidden;opacity:0}
+body:has(#ex-root .ex-top) .btn-xls.is-ex{visibility:visible;opacity:1;transition:opacity .2s}
 .ex-entry{transition:box-shadow .3s,border-color .3s}
 .ex-entry.ex-flash{border-color:var(--ex-choc);box-shadow:0 0 0 3px rgba(61,43,31,.12)}
 /* 엑셀 다운로드 (페이지 머리 오른쪽, 엑셀 초록 + 흰 로고) */
@@ -2521,6 +2521,8 @@ body:has(#ex-root .ex-top) .btn-xls{visibility:visible;opacity:1;transition:opac
 .btn-xls svg{width:20px;height:20px;flex:none}
 .btn-xls:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1D6F42}
 @media(max-width:900px){.btn-xls{height:36px;padding:0 12px 0 10px;font-size:12.5px}}
+.btn-xls.sm{align-self:center;height:32px;padding:0 12px 0 9px;font-size:13px;gap:7px}.btn-xls.sm svg{width:18px;height:18px}
+@media(max-width:900px){.btn-xls.sm.evt-csv{width:40px;height:40px;padding:0;justify-content:center}.btn-xls.sm.evt-csv span{display:none}.btn-xls.sm.evt-csv svg{width:20px;height:20px}}
 /* 적용월: 다른 달에 산 것 묶음 · 달력 안내 */
 .ex-other .ex-dh>b{color:#7A5A20}.ex-other .ex-dh>b span{margin-left:4px;font-weight:500;color:var(--ex-faint)}
 .ex-other .ex-dbar i{background:#D9C3A0}
@@ -3428,7 +3430,7 @@ P.page=function(state){
  const EN={'lessons/regular':'REGULAR LESSONS','lessons/makeup':'MAKEUP LESSONS','lessons/attendance':'ATTENDANCE','lessons/history':'CHANGE LOG','reports/weekly':'PARENT REPORT','students/list':'STUDENTS','students/consultations':'CONSULTATIONS','teachers/list':'TEACHERS','teachers/workload':'TEACHING LOAD','teachers/payroll':'PAYROLL','teachers/leave':'TEACHER LEAVE','marketing/content':'CONTENT CALENDAR','marketing/campaigns':'CAMPAIGNS','marketing/funnel':'FUNNEL','marketing/reviews':'REVIEWS','finance/summary':'MONTHLY P&L','finance/expenses':'EXPENSES','finance/analysis':'ANALYSIS','operations/notifications':'AUTO NOTICES','operations/notices':'NOTICES','operations/events':'EVENTS','settings/accounts':'ACCOUNTS','settings/hours':'HOURS'};
  const DESC={'lessons/regular':'요일별 정규 수업 시간표에서 학생을 배정하고 옮겨요.','lessons/makeup':'보강 일정을 주간·월간으로 보고, 빈 칸을 눌러 바로 등록해요.','lessons/attendance':'수업별 출결을 확인하고 결석·보강을 이어서 처리해요.','lessons/history':'선생님들이 수업을 등록·변경한 기록을 확인해요.','operations/events':'연주회·콩쿠르마다 참가 학생과 곡을 정리하고, 학생별 참가 이력을 봐요.','finance/expenses':'학원에서 산 물품을 한 줄씩 적고, 달마다 얼마 썼는지 한눈에 봐요. 월세 같은 고정지출은 빼요.','reports/weekly':'학생마다 이번 주 레슨 이야기를 써서 카톡 카드로 보내고, 보냄·열람을 확인해요.','students/list':'재원 학생과 수강 조건을 관리해요. 수업 요일은 정규 수업 시간표에서 정해요.','settings/accounts':'원장 계정과 로그인 권한을 관리해요.','operations/notices':'학원 소식과 공지를 올리고 함께 확인해요.','teachers/list':'강사 기본 정보와 담당 과목, 로그인 계정을 관리해요.'};
  const lead=DESC[key]||P.pageSpecs?.[key]?.desc||(group.label+' · '+(P.user.role==='director'?'원장':'담당 강사')+' 권한');
- const head=`<div class="page-heading"><div><p class="eyebrow">${e(EN[key]||'ALWAYS PIANO')}</p><h1>${e(page[1])}</h1><p class="lead">${e(lead)}</p></div>${key==='finance/expenses'?`<button type="button" class="btn-xls" data-ex-csv title="보고 있는 달(적용월 기준) 내역을 엑셀 파일로 받기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" fill="#fff"/><path d="M6.3 5.6h2.4l1.3 2.6 1.3-2.6h2.4L11.4 10l2.4 4.4h-2.4L10 11.7l-1.3 2.7H6.3L8.6 10z" fill="#1D6F42"/></svg>엑셀 다운로드</button>`:''}</div>`;
+ const head=`<div class="page-heading"><div><p class="eyebrow">${e(EN[key]||'ALWAYS PIANO')}</p><h1>${e(page[1])}</h1><p class="lead">${e(lead)}</p></div>${key==='finance/expenses'?P.xlsBtn('data-ex-csv','보고 있는 달(적용월 기준) 내역을 엑셀 파일로 받기','is-ex'):''}</div>`;
  let body='';
  if(key==='reports/weekly')body=P.reportsPage();
  else if(key==='finance/expenses')body=P.expensesPage();
@@ -4160,6 +4162,8 @@ const open=(sel,btn)=>{if(cur&&cur.btn===btn)return close(true);close();const li
 document.addEventListener('keydown',ev=>{if(cur)cur.key(ev);},true);
 document.addEventListener('pointerdown',ev=>{if(cur&&!ev.target.closest('.dd-list')&&ev.target.closest('.dd-btn')!==cur.btn)close();},true);
 addEventListener('resize',()=>close());addEventListener('scroll',ev=>{if(cur&&!(ev.target instanceof Element&&ev.target.closest('.dd-list')))close();},true);
+// 공통 부품: 엑셀 다운로드 버튼(초록 바탕 + 흰 엑셀 로고). P.xlsBtn('data-ex-csv','설명') · 작은 크기는 cls 'sm'
+P.xlsBtn=(attr,title,cls='',label='엑셀 다운로드')=>`<button type="button" class="btn-xls ${cls}" ${attr} title="${e(title||'')}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" fill="#fff"/><path d="M6.3 5.6h2.4l1.3 2.6 1.3-2.6h2.4L11.4 10l2.4 4.4h-2.4L10 11.7l-1.3 2.7H6.3L8.6 10z" fill="#1D6F42"/></svg><span>${e(label)}</span></button>`;
 P.ddInit=root=>{if(!root||globalThis.matchMedia?.('(max-width:900px)').matches)return;root.querySelectorAll('select[data-dd]:not([data-dd-on])').forEach(sel=>{sel.dataset.ddOn='1';const b=document.createElement('button');b.type='button';b.className='dd-btn';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');if(sel.getAttribute('aria-label'))b.setAttribute('aria-label',sel.getAttribute('aria-label'));sel.after(b);sel.classList.add('dd-native');sel.tabIndex=-1;
  const paint=()=>{b.innerHTML=`<span>${e(sel.selectedOptions[0]?.text||'')}</span><i aria-hidden="true">${ic('chevron')}</i>`;};paint();sel.addEventListener('change',paint);sel.addEventListener('input',paint);
  b.addEventListener('click',()=>open(sel,b));b.addEventListener('keydown',ev=>{if(cur)return;if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();open(sel,b);}});});};
@@ -4451,7 +4455,7 @@ P.loadEvents=async function(){try{const r=await P.api('events.list',{});P.evs.da
 const reload=async()=>{const r=await P.api('events.list',{});P.evs.data=r;if(!evById(P.evs.sel))P.evs.sel=pickDefault();P.evRender();};
 // ── 행사별: 위 행사 카드 + 아래 참가 표 ──
 const toolbar=ev=>{const list=shown(ev.id),all=entriesOf(ev.id);
- return `<div class="evt-tools"><h3>참가 학생 <span class="evt-count">${list.length!==all.length?`${list.length} / `:''}${all.length}명</span></h3><div class="evt-tools-r"><label class="ex-search evt-search">${ic('search')}<input type="search" data-evt-q value="${e(P.evs.q)}" placeholder="이름·학교·곡 찾기" aria-label="이름·학교·곡 찾기"></label><button type="button" class="btn evt-csv" data-evt-csv title="참가 학생을 엑셀(CSV)로 받기">${ic('doc')}<span>엑셀로 받기</span></button><button type="button" class="btn primary evt-add" data-evt-add>${ic('plus')}<span>학생 추가</span></button></div></div>`;};
+ return `<div class="evt-tools"><h3>참가 학생 <span class="evt-count">${list.length!==all.length?`${list.length} / `:''}${all.length}명</span></h3><div class="evt-tools-r"><label class="ex-search evt-search">${ic('search')}<input type="search" data-evt-q value="${e(P.evs.q)}" placeholder="이름·학교·곡 찾기" aria-label="이름·학교·곡 찾기"></label>${P.xlsBtn('data-evt-csv','참가 학생을 엑셀로 받기','sm evt-csv')}<button type="button" class="btn primary evt-add" data-evt-add>${ic('plus')}<span>학생 추가</span></button></div></div>`;};
 const memoBox=ev=>ev.memo?`<div class="evt-memo">${ic('memo')}<p>${e(ev.memo)}</p></div>`:'';
 const emptyList=()=>`<div class="evt-empty"><b>아직 참가 학생이 없어요</b><span>'학생 추가'로 이름·학교·학년·곡명을 넣어 주세요.</span><button type="button" class="btn primary" data-evt-add>${ic('plus')}학생 추가</button></div>`;
 const noEvent=()=>`<div class="evt-empty big"><b>${P.evs.year}년 행사가 아직 없어요</b><span>${D().canManage?'연주회·콩쿠르를 만들면 여기에 모여요.':'원장님이 행사를 만들면 여기에 보여요.'}</span>${D().canManage?`<button type="button" class="btn primary" data-evt-new>${ic('plus')}행사 만들기</button>`:''}</div>`;
