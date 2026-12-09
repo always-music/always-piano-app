@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612090105">
+  <meta name="app-build" content="202612090124">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4976,8 +4976,8 @@ app().addEventListener('change',async event=>{
   const out=OUT.get(tg);for(const n of m.addedNodes){scan(n);if(out&&performance.now()-out<500&&!(n.nodeType===1&&n.dataset?.sk))skin(tg,n);}}}).observe(document.body,{childList:true,subtree:true});
  scan(document.body);}
 
-// 저장 안 한 변경 표시 (이디야 규칙): 팝업 입력이 처음과 달라지면 저장 버튼 왼쪽에 "저장 안 됨" 칩
-document.addEventListener("input",ev=>{const d=ev.target.closest?.("#detail-dialog");if(!d)return;const f=ev.target.closest("form");if(!f)return;const act=f.querySelector(".form-actions");const sub=act&&act.querySelector("[type=submit]");if(!sub)return;const dirty=JSON.stringify([...new FormData(f)])!==d._initial;let c=act.querySelector(".r-dirty");if(dirty&&!c){act.insertAdjacentHTML("afterbegin","<span class=\"r-dirty\" role=\"status\">저장 안 됨</span>");}else if(!dirty&&c)c.remove();},true);
+// 저장 안 한 변경 표시 (이디야 규칙): 팝업 입력이 처음과 달라지면 저장 버튼 왼쪽에 "저장 안 됨" 칩. 새로 만드는 팝업(추가·만들기·등록)에는 안 띄움(2026-12-09)
+document.addEventListener("input",ev=>{const d=ev.target.closest?.("#detail-dialog");if(!d)return;const f=ev.target.closest("form");if(!f)return;const act=f.querySelector(".form-actions");const sub=act&&act.querySelector("[type=submit]");if(!sub)return;const isNew=/(추가|만들기|등록)$/.test((document.getElementById("dialog-title")?.textContent||"").trim());const dirty=!isNew&&JSON.stringify([...new FormData(f)])!==d._initial;let c=act.querySelector(".r-dirty");if(dirty&&!c){act.insertAdjacentHTML("afterbegin","<span class=\"r-dirty\" role=\"status\">저장 안 됨</span>");}else if(!dirty&&c)c.remove();},true);
 
 // 버튼 처리 중 표시 (이디야 규칙): P.btnBusy(버튼,'저장 중') → 끝나면 돌려받은 함수 호출
 // 팝업 처리 중(사용자 요청): 그 팝업을 흐리게 덮고 가운데에 '저장 중…' 카드 + 흐르는 선. 끝나거나 팝업이 닫히면 사라짐
