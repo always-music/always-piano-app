@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612090136">
+  <meta name="app-build" content="202612090141">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2503,14 +2503,16 @@ body.app-mode .rp2-foot .btn{font-size:13px!important}
 li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
 .ex-hb:hover .ex-hbt i{background:#A47B55}
 .ex-vh .ex-legend{margin-left:auto}
-/* 달 넘길 때 받아오는 중: 0.3초 뒤 흐리게 + 위에 흐르는 선 */
+/* 달 넘길 때 받아오는 중: 0.3초 뒤 흐리게 + 공통 흐르는 선(r-run)을 카드 폭 안에만 */
 .ex-root{position:relative}
 .ex-root>*{transition:opacity .16s}
-.ex-root.ex-busy>*{opacity:.55;pointer-events:none}
+.ex-root>.ex-busyline{position:absolute;left:0;right:0;top:-8px;width:auto;display:none}
+.ex-root.ex-busy>.ex-busyline{display:block}
+.ex-root.ex-busy>*:not(.ex-busyline){opacity:.55;pointer-events:none}
 .ex-root.ex-busy .ex-hero .ex-month{opacity:1;pointer-events:auto}
-.ex-root.ex-busy::before{content:"";position:absolute;left:0;right:0;top:-8px;height:2px;border-radius:2px;background:#EAE5DE;overflow:hidden}
-.ex-root.ex-busy::after{content:"";position:absolute;left:0;top:-8px;width:30%;height:2px;border-radius:2px;background:var(--ex-choc);animation:exRun 1.35s cubic-bezier(.45,0,.25,1) infinite}
-@keyframes exRun{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
+/* 엑셀 다운로드는 내용이 뜬 뒤에 나타남 */
+.btn-xls{visibility:hidden;opacity:0}
+body:has(#ex-root .ex-top) .btn-xls{visibility:visible;opacity:1;transition:opacity .2s}
 .ex-entry{transition:box-shadow .3s,border-color .3s}
 .ex-entry.ex-flash{border-color:var(--ex-choc);box-shadow:0 0 0 3px rgba(61,43,31,.12)}
 /* 엑셀 다운로드 (페이지 머리 오른쪽, 엑셀 초록 + 흰 로고) */
@@ -2789,6 +2791,10 @@ li:first-child>.ex-hb .ex-hbt i{background:var(--ex-choc)}
  #detail-dialog .form-actions .btn:not(.danger-link){flex:1;height:48px}
  #detail-dialog .form-actions .danger-link{flex:none}
 }
+/* ── 왼쪽 메뉴 A안(펼친 목록): 작은 묶음 이름 + 바로 가는 페이지 ── */
+.sidebar .nav-sec{margin:18px 14px 6px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#9A9189}
+.sidebar nav>.nav-item+.nav-sec{margin-top:16px}
+.sidebar nav>a.nav-item{margin:1px 0}
 </style>
 
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer></script>
@@ -2822,6 +2828,19 @@ Piano.navigation=[
 ];
 // Pages wired to live data; others show a "준비" badge in the sidebar.
 Piano.readyPages=['memo/board','reports/weekly','finance/expenses','lessons/regular','lessons/makeup','lessons/attendance','lessons/history','students/list','teachers/list','operations/notices','operations/events','settings/accounts'];
+// 왼쪽 메뉴·휴대폰 '전체' 배치(2026-12-09): 만든 페이지만, 수업·학생·학원·설정 네 묶음(학생 목록·강사 정보는 설정, 2026-12-09). 주소(#그룹/페이지)는 그대로.
+// [묶음 이름, 아이콘, [[경로, 아이콘, 메뉴 이름(바꿀 때만)]]]
+Piano.sideMenu=[
+ ['수업','calendar',[['lessons/regular','calendar'],['lessons/makeup','calPlus'],['lessons/attendance','check'],['lessons/history','clock']]],
+ ['학생','students',[['reports/weekly','doc'],['operations/events','music']]],
+ ['학원','operations',[['finance/expenses','won'],['operations/notices','pin']]],
+ ['설정','settings',[['students/list','students'],['teachers/list','idCard'],['settings/accounts','key']]]
+];
+// 시안 비교용(고르면 지움): ?nav=b
+try{Piano.navV=new URLSearchParams(location.search).get('nav')==='b'?'b':'a';}catch(_e){Piano.navV='a';}
+Piano.pageLabel=r=>{const [g,p]=r.split('/');return Piano.navigation.find(x=>x.id===g)?.pages.find(x=>x[0]===p)?.[1]||r;};
+Piano.menuFor=role=>Piano.sideMenu.map(([name,icon,items])=>[name,icon,items.filter(([r])=>{const [g,p]=r.split('/');return Piano.readyPages.includes(r)&&Piano.canVisit(role,g,p);})]).filter(x=>x[2].length);
+Piano.menuSection=r=>(Piano.sideMenu.find(x=>x[2].some(y=>y[0]===r))||[])[0];
 // 휴대폰 앱 화면(아래 탭·전체·메모 탭·주간/월간 A안)은 앱이면서 좁은 화면(900px 이하)일 때만. PC에서 앱을 열면 원래 넓은 화면.
 Piano.appUI=()=>!!globalThis.APP_MODE&&!!globalThis.matchMedia?.('(max-width:900px)').matches;
 Piano.honor=()=>Piano.user?.vice?'부원장님':Piano.user?.role==='director'?'원장님':'선생님';
@@ -4137,7 +4156,8 @@ const skel=()=>'<div class="empty-cell">지출 기록을 불러오는 중…</di
 P.expensesPage=function(){if(!P.ex.month){let pm=null;try{pm=new URLSearchParams(location.search).get('exm');}catch(_e){}P.ex.month=pm==='prev'?addM(ymOf(P.data.date),-1):ymOf(P.data.date);}return `<div id="ex-root" class="ex-root">${skel()}</div>`;};
 // 달 넘기기: 본 달은 기억해 두고 바로 보여 주고(뒤에서 새로 받아 바뀐 게 있을 때만 다시 그림), 앞뒤 달은 미리 받아 둬요.
 P.ex.cache=P.ex.cache||{};
-const exBusy=on=>{const r=document.getElementById('ex-root');if(!r)return;if(on&&r.querySelector('.r-skel'))return;clearTimeout(P.ex._busyT);if(!on){r.classList.remove('ex-busy');return;}const lab=r.querySelector('.ex-month strong');if(lab)lab.textContent=mLabel(P.ex.month);P.ex._busyT=setTimeout(()=>r.classList.add('ex-busy'),300);};
+// 달 넘길 때 받아오는 중: 공통 흐르는 선(r-run) 하나를 카드 폭 안에만. 첫 로딩(공통 뼈대가 떠 있을 때)은 뼈대 선만 써요.
+const exBusy=on=>{const r=document.getElementById('ex-root');if(!r)return;clearTimeout(P.ex._busyT);if(!on){r.classList.remove('ex-busy');return;}if(r.querySelector('.empty-cell,.r-skel'))return;const lab=r.querySelector('.ex-month strong');if(lab)lab.textContent=mLabel(P.ex.month);if(!r.querySelector(':scope>.ex-busyline'))r.insertAdjacentHTML('afterbegin','<span class="r-run ex-busyline" aria-hidden="true"></span>');P.ex._busyT=setTimeout(()=>r.classList.add('ex-busy'),300);};
 const exFetch=month=>P.ex.cache['_p'+month]||(P.ex.cache['_p'+month]=P.api('expenses.list',{month}).then(r=>{P.ex.cache[r.month]=r;return r;}).finally(()=>{delete P.ex.cache['_p'+month];}));
 P.exClearCache=()=>{P.ex.cache={};};
 P.loadExpenses=async function(){if(!P.ex.month)P.ex.month=ymOf(P.data.date);const month=P.ex.month,had=P.ex.cache[month];
@@ -5052,12 +5072,8 @@ function render(){
  if(P.live)state.role=P.user.role;
  const group=P.navigation.find(g=>g.id===state.group),page=group.pages.find(p=>p[0]===state.page),director=state.role==='director';
  const keep=[...app.querySelectorAll(':scope>.app-keep')];keep.forEach(n=>n.remove());
- app.innerHTML=`<button class="drawer-backdrop" data-action="close-menu" aria-label="메뉴 닫기" tabindex="-1"></button><aside class="sidebar" id="sidebar" aria-label="주 메뉴"><button class="icon-btn drawer-close" data-action="close-menu" aria-label="메뉴 닫기">${ic('close')}</button><a class="brand" href="#home/overview" aria-label="Always Piano 홈">${document.getElementById('brand-template').innerHTML}</a>${P.live?`<div class="brand-hello"><strong>${e(P.user?.name||'')} ${P.honor()}</strong><span>반가워요</span></div><p class="brand-today"><i></i>${P.todayText()}</p><button class="sidebar-cta" data-weekly-new><span class="cta-icon">${ic('plus')}</span><span class="cta-label">수업 등록</span><span class="cta-chev">${ic('chevron')}</span></button>`:''}<p class="nav-caption">WORKSPACE</p><nav aria-label="학원 운영 메뉴">${P.navigation.filter(g=>!g.app&&!((g.id==='reports'||g.id==='finance')&&P.user?.vice)&&(g.roles.includes(state.role)||g.id==='students'&&P.user?.vice)).map(g=>{
- const current=g.id===state.group,active=g.id===state.navGroup;
- if(g.id==='home')return `<a class="nav-item ${active?'active':''}" data-nav-group="home" href="#home/overview" ${current?'aria-current="page"':''}>${ic(g.icon)}<span>${g.label}</span>${active?'<span class="nav-dot"></span>':''}</a>`;
- return `<details class="nav-group" name="sidebar-navigation" ${active?'open':''}><summary class="nav-item ${active?'active':''}" data-nav-group="${g.id}">${ic(g.icon)}<span>${g.label}</span>${ic('chevron','nav-chevron')}</summary><div class="nav-submenu">${g.pages.filter(p=>!p[2]||p[2]===state.role).map(p=>`<a class="nav-subitem ${current&&p[0]===state.page?'active':''}" href="#${g.id}/${p[0]}" ${current&&p[0]===state.page?'aria-current="page"':''}>${e(p[1])}${P.readyPages.includes(g.id+'/'+p[0])?'':'<span class="nav-badge">준비</span>'}</a>`).join('')}</div></details>`;
- }).join('')}</nav><div class="sidebar-bottom">${P.live&&P.user?(()=>{const me=(P.realSession||{}).user||P.user;return `<div class="side-user"><span class="avatar">${e(String(me.name||'').slice(0,1))}</span><span class="side-user-text"><strong>${e(me.name)}</strong><small>${me.role==='director'?'원장':'강사'}</small></span><div class="side-user-actions"><button type="button" data-live-action="push">알림 설정</button><button type="button" data-live-action="password">비밀번호 변경</button><button type="button" data-live-action="logout">로그아웃</button></div></div>`;})():`<div class="workspace-status"><strong><span class="status-dot"></span>함께 만드는 좋은 배움</strong>Always Piano Academy<br>UI 미리보기</div>`}<div class="sidebar-footer">© ALWAYS PIANO ACADEMY</div></div></aside>
- <div class="main-wrap"><header class="topbar"><button class="mobile-menu" data-action="open-menu" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">${ic('menu')}</button><span class="tb-aurora" aria-hidden="true"></span>${(()=>{const src=document.getElementById('brand-template')?.content.querySelector('img')?.getAttribute('src');return src?`<a class="tb-logo-link" href="#home/overview" aria-label="홈으로"><img class="tb-logo" src="${src}" alt="Always Piano Academy"></a>`:'';})()}${P.live?(()=>{const d=new Date((P.data.date||'')+'T12:00:00Z');return `<div class="tb-hello"><span>${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${'일월화수목금토'[d.getUTCDay()]}요일</span><strong>${e(P.user.name)} ${P.honor()}, 반가워요</strong></div>`;})():''}<div class="breadcrumb"><span>워크스페이스</span>${ic('chevron')}<strong>${group.label} / ${page[1]}</strong></div><div class="top-actions">${P.live&&P.data.reportDue?`<a class="tb-due" href="#reports/weekly" ${P.data.reportDue.count?'':'hidden'} title="이번 주 수업했는데 아직 안 보낸 학부모 리포트">리포트 <b>${P.data.reportDue.count}</b>명 남음</a>`:''}${P.live?`<details class="user-menu"><summary aria-label="사용자 메뉴"><span class="avatar">${e(P.user.name.slice(0,1))}</span><span class="user-label">${e(P.user.name)} · ${(P.user?.vice?'부원장':director?'원장':'강사')}</span>${ic('chevron')}</summary><div class="user-menu-panel"><p>${e(P.user.name)} · ${(P.user?.vice?'부원장':director?'원장':'강사')}</p><button data-action="notices">${ic('bell')}학원 소식</button><button data-live-action="push">${ic('bell')}알림 설정</button><button data-live-action="password">비밀번호 변경</button><button data-live-action="logout">로그아웃</button></div></details>`:`<label class="role-picker"><span>화면 미리보기</span><select id="role-select" aria-label="역할별 화면 미리보기 (실제 로그인 아님)"><option value="director" ${director?'selected':''}>원장 화면</option><option value="teacher" ${!director?'selected':''}>강사 화면</option></select></label><button class="icon-btn" data-action="notices" aria-label="알림 미리보기">${ic('bell')}</button>`}</div></header>
+ app.innerHTML=`<button class="drawer-backdrop" data-action="close-menu" aria-label="메뉴 닫기" tabindex="-1"></button><aside class="sidebar" id="sidebar" aria-label="주 메뉴"><button class="icon-btn drawer-close" data-action="close-menu" aria-label="메뉴 닫기">${ic('close')}</button><a class="brand" href="#home/overview" aria-label="Always Piano 홈">${document.getElementById('brand-template').innerHTML}</a>${P.live?`<div class="brand-hello"><strong>${e(P.user?.name||'')} ${P.honor()}</strong><span>반가워요</span></div><p class="brand-today"><i></i>${P.todayText()}</p><button class="sidebar-cta" data-weekly-new><span class="cta-icon">${ic('plus')}</span><span class="cta-label">수업 등록</span><span class="cta-chev">${ic('chevron')}</span></button>`:''}<p class="nav-caption">WORKSPACE</p><nav aria-label="학원 운영 메뉴">${P.sideNav()}</nav><div class="sidebar-bottom">${P.live&&P.user?(()=>{const me=(P.realSession||{}).user||P.user;return `<div class="side-user"><span class="avatar">${e(String(me.name||'').slice(0,1))}</span><span class="side-user-text"><strong>${e(me.name)}</strong><small>${me.role==='director'?'원장':'강사'}</small></span><div class="side-user-actions"><button type="button" data-live-action="push">알림 설정</button><button type="button" data-live-action="password">비밀번호 변경</button><button type="button" data-live-action="logout">로그아웃</button></div></div>`;})():`<div class="workspace-status"><strong><span class="status-dot"></span>함께 만드는 좋은 배움</strong>Always Piano Academy<br>UI 미리보기</div>`}<div class="sidebar-footer">© ALWAYS PIANO ACADEMY</div></div></aside>
+ <div class="main-wrap"><header class="topbar"><button class="mobile-menu" data-action="open-menu" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">${ic('menu')}</button><span class="tb-aurora" aria-hidden="true"></span>${(()=>{const src=document.getElementById('brand-template')?.content.querySelector('img')?.getAttribute('src');return src?`<a class="tb-logo-link" href="#home/overview" aria-label="홈으로"><img class="tb-logo" src="${src}" alt="Always Piano Academy"></a>`:'';})()}${P.live?(()=>{const d=new Date((P.data.date||'')+'T12:00:00Z');return `<div class="tb-hello"><span>${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${'일월화수목금토'[d.getUTCDay()]}요일</span><strong>${e(P.user.name)} ${P.honor()}, 반가워요</strong></div>`;})():''}<div class="breadcrumb"><span>워크스페이스</span>${ic('chevron')}<strong>${P.menuSection(state.group+'/'+state.page)||group.label} / ${page[1]}</strong></div><div class="top-actions">${P.live&&P.data.reportDue?`<a class="tb-due" href="#reports/weekly" ${P.data.reportDue.count?'':'hidden'} title="이번 주 수업했는데 아직 안 보낸 학부모 리포트">리포트 <b>${P.data.reportDue.count}</b>명 남음</a>`:''}${P.live?`<details class="user-menu"><summary aria-label="사용자 메뉴"><span class="avatar">${e(P.user.name.slice(0,1))}</span><span class="user-label">${e(P.user.name)} · ${(P.user?.vice?'부원장':director?'원장':'강사')}</span>${ic('chevron')}</summary><div class="user-menu-panel"><p>${e(P.user.name)} · ${(P.user?.vice?'부원장':director?'원장':'강사')}</p><button data-action="notices">${ic('bell')}학원 소식</button><button data-live-action="push">${ic('bell')}알림 설정</button><button data-live-action="password">비밀번호 변경</button><button data-live-action="logout">로그아웃</button></div></details>`:`<label class="role-picker"><span>화면 미리보기</span><select id="role-select" aria-label="역할별 화면 미리보기 (실제 로그인 아님)"><option value="director" ${director?'selected':''}>원장 화면</option><option value="teacher" ${!director?'selected':''}>강사 화면</option></select></label><button class="icon-btn" data-action="notices" aria-label="알림 미리보기">${ic('bell')}</button>`}</div></header>
  <main class="content" id="main" tabindex="-1">${P.live?'':'<div class="demo-banner"><span><strong>DEMO WORKSPACE</strong>오프라인 가상 데이터 미리보기 · 저장되지 않음</span><span>기준일 2026.10.26</span></div>'}<p id="live-status" class="live-status" role="status" aria-live="polite"></p>${P.page(state)}<footer class="footer"><span>ALWAYS PIANO ACADEMY · EVERY LITTLE NOTE COUNTS.</span><span>${P.live?'DEVELOPMENT WORKSPACE':'UI PROTOTYPE'} · ${(P.user?.vice?'부원장':director?'원장':'강사')} 화면</span></footer></main></div>
  ${P.live&&(P.realSession?.user||P.user).role==='director'&&!(P.realSession?.user||P.user).vice?`<button type="button" class="view-as-trigger r-fab" data-view-as-open aria-haspopup="dialog" title="선생님 계정 화면으로 바꿔 봐요"><span class="view-as-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M16.5 6.5h4.5m0 0-2-2m2 2-2 2M21 12.5h-4.5m0 0 2-2m-2 2 2 2"/></svg></span><span class="view-as-text"><strong>다른 사람 화면 보기</strong><small>지금: ${P.viewAs?e(P.user.name)+' '+P.honor():'원장 화면'}</small></span></button>`:''}<dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button class="icon-btn" data-action="close-dialog" aria-label="상세 창 닫기">${ic('close')}</button></div><div class="dialog-content" id="dialog-content"></div><div class="dialog-foot"><span></span><button class="btn" data-action="close-dialog">닫기</button></div></dialog>`;
  document.title=page[1]+' · Always Piano';
@@ -5075,21 +5091,20 @@ function render(){
 // '전체'는 기존 서랍 메뉴(state.drawer)를 그대로 써서 뒤로가기·링크 이동 때 닫히는 동작을 공유해요.
 const APP_TABS=[['home','홈','home','#home/overview'],['lessons','수업','calendar','#lessons/regular'],['memo','메모','memo','#memo/board'],['reports','리포트','doc','#reports/weekly'],['all','전체','menu','']];
 let aaSpyLock=0;
+P.sideNav=function(){const cur=state.group+'/'+state.page,ic2=P.icon,e2=P.escape,menu=P.menuFor(state.role);
+ const home=`<a class="nav-item ${state.group==='home'?'active':''}" data-nav-group="home" href="#home/overview" ${state.group==='home'?'aria-current="page"':''}>${ic2('home')}<span>홈</span></a>`;
+ const link=([r,icon,nm],cls)=>`<a class="${cls} ${r===cur?'active':''}" href="#${r}" ${r===cur?'aria-current="page"':''}>${cls==='nav-item'?ic2(icon):''}<span>${e2(nm||P.pageLabel(r))}</span></a>`;
+ if(P.navV==='a')return home+menu.map(([name,,items])=>`<p class="nav-sec">${e2(name)}</p>${items.map(x=>link(x,'nav-item')).join('')}`).join('');
+ return home+menu.map(([name,icon,items])=>{const on=items.some(x=>x[0]===cur);if(items.length===1)return link([items[0][0],icon,name],'nav-item');
+  return `<details class="nav-group" name="sidebar-navigation" ${on?'open':''}><summary class="nav-item ${on?'active':''}">${ic2(icon)}<span>${e2(name)}</span>${ic2('chevron','nav-chevron')}</summary><div class="nav-submenu">${items.map(x=>link(x,'nav-subitem')).join('')}</div></details>`;}).join('');};
 const aaGroups=()=>P.navigation.filter(g=>!((g.id==='reports'||g.id==='finance')&&P.user?.vice)&&(g.roles.includes(state.role)||g.id==='students'&&P.user?.vice));
 // 전체 메뉴 구성(시안 그대로): 분류 → 소분류 → 메뉴(경로, 아이콘, 이름 바꿀 때만 세 번째 값). 권한 없는 메뉴·빈 분류는 빠져요.
-const AA_MENU=[
- ['lesson','수업',[['수업 운영',[['lessons/regular','calendar','시간표'],['lessons/makeup','calPlus'],['lessons/attendance','check'],['lessons/history','clock']]]]],
- ['report','리포트',[['보내기',[['reports/weekly','doc']]]]],
- ['student','학생·상담',[['학생',[['students/list','students'],['students/consultations','userPlus']]]]],
- ['teacher','강사',[['강사',[['teachers/list','idCard'],['teachers/workload','bars'],['teachers/payroll','won'],['teachers/leave','moon']]]]],
- ['biz','경영·홍보',[['학원 경영',[['finance/summary','trend'],['finance/expenses','won'],['finance/analysis','bars']]],['마케팅',[['marketing/content','calendar'],['marketing/campaigns','mega'],['marketing/funnel','funnel'],['marketing/reviews','star']]]]],
- ['ops','운영·설정',[['운영',[['operations/notifications','bell'],['operations/notices','pin'],['operations/events','music']]],['설정',[['settings/accounts','key'],['settings/hours','clock']]]]]
-];
+const AA_MENU=P.sideMenu.map(([name,,items],k)=>['m'+k,name,[['',items]]]);
 function aaHtml(me){
  const director=me.role==='director',real=P.live&&director&&!me.vice;
  const label=r=>{const [g,p]=r.split('/');return P.navigation.find(x=>x.id===g)?.pages.find(x=>x[0]===p)?.[1]||r;};
- const cats=AA_MENU.map(([id,name,subs])=>{const body=subs.map(([sub,items])=>{const vis=items.filter(([r])=>{const [g,p]=r.split('/');return P.canVisit(state.role,g,p);});
-   return vis.length?`<p class="aa-grp">${e(sub)}</p><div class="aa-list">${vis.map(([r,icon,name2])=>{const ready=P.readyPages.includes(r),l=name2||label(r);return `<a class="aa-item${ready?'':' soon'}" href="#${r}" data-aa-label="${e(name+' '+sub+' '+l)}">${ic(icon)}<span>${e(l)}</span>${ready?'':'<em>준비</em>'}${ic('chevron','aa-chev')}</a>`;}).join('')}</div>`:'';}).join('');
+ const cats=AA_MENU.map(([id,name,subs])=>{const body=subs.map(([sub,items])=>{const vis=items.filter(([r])=>{const [g,p]=r.split('/');return P.readyPages.includes(r)&&P.canVisit(state.role,g,p);});
+   return vis.length?`${sub?`<p class="aa-grp">${e(sub)}</p>`:''}<div class="aa-list">${vis.map(([r,icon,name2])=>{const ready=P.readyPages.includes(r),l=name2||label(r);return `<a class="aa-item${ready?'':' soon'}" href="#${r}" data-aa-label="${e(name+' '+sub+' '+l)}">${ic(icon)}<span>${e(l)}</span>${ready?'':'<em>준비</em>'}${ic('chevron','aa-chev')}</a>`;}).join('')}</div>`:'';}).join('');
   return body?{id,name,html:`<section class="aa-sec" data-aa-sec="${id}"><h3>${e(name)}</h3>${body}</section>`}:null;}).filter(Boolean);
  const rail=cats.map((c,i)=>`<button type="button" class="aa-cat${i?'':' on'}" data-aa-cat="${c.id}">${e(c.name)}</button>`).join('');
  const viewAs=real?(P.viewAs?'<button type="button" class="aa-minor" data-view-as-exit>원장 화면으로<br>돌아가기</button>':'<button type="button" class="aa-minor" data-view-as-open>강사 화면<br>미리 보기</button>'):'';
