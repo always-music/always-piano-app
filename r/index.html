@@ -74,6 +74,21 @@ body::before{content:"";position:absolute;left:0;right:0;top:0;height:320px;z-in
 .react textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
 .react textarea:focus{outline:none;border-color:var(--choc)}
 .react [hidden]{display:none}
+/* 원장님 답글 */
+.thr{display:flex;flex-direction:column;gap:8px}
+.rpm{padding:12px 14px;border-radius:10px;background:#F4F1EC}
+.rpm span,.rpl-h b{display:block;font-size:11.5px;font-weight:700;color:var(--faint)}
+.rpm p{margin:3px 0 0;font-size:14px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
+.rpl{padding:12px 14px;border-radius:10px;background:var(--sheet);border:1px solid #E7DCC8}
+.rpl-h{display:flex;align-items:center;gap:8px}.rpl-h b{color:#7E5F30}.rpl-h span{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.rpl-heart{font-style:normal;margin-left:auto;color:#C2185B;font-size:15px}
+.rpl p{margin:4px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}.rpl p.rpl-only{color:var(--ink2);font-size:14px}
+.rpl-wait{margin:0;padding:0 4px;font-size:12.5px;color:var(--faint)}
+.prevr{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;background:var(--brass-soft)}
+.prevr-h{font-size:13px;font-weight:700;color:#6B4F2C}
+.prevr .rpm{background:rgba(255,255,255,.6)}
+.hl{animation:hl 1.6s ease-out}@keyframes hl{0%{box-shadow:0 0 0 3px rgba(169,133,81,.45)}100%{box-shadow:0 0 0 0 rgba(169,133,81,0)}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none}}
 .diary h2{margin:0 0 4px;font-size:14px;font-weight:700}
 .diary ol{list-style:none;margin:0;padding:0}
 .diary li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
@@ -131,7 +146,7 @@ fetch(API,{method:'POST',body:JSON.stringify({fn:'reportView',arg:{token:token}}
   :r.videoSent?'<p class="vgone">'+e(call)+'의 연주 영상은 카톡으로 따로 보내드렸어요.</p>':'';
  page.innerHTML=top(logo,wk)
  +'<header class="hero"><h1>'+e(call)+'의 <em>이번 주</em> 레슨</h1><p>'+e(wk)+' 레슨을 마치고 선생님들이 보내드려요</p></header>'
- +video
+ +prevHtml(r)+video
  +'<article class="letter">'+to(r,wk+' 레슨을 마치고')
  +(r.scene?'<div><div class="lab">이번 주 한 장면</div><p class="scene">'+e(r.scene)+'</p></div>':'')
  +(r.message?'<p class="msg">'+e(r.message)+'</p>':'')
@@ -142,10 +157,16 @@ fetch(API,{method:'POST',body:JSON.stringify({fn:'reportView',arg:{token:token}}
  +(past?'<section class="diary"><h2>'+e(call)+'의 피아노 기록</h2><ol>'+past+'</ol></section>':'')
  +'<p class="foot">'+e(callName(r.name))+' '+e(r.recipient)+'께만 보내드린 링크예요</p>';
  bindReact();
+ if(location.hash==='#reply'){var tg=document.getElementById('reply')||page.querySelector('.prevr');if(tg){tg.scrollIntoView({block:'center'});tg.classList.add('hl');}}
  var mt=page.querySelector('.mtabs');if(mt)mt.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;mt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});page.querySelectorAll('.mview').forEach(function(v){v.hidden=v.getAttribute('data-v')!==b.getAttribute('data-m');});var vp=page.querySelector('.vplay');if(vp&&b.getAttribute('data-m')!=='v')vp.pause();});
  }).catch(function(){show('잠시 연결이 원활하지 않아요.<br>조금 뒤 다시 열어 주세요.');});
 var OK='<p class="ok">선생님께 잘 받았다고 전했어요<small>더 하실 말씀이 있으면 한 줄 남겨 주세요</small></p>';
-function reactHtml(r){return '<section class="react" id="react">'+(r.reacted?OK:'<p class="q">리포트 잘 받으셨나요?</p><button type="button" class="heart" data-heart>잘 받았어요</button>')
+function mdd(d){var x=String(d).slice(5,10).split('-');return (+x[0])+'/'+(+x[1]);}
+function replyHtml(rp){return '<div class="rpl"><div class="rpl-h"><b>원장님 답글</b><span>'+mdd(rp.at)+'</span>'+(rp.heart?'<i class="rpl-heart" aria-label="♥">♥</i>':'')+'</div>'+(rp.text?'<p>'+e(rp.text)+'</p>':'<p class="rpl-only">원장님이 ♥를 보냈어요</p>')+'</div>';}
+function mineHtml(list){var x=(list||[]).slice(-1)[0];return x?'<div class="rpm"><span>남기신 말씀</span><p>“'+e(x.text)+'”</p></div>':'';}
+function prevHtml(r){var p=r.prevReply;return p&&p.reply?'<section class="prevr" aria-label="지난주 원장님 답글"><div class="prevr-h">지난주 남겨 주신 말씀에 원장님이 답글을 남겼어요</div>'+mineHtml(p.reactions)+replyHtml(p.reply)+'</section>':'';}
+function threadHtml(r){var t=r.thread;if(!t||(!t.reply&&!(t.reactions||[]).length))return '';return '<div class="thr" id="reply">'+mineHtml(t.reactions)+(t.reply?replyHtml(t.reply):'<p class="rpl-wait">원장님이 읽으면 여기에 답글이 보여요</p>')+'</div>';}
+function reactHtml(r){return '<section class="react" id="react">'+threadHtml(r)+(r.reacted?OK:'<p class="q">리포트 잘 받으셨나요?</p><button type="button" class="heart" data-heart>잘 받았어요</button>')
  +'<button type="button" class="open" data-open>선생님께 한 줄 남기기</button>'
  +'<div class="say" hidden><textarea maxlength="200" placeholder="예: 집에서도 자주 쳐요" aria-label="선생님께 한 줄 남기기"></textarea><button type="button" class="send" data-say>남기기</button></div></section>';}
 function bindReact(){var box=document.getElementById('react');if(!box)return;box.addEventListener('click',function(ev){var t=ev.target;
