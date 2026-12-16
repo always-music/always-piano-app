@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612151532">
+  <meta name="app-build" content="202612161123">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2818,6 +2818,61 @@ body:has(#ex-root .ex-top) .btn-xls.is-ex{visibility:visible;opacity:1;transitio
 .evt-cb-note{margin:6px 0 0;font-size:12.5px;color:#8A6424}
 .evt-cb-note:empty{display:none}
 .evt-ext{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid #E4DDD5;border-radius:5px;font-size:11px;font-weight:500;line-height:16px;color:#8F867E;vertical-align:1px;white-space:nowrap}
+/* 공연 순서 정하기 · 1부/2부 (2026-12-16) */
+.evt-ordbtn{display:inline-flex;align-items:center;gap:6px;height:32px;min-height:0;padding:0 12px;font-size:13px}
+.evt-oic{width:15px;height:15px;flex:none}
+.evt-table .evt-prt td{padding:16px 16px 8px;border-bottom:0;background:transparent;cursor:default}
+.evt-table tbody tr.evt-prt:hover td{background:transparent}
+.evt-table .evt-prt:first-child td{padding-top:10px}
+.evt-prt span,.evt-opart{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:6px;background:#3D2B1F;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
+.evt-ord-wrap{margin-top:2px}
+.evt-detail:has(.evt-ord-wrap){overflow:clip}
+.evt-ordbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 18px 14px;border-bottom:1px solid #EEE9E3}
+.evt-ordt b{display:block;font-size:15px;font-weight:700;color:#231A13}
+.evt-ordt span{display:block;margin-top:4px;font-size:12.5px;color:#8F867E}
+.evt-ordact{display:flex;gap:6px;flex:none}
+.evt-ordact .btn{height:32px;min-height:0;padding:0 12px;font-size:13px}
+.evt-opart{margin:14px 0 4px 18px}
+.evt-ol{list-style:none;margin:0;padding:4px 0 0}
+.evt-oi{position:relative;display:grid;grid-template-columns:36px 30px minmax(130px,200px) minmax(0,1fr) auto;align-items:center;gap:8px;min-height:54px;padding:0 18px 0 8px;border-bottom:1px solid #F1EDE8;background:#fff}
+.evt-oh{display:grid;place-items:center;width:36px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:#B9B0A8;cursor:grab;touch-action:none}
+.evt-oh svg{width:12px;height:16px}
+.evt-oh:hover{background:#F5F1EC;color:#3D2B1F}
+.evt-on{font-size:13px;font-weight:500;color:#8F867E;text-align:center;font-variant-numeric:tabular-nums}
+.evt-onm{min-width:0}
+.evt-onm b{display:block;font-size:14px;font-weight:700;color:#231A13;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evt-onm small{display:block;margin-top:1px;font-size:12px;color:#8F867E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evt-opc{min-width:0;font-size:13.5px;font-weight:600;color:#231A13;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evt-oar{display:flex;gap:4px}
+.evt-oab{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #EAE4DD;border-radius:8px;background:#fff;color:#6F6760;cursor:pointer;transition:background .15s,color .15s}
+.evt-oab svg{width:14px;height:14px}
+.evt-oab:hover:not(:disabled){background:#F5F1EC;color:#3D2B1F}
+.evt-oab:disabled{opacity:.35;cursor:default}
+.evt-oi.drag{z-index:5;border-radius:10px;border-bottom-color:transparent;box-shadow:0 0 0 1px #E3DCD4,0 14px 30px -14px rgba(30,20,12,.38)}
+.evt-ol.dragging{user-select:none;-webkit-user-select:none}
+.evt-ol.dragging,.evt-ol.dragging .evt-oh{cursor:grabbing}
+.evt-oi.brk{min-height:46px;background:#FBF8F4}
+.evt-obk{grid-column:2/5;display:flex;align-items:center;gap:10px;min-width:0}
+.evt-obk b{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:6px;background:#3D2B1F;color:#fff;font-size:12px;font-weight:700}
+.evt-obk i{flex:1;border-top:1px dashed #CDBFA9}
+.evt-obk small{font-size:12px;font-weight:500;color:#8A6424}
+.evt-ordfoot{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:-1px;padding:14px 18px 16px;border-top:1px solid #EEE9E3;background:#fff}
+.evt-ordst{margin-right:auto;font-size:12.5px;color:#8A6424}
+@media(max-width:900px){.evt-ordbar{padding-left:14px;padding-right:14px}.evt-opart{margin-left:14px}.evt-oi{padding-right:14px}.evt-ordfoot{padding-left:14px;padding-right:14px}.evt-ordbtn{width:40px;height:40px;padding:0;justify-content:center}.evt-ordbtn span{display:none}.evt-ordbtn .evt-oic{width:18px;height:18px}}
+@media(max-width:600px){
+ .evt-ordbar{flex-direction:column;align-items:stretch;padding:12px 14px}
+ .evt-opart{margin-left:14px}
+ .evt-ordact .btn{flex:1;height:38px}
+ .evt-oi{grid-template-columns:34px 22px minmax(0,1fr) auto;gap:6px;min-height:62px;padding:6px 14px 6px 4px}
+ .evt-onm{grid-column:3;grid-row:1}
+ .evt-opc{grid-column:3;grid-row:2;font-size:12.5px;font-weight:500;color:#6F6760;margin-top:-2px}
+ .evt-oh,.evt-on,.evt-oar{grid-row:1/3}
+ .evt-oab{width:36px;height:36px}
+ .evt-obk{grid-column:2/4}
+ .evt-ordfoot{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+ .evt-ordfoot .btn{flex:1}
+ .evt-ordst{display:none}
+}
 /* 아래 줄: 왼쪽 삭제(글자) · 오른쪽 취소·저장 */
 #detail-dialog .form-actions{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;margin:24px calc(var(--dl-x) * -1) 0;padding:14px var(--dl-x) 18px;border-top:1px solid var(--dl-line);background:#fff}
 #detail-dialog .form-actions .btn{height:44px;min-height:44px;min-width:88px;padding:0 18px;border-radius:10px;font-size:14.5px;font-weight:700}
@@ -4479,7 +4534,8 @@ const gRank=g=>{const i=GRADES.indexOf(g);return i<0?99:i;};
 const rRank=r=>{const i=RESULTS.indexOf(r);return i<0?50:i;};
 const D=()=>P.evs.data;
 const evById=id=>D()?.events.find(x=>x.id===id);
-const entriesOf=id=>(D()?.entries||[]).filter(x=>x.eventId===id).sort((a,b)=>gRank(a.grade)-gRank(b.grade)||a.studentName.localeCompare(b.studentName,'ko'));
+const gradeSort=id=>(D()?.entries||[]).filter(x=>x.eventId===id).sort((a,b)=>gRank(a.grade)-gRank(b.grade)||a.studentName.localeCompare(b.studentName,'ko'));
+const entriesOf=id=>{const b=gradeSort(id),o=evById(id)?.order||[];if(!o.length)return b;const ix=new Map(o.map((v,k)=>[v,k])),r=(x,k)=>ix.has(x.id)?ix.get(x.id):1e6+k;return b.map((x,k)=>[x,r(x,k)]).sort((a,c)=>a[1]-c[1]).map(a=>a[0]);};
 const EVT_Y0=2027;// 연주회·콩쿠르는 2027년부터(원장 요청 2026-12-09)
 const years=()=>{const ys=new Set((D()?.events||[]).map(x=>+x.date.slice(0,4)).filter(y=>y>=EVT_Y0));ys.add(Math.max(EVT_Y0,+today().slice(0,4)));return [...ys].sort((a,b)=>b-a);};
 // 처음 고를 행사: 다가오는 것 중 가장 가까운 것, 없으면 가장 최근
@@ -4498,7 +4554,7 @@ P.loadEvents=async function(){try{const r=await P.api('events.list',{});P.evs.da
 const reload=async()=>{const r=await P.api('events.list',{});P.evs.data=r;if(!evById(P.evs.sel))P.evs.sel=pickDefault();P.evRender();};
 // ── 행사별: 위 행사 카드 + 아래 참가 표 ──
 const toolbar=ev=>{const list=shown(ev.id),all=entriesOf(ev.id);
- return `<div class="evt-tools"><h3>참가 학생 <span class="evt-count">${list.length!==all.length?`${list.length} / `:''}${all.length}명</span></h3><div class="evt-tools-r"><label class="ex-search evt-search">${ic('search')}<input type="search" data-evt-q value="${e(P.evs.q)}" placeholder="이름·학교·곡 찾기" aria-label="이름·학교·곡 찾기"></label>${P.xlsBtn('data-evt-csv','참가 학생을 엑셀로 받기','sm evt-csv')}<button type="button" class="btn primary evt-add" data-evt-add>${ic('plus')}<span>학생 추가</span></button></div></div>`;};
+ return `<div class="evt-tools"><h3>참가 학생 <span class="evt-count">${list.length!==all.length?`${list.length} / `:''}${all.length}명</span></h3><div class="evt-tools-r"><label class="ex-search evt-search">${ic('search')}<input type="search" data-evt-q value="${e(P.evs.q)}" placeholder="이름·학교·곡 찾기" aria-label="이름·학교·곡 찾기"></label>${D().canManage&&all.length>1?`<button type="button" class="btn sm evt-ordbtn" data-evt-ord>${ORD_IC}<span>순서 정하기</span></button>`:''}${P.xlsBtn('data-evt-csv','참가 학생을 엑셀로 받기','sm evt-csv')}<button type="button" class="btn primary evt-add" data-evt-add>${ic('plus')}<span>학생 추가</span></button></div></div>`;};
 const memoBox=ev=>ev.memo?`<div class="evt-memo">${ic('memo')}<p>${e(ev.memo)}</p></div>`:'';
 const emptyList=()=>`<div class="evt-empty"><b>아직 참가 학생이 없어요</b><span>'학생 추가'로 이름·학교·학년·곡명을 넣어 주세요.</span><button type="button" class="btn primary" data-evt-add>${ic('plus')}학생 추가</button></div>`;
 const noEvent=()=>`<div class="evt-empty big"><b>${P.evs.year}년 행사가 아직 없어요</b><span>${D().canManage?'연주회·콩쿠르를 만들면 여기에 모여요.':'원장님이 행사를 만들면 여기에 보여요.'}</span>${D().canManage?`<button type="button" class="btn primary" data-evt-new>${ic('plus')}행사 만들기</button>`:''}</div>`;
@@ -4506,8 +4562,10 @@ const cardsHtml=()=>{const y=P.evs.year,ys=years(),evs=D().events.filter(x=>+x.d
  const nav=`<div class="evt-year"><button type="button" class="icon-btn ex-arrow prev" data-evt-year="${ys[i+1]||''}" ${ys[i+1]?'':'disabled'} aria-label="이전 해">${ic('chevron')}</button><strong>${y}년</strong><button type="button" class="icon-btn ex-arrow" data-evt-year="${ys[i-1]||''}" ${ys[i-1]?'':'disabled'} aria-label="다음 해">${ic('chevron')}</button></div>`;
  const cards=evs.map(ev=>{const dd=dday(ev.date),n=entriesOf(ev.id).length;return `<button type="button" class="evt-card${ev.id===P.evs.sel?' on':''}" data-evt-sel="${e(ev.id)}" aria-pressed="${ev.id===P.evs.sel}"><span class="evt-ct">${kindTag(ev.kind)}<em class="evt-dd ${dd.c}">${dd.t}</em></span><b class="evt-cn">${e(ev.title)}</b><span class="evt-cm">${ymd(ev.date)} (${wd(ev.date)})${ev.place?` · ${e(ev.place)}`:''}</span><span class="evt-cc">참가 <b>${n}</b>명</span></button>`;}).join('');
  return {nav,cards,has:evs.length};};
+const numOf=(ev,x)=>entriesOf(ev.id).indexOf(x)+1;
+const partRow=(ev,x,i,comp)=>{if(!ev.part||P.evs.q.trim())return '';const c=comp?7:6;return i===0?`<tr class="evt-prt"><td colspan="${c}"><span>1부</span></td></tr>`:x.id===ev.part?`<tr class="evt-prt"><td colspan="${c}"><span>2부</span></td></tr>`:'';};
 const tableHtml=ev=>{const list=shown(ev.id),comp=ev.kind==='competition';if(!entriesOf(ev.id).length)return emptyList();if(!list.length)return `<p class="evt-none">조건에 맞는 학생이 없어요.</p>`;
- return `<div class="evt-tw"><table class="evt-table${comp?' comp':''}"><thead><tr><th class="n">#</th><th class="nm">이름</th><th class="sc">학교</th><th class="g">학년</th><th class="pc">곡명</th>${comp?'<th class="r">결과</th>':''}<th class="m">메모</th></tr></thead><tbody>${list.map((x,i)=>`<tr data-evt-entry="${e(x.id)}" tabindex="0" class="${x.canEdit?'':'ro'}"><td class="n">${i+1}</td><td class="nm">${e(x.studentName)}${extTag(x.studentId)}</td><td class="sc">${e(x.school)||'<span class="evt-dash">–</span>'}</td><td class="g">${e(x.grade)||'<span class="evt-dash">–</span>'}</td><td class="pc">${x.piece?e(x.piece):'<span class="evt-tbd">곡 미정</span>'}</td>${comp?`<td class="r">${resTag(x.result)||'<span class="evt-dash">–</span>'}</td>`:''}<td class="m"${x.memo?` title="${e(x.memo)}"`:''}>${x.memo?e(x.memo):''}</td></tr>`).join('')}</tbody></table></div>`;};
+ return `<div class="evt-tw"><table class="evt-table${comp?' comp':''}"><thead><tr><th class="n">#</th><th class="nm">이름</th><th class="sc">학교</th><th class="g">학년</th><th class="pc">곡명</th>${comp?'<th class="r">결과</th>':''}<th class="m">메모</th></tr></thead><tbody>${list.map((x,i)=>`${partRow(ev,x,i,comp)}<tr data-evt-entry="${e(x.id)}" tabindex="0" class="${x.canEdit?'':'ro'}"><td class="n">${numOf(ev,x)}</td><td class="nm">${e(x.studentName)}${extTag(x.studentId)}</td><td class="sc">${e(x.school)||'<span class="evt-dash">–</span>'}</td><td class="g">${e(x.grade)||'<span class="evt-dash">–</span>'}</td><td class="pc">${x.piece?e(x.piece):'<span class="evt-tbd">곡 미정</span>'}</td>${comp?`<td class="r">${resTag(x.result)||'<span class="evt-dash">–</span>'}</td>`:''}<td class="m"${x.memo?` title="${e(x.memo)}"`:''}>${x.memo?e(x.memo):''}</td></tr>`).join('')}</tbody></table></div>`;};
 // ── 학생별 이력: 위에서 연주회/콩쿠르를 골라 따로 봐요 ──
 const kindSeg=()=>`<div class="evt-ktabs" role="tablist" aria-label="이력 종류">${Object.entries(KIND).map(([k,l])=>`<button type="button" role="tab" class="evt-ktab ${k}${P.evs.sk===k?' on':''}" data-evt-sk="${k}" aria-selected="${P.evs.sk===k}">${kindTag(k)}<span>이력</span><em>${people(k).length}명</em></button>`).join('')}</div>`;
 const stuDetail=()=>{const sid=P.evs.stu,k=P.evs.sk;if(!sid)return `<div class="evt-empty"><b>학생을 고르면 ${KIND[k]} 이력이 나와요</b><span>${k==='competition'?'어느 콩쿠르에서 몇 학년 때 무슨 곡으로 어떤 상을 받았는지':'어느 연주회에서 몇 학년 때 무슨 곡을 쳤는지'} 차례로 보여 줘요.</span></div>`;
@@ -4520,8 +4578,8 @@ P.evRender=function(){const root=document.getElementById('evt-root');if(!root||!
  const head=`<div class="evt-bar"><div class="seg-tabs" role="group" aria-label="보기"><button type="button" class="seg-tab${P.evs.view==='event'?' active':''}" data-evt-view="event" aria-pressed="${P.evs.view==='event'}">행사별</button><button type="button" class="seg-tab${P.evs.view==='student'?' active':''}" data-evt-view="student" aria-pressed="${P.evs.view==='student'}">학생별 이력</button></div>${P.evs.view==='event'?cardsHtml().nav:''}${d.canManage?`<button type="button" class="btn evt-new" data-evt-new>${ic('plus')}행사 만들기</button>`:''}</div>`;
  if(P.evs.view==='student')root.innerHTML=head+studentView();
  else{const c=cardsHtml(),ev=evById(P.evs.sel),inYear=ev&&+ev.date.slice(0,4)===P.evs.year;
-  const detail=inYear?`<section class="evt-detail"><div class="evt-dh"><div><p class="evt-dk">${kindTag(ev.kind)}<span>${ymd(ev.date)} (${wd(ev.date)})${ev.place?` · ${e(ev.place)}`:''}</span><em class="evt-dd ${dday(ev.date).c}">${dday(ev.date).t}</em></p><h2>${e(ev.title)}</h2></div>${d.canManage?`<button type="button" class="btn" data-evt-edit="${e(ev.id)}">행사 수정</button>`:''}</div>${memoBox(ev)}${toolbar(ev)}${tableHtml(ev)}</section>`:'';
-  root.innerHTML=head+(c.has?`<div class="evt-cards">${c.cards}</div>${detail}`:noEvent());
+  const detail=inYear?`<section class="evt-detail"><div class="evt-dh"><div><p class="evt-dk">${kindTag(ev.kind)}<span>${ymd(ev.date)} (${wd(ev.date)})${ev.place?` · ${e(ev.place)}`:''}</span><em class="evt-dd ${dday(ev.date).c}">${dday(ev.date).t}</em></p><h2>${e(ev.title)}</h2></div>${d.canManage?`<button type="button" class="btn" data-evt-edit="${e(ev.id)}">행사 수정</button>`:''}</div>${memoBox(ev)}${ordOn(ev)?ordHtml(ev):toolbar(ev)+tableHtml(ev)}</section>`:'';
+  root.innerHTML=head+(c.has?`<div class="evt-cards">${c.cards}</div>${detail}`:noEvent());if(P.evs.ord)ordSync();
   const on=root.querySelector('.evt-card.on');if(on&&matchMedia('(max-width:900px)').matches)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-16;}
  if(focusQ!=null){const q=root.querySelector('[data-evt-q]');if(q){q.focus();try{q.setSelectionRange(focusQ,focusQ);}catch(_e){}}}};
 // 검색은 줄만 다시 그림(입력칸을 다시 만들지 않아 한글 입력이 안 깨짐)
@@ -4552,13 +4610,51 @@ const prefill=(fm,sid)=>{const ev=evById(fm.dataset.evtEv),h=history(sid),hint=f
 // 연주회·콩쿠르 엑셀: 지출 기록과 같은 꾸민 .xlsx (P.xlsxBook · 맑은 고딕 · 머리줄 · 줄무늬 · 고정 · 필터)
 P.evCsv=function(){try{return P.evXlsx();}catch(err){P.saving('엑셀 파일을 만들지 못했어요: '+(err&&err.message||err),'error');console.error(err);}};
 P.evXlsx=function(){const ev=evById(P.evs.sel);if(!ev)return;const comp=ev.kind==='competition',list=entriesOf(ev.id),n=list.length;
- const head=['순서','이름','학교','학년','곡명',...(comp?['결과']:[]),'메모'],W=[7,12,18,8,36,...(comp?[16]:[]),30],last=4+n,C=String.fromCharCode(64+head.length);
+ const pi=ev.part?list.findIndex(x=>x.id===ev.part):-1,bu=pi>0,head=[...(bu?['부']:[]),'순서','이름','학교','학년','곡명',...(comp?['결과']:[]),'메모'],W=[...(bu?[6]:[]),7,12,18,8,36,...(comp?[16]:[]),30],last=4+n,C=String.fromCharCode(64+head.length);
  const sub=[comp?'콩쿠르':'연주회',ev.date,ev.place,`참가 ${n}명`,`받은 날 ${P.data.date}`].filter(Boolean).join(' · ');
  const rows=[{h:26,cells:[{v:`언제나 음악학원 · ${ev.title}`,s:1}]},{h:18,cells:[{v:sub,s:2}]},{h:8,cells:[]},{h:24,cells:head.map(v=>({v,s:3}))}];
- list.forEach((x,i)=>{const z=i%2?6:0;rows.push({h:20,cells:[{v:i+1,s:5+z},{v:x.studentName||'',s:5+z},{v:x.school||'',s:5+z},{v:x.grade||'',s:5+z},{v:x.piece||'',s:4+z},...(comp?[{v:x.result||'',s:5+z}]:[]),{v:x.memo||'',s:4+z}]});});
- rows.push({h:22,cells:[{v:'합계',s:8},{v:`${n}명`,s:8},...head.slice(2).map(()=>({s:8}))]});
+ list.forEach((x,i)=>{const z=i%2?6:0;rows.push({h:20,cells:[...(bu?[{v:i<pi?'1부':'2부',s:5+z}]:[]),{v:i+1,s:5+z},{v:x.studentName||'',s:5+z},{v:x.school||'',s:5+z},{v:x.grade||'',s:5+z},{v:x.piece||'',s:4+z},...(comp?[{v:x.result||'',s:5+z}]:[]),{v:x.memo||'',s:4+z}]});});
+ rows.push({h:22,cells:[...(bu?[{s:8}]:[]),{v:'합계',s:8},{v:`${n}명`,s:8},...head.slice(bu?3:2).map(()=>({s:8}))]});
  const blob=P.xlsxBook([{name:comp?'콩쿠르':'연주회',cols:W,rows,merges:[`A1:${C}1`,`A2:${C}2`],freeze:4,filter:n?`A4:${C}${last}`:''}]);
  if(P.saveBlob(blob,`${ev.title}_${ev.date}.xlsx`.replace(/[\\/:*?"|]/g,'')))P.saving('엑셀 파일 받기 완료','done');};
+// ── 공연 순서 정하기(원장): 손잡이 끌기 · 위아래 화살표 · 학년순 · 1부/2부 ──
+const ORD_IC='<svg class="evt-oic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11M5 13.5l-2.5-2.5M5 13.5L7.5 11M11 13.5v-11M11 2.5L8.5 5M11 2.5L13.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GRIP='<svg viewBox="0 0 12 16" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="1.3"/><circle cx="8" cy="4" r="1.3"/><circle cx="4" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="4" cy="12" r="1.3"/><circle cx="8" cy="12" r="1.3"/></g></svg>';
+const ARW=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d?'M4 6.5l4 4 4-4':'M4 9.5l4-4 4 4'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ordOn=ev=>{const o=P.evs.ord;if(o&&(o.ev!==ev.id||P.evs.view!=='event'))P.evs.ord=null;return !!P.evs.ord;};
+const ordStart=ev=>{const ids=entriesOf(ev.id).map(x=>x.id);if(ev.part){const k=ids.indexOf(ev.part);if(k>0)ids.splice(k,0,'BREAK');}P.evs.ord={ev:ev.id,ids,dirty:false};};
+const ordItem=(id,ev)=>{const arr=`<span class="evt-oar"><button type="button" class="evt-oab" data-ord-mv="-1" aria-label="위로">${ARW(0)}</button><button type="button" class="evt-oab" data-ord-mv="1" aria-label="아래로">${ARW(1)}</button></span>`,h=`<button type="button" class="evt-oh" data-ord-h aria-label="끌어서 옮기기">${GRIP}</button>`;
+ if(id==='BREAK')return `<li class="evt-oi brk" data-oid="BREAK">${h}<span class="evt-obk"><b>2부</b><i></i><small>여기부터 2부</small></span>${arr}</li>`;
+ const x=(D().entries||[]).find(y=>y.id===id);if(!x)return '';return `<li class="evt-oi" data-oid="${e(x.id)}">${h}<span class="evt-on"></span><span class="evt-onm"><b>${e(x.studentName)}</b><small>${e([x.grade,x.school].filter(Boolean).join(' · '))||'–'}</small></span><span class="evt-opc">${x.piece?e(x.piece):'<span class="evt-tbd">곡 미정</span>'}</span>${arr}</li>`;};
+const ordHtml=ev=>{const o=P.evs.ord,brk=o.ids.includes('BREAK');return `<div class="evt-ord-wrap"><div class="evt-ordbar"><div class="evt-ordt"><b>공연 순서 정하기</b><span>손잡이를 끌거나 화살표로 옮겨요. 저장하면 표·엑셀이 이 순서로 나와요.</span></div><div class="evt-ordact"><button type="button" class="btn sm" data-ord-grade>학년순으로</button><button type="button" class="btn sm" data-ord-part>${brk?'1부·2부 합치기':'1부·2부 나누기'}</button></div></div>${brk?'<p class="evt-opart">1부</p>':''}<ol class="evt-ol" data-ord-list>${o.ids.map(id=>ordItem(id,ev)).join('')}</ol><div class="evt-ordfoot"><span class="evt-ordst" data-ord-st></span><button type="button" class="btn" data-ord-cancel>취소</button><button type="button" class="btn primary" data-ord-save>순서 저장</button></div></div>`;};
+const ordList=()=>document.querySelector('[data-ord-list]');
+const ordSync=()=>{const ol=ordList();if(!ol)return;let n=0;const lis=[...ol.children];lis.forEach(li=>{if(li.dataset.oid!=='BREAK')li.querySelector('.evt-on').textContent=++n;});
+ lis.forEach((li,k)=>{const up=li.querySelector('[data-ord-mv="-1"]'),dn=li.querySelector('[data-ord-mv="1"]');if(up)up.disabled=k===0;if(dn)dn.disabled=k===lis.length-1;});
+ if(P.evs.ord){P.evs.ord.ids=lis.map(li=>li.dataset.oid);const st=document.querySelector('[data-ord-st]');if(st)st.textContent=P.evs.ord.dirty?'바뀐 순서는 저장해야 반영돼요':'';}};
+const ordFlip=(mutate,skip)=>{const ol=ordList();if(!ol)return;const lis=[...ol.children],top=new Map(lis.map(li=>[li,li.getBoundingClientRect().top]));mutate(ol);
+ [...ol.children].forEach(li=>{if(li===skip)return;const was=top.get(li);if(was==null){li.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'});return;}const d=was-li.getBoundingClientRect().top;if(d)li.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'});});
+ if(P.evs.ord)P.evs.ord.dirty=true;ordSync();};
+let ordDrag=null;
+document.addEventListener('pointerdown',ev=>{const h=ev.target.closest?.('[data-ord-h]');if(!h||ev.button>0)return;const li=h.closest('.evt-oi');ev.preventDefault();h.setPointerCapture?.(ev.pointerId);
+ const r=li.getBoundingClientRect();ordDrag={li,h,grab:ev.clientY-r.top,ty:0,moved:false};li.classList.add('drag');li.closest('[data-ord-list]').classList.add('dragging');});
+document.addEventListener('pointermove',ev=>{const d=ordDrag;if(!d)return;const li=d.li,ol=li.parentElement;
+ if(ev.clientY<70)scrollBy(0,-10);else if(ev.clientY>innerHeight-70)scrollBy(0,10);
+ const lay=()=>li.getBoundingClientRect().top-d.ty,place=()=>{d.ty=ev.clientY-d.grab-lay();li.style.transform=`translateY(${d.ty}px)`;};place();
+ const mid=ev.clientY-d.grab+li.offsetHeight/2,nx=li.nextElementSibling,pv=li.previousElementSibling;
+ const cross=(sib,after)=>{const r=sib.getBoundingClientRect(),m=r.top+r.height/2;return after?mid>m:mid<m;};
+ if(nx&&cross(nx,true)){ordFlip(()=>nx.after(li),li);d.moved=true;place();}else if(pv&&cross(pv,false)){ordFlip(()=>pv.before(li),li);d.moved=true;place();}});
+const ordDrop=()=>{const d=ordDrag;if(!d)return;ordDrag=null;const li=d.li;li.style.transition='transform .2s cubic-bezier(.2,.7,.2,1)';li.style.transform='';li.closest('[data-ord-list]')?.classList.remove('dragging');setTimeout(()=>{li.classList.remove('drag');li.style.transition='';},200);};
+document.addEventListener('pointerup',ordDrop);document.addEventListener('pointercancel',ordDrop);
+document.addEventListener('click',ev=>{const t=ev.target;
+ if(t.closest('[data-evt-ord]')){const x=evById(P.evs.sel);if(x){ordStart(x);P.evRender();}return;}
+ const mv=t.closest('[data-ord-mv]');if(mv){const li=mv.closest('.evt-oi'),k=+mv.dataset.ordMv;ordFlip(()=>k<0?li.previousElementSibling?.before(li):li.nextElementSibling?.after(li));mv.focus();return;}
+ if(t.closest('[data-ord-grade]')){const ev2=evById(P.evs.sel),g=gradeSort(ev2.id).map(x=>x.id);ordFlip(ol=>{const lis=[...ol.children],bk=lis.findIndex(li=>li.dataset.oid==='BREAK'),by=new Map(lis.map(li=>[li.dataset.oid,li])),seq=g.map(id=>by.get(id)).filter(Boolean);if(bk>=0)seq.splice(Math.min(bk,seq.length),0,by.get('BREAK'));seq.forEach(li=>ol.appendChild(li));});return;}
+ const pt=t.closest('[data-ord-part]');if(pt){const ol=ordList();const bk=ol.querySelector('[data-oid="BREAK"]');if(bk){ordFlip(()=>bk.remove());}else{const lis=[...ol.children],at=lis[Math.ceil(lis.length/2)],tmp=document.createElement('div');tmp.innerHTML=ordItem('BREAK');ordFlip(()=>at.before(tmp.firstElementChild));}
+  pt.textContent=ol.querySelector('[data-oid="BREAK"]')?'1부·2부 합치기':'1부·2부 나누기';const hd=document.querySelector('.evt-opart');if(ol.querySelector('[data-oid="BREAK"]')&&!hd)ol.insertAdjacentHTML('beforebegin','<p class="evt-opart">1부</p>');else if(!ol.querySelector('[data-oid="BREAK"]'))hd?.remove();return;}
+ if(t.closest('[data-ord-cancel]')){P.evs.ord=null;P.evRender();return;}
+ const sv=t.closest('[data-ord-save]');if(sv){const x=evById(P.evs.sel),ids=P.evs.ord.ids,bk=ids.indexOf('BREAK'),order=ids.filter(id=>id!=='BREAK'),part=bk>0&&bk<ids.length-1?ids[bk+1]:'';
+  const done=P.btnBusy?P.btnBusy(sv,'저장 중'):()=>{};P.api('events.order',{id:x.id,version:x.version,order,part},crypto.randomUUID()).then(async()=>{done();P.evs.ord=null;P.saving('순서를 저장했어요','done');await reload();}).catch(err=>{done();P.saving(err.message,'error');});}});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape'||!P.evs?.ord||document.querySelector('dialog[open],.del-confirm'))return;if(P.evs.ord.dirty){P.saving('바뀐 순서는 저장 또는 취소를 눌러 주세요','error');return;}P.evs.ord=null;P.evRender();});
 const closeDlg=()=>P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();
 const toTop=()=>{if(matchMedia('(max-width:900px)').matches)scrollTo({top:0});};
 document.addEventListener('click',ev=>{const t=ev.target;
