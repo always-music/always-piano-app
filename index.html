@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612161123">
+  <meta name="app-build" content="202612181202">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1192,6 +1192,8 @@ form[aria-busy="true"] :is(.form-actions,.rp-actions,.dialog-actions) .btn.prima
 .del-yes:hover:not(:disabled){background:var(--r-red-h)!important;border-color:var(--r-red-h)!important}
 .del-box[aria-busy="true"]::after,.del-box[aria-busy="true"]::before{content:none!important;display:none!important}
 @media (max-width:520px){.del-hint{display:none}.del-box .del-act .btn{flex:1;min-height:44px}}
+.del-box .del-act:has([data-del-alt]) .del-hint{display:none}.del-box .del-act:has([data-del-alt]){justify-content:flex-end}
+@media (max-width:520px){.del-box .del-act:has([data-del-alt]){flex-wrap:wrap;padding:12px 16px}.del-box .del-act [data-del-alt]{order:-1;flex:1 0 100%}}
 @keyframes rFade{from{opacity:0}to{opacity:1}}
 @keyframes rFadeOut{to{opacity:0}}
 @keyframes rPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -4622,7 +4624,14 @@ const ORD_IC='<svg class="evt-oic" viewBox="0 0 16 16" aria-hidden="true"><path 
 const GRIP='<svg viewBox="0 0 12 16" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="1.3"/><circle cx="8" cy="4" r="1.3"/><circle cx="4" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="4" cy="12" r="1.3"/><circle cx="8" cy="12" r="1.3"/></g></svg>';
 const ARW=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d?'M4 6.5l4 4 4-4':'M4 9.5l4-4 4 4'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ordOn=ev=>{const o=P.evs.ord;if(o&&(o.ev!==ev.id||P.evs.view!=='event'))P.evs.ord=null;return !!P.evs.ord;};
-const ordStart=ev=>{const ids=entriesOf(ev.id).map(x=>x.id);if(ev.part){const k=ids.indexOf(ev.part);if(k>0)ids.splice(k,0,'BREAK');}P.evs.ord={ev:ev.id,ids,dirty:false};};
+const ordStart=ev=>{const ids=entriesOf(ev.id).map(x=>x.id);if(ev.part){const k=ids.indexOf(ev.part);if(k>0)ids.splice(k,0,'BREAK');}P.evs.ord={ev:ev.id,ids,dirty:false};
+ P.leaveGuard={dirty:()=>!!P.evs.ord?.dirty,title:'공연 순서를 저장하지 않았어요',note:'저장하지 않고 나가면 바꾼 순서가 사라져요.',save:()=>ordSave(),discard:()=>{P.evs.ord=null;}};};
+const ordEnd=()=>{P.evs.ord=null;P.leaveGuard=null;};
+const ordSave=async btn=>{const x=evById(P.evs.sel),ids=P.evs.ord.ids,bk=ids.indexOf('BREAK'),order=ids.filter(id=>id!=='BREAK'),part=bk>0&&bk<ids.length-1?ids[bk+1]:'';
+ const done=btn&&P.btnBusy?P.btnBusy(btn,'저장 중'):()=>{};try{await P.api('events.order',{id:x.id,version:x.version,order,part},crypto.randomUUID());}catch(err){done();throw err;}done();ordEnd();P.saving('순서를 저장했어요','done');await reload();};
+(P.leaveResets=P.leaveResets||[]).push(()=>{if(P.evs){P.evs.ord=null;P.evs.q='';}});
+// 순서를 바꾸는 중에 다른 행사·보기·해로 옮기려 하면 먼저 물어봐요
+document.addEventListener('click',ev=>{if(!P.evs?.ord?.dirty)return;const b=ev.target.closest?.('[data-evt-sel],[data-evt-view],[data-evt-year],[data-evt-new],[data-evt-edit]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();P.askLeave(()=>{ordEnd();b.click();});},true);
 const ordItem=(id,ev)=>{const arr=`<span class="evt-oar"><button type="button" class="evt-oab" data-ord-mv="-1" aria-label="위로">${ARW(0)}</button><button type="button" class="evt-oab" data-ord-mv="1" aria-label="아래로">${ARW(1)}</button></span>`,h=`<button type="button" class="evt-oh" data-ord-h aria-label="끌어서 옮기기">${GRIP}</button>`;
  if(id==='BREAK')return `<li class="evt-oi brk" data-oid="BREAK">${h}<span class="evt-obk"><b>2부</b><i></i><small>여기부터 2부</small></span>${arr}</li>`;
  const x=(D().entries||[]).find(y=>y.id===id);if(!x)return '';return `<li class="evt-oi" data-oid="${e(x.id)}">${h}<span class="evt-on"></span><span class="evt-onm"><b>${e(x.studentName)}</b><small>${e([x.grade,x.school].filter(Boolean).join(' · '))||'–'}</small></span><span class="evt-opc">${x.piece?e(x.piece):'<span class="evt-tbd">곡 미정</span>'}</span>${arr}</li>`;};
@@ -4651,10 +4660,9 @@ document.addEventListener('click',ev=>{const t=ev.target;
  if(t.closest('[data-ord-grade]')){const ev2=evById(P.evs.sel),g=gradeSort(ev2.id).map(x=>x.id);ordFlip(ol=>{const lis=[...ol.children],bk=lis.findIndex(li=>li.dataset.oid==='BREAK'),by=new Map(lis.map(li=>[li.dataset.oid,li])),seq=g.map(id=>by.get(id)).filter(Boolean);if(bk>=0)seq.splice(Math.min(bk,seq.length),0,by.get('BREAK'));seq.forEach(li=>ol.appendChild(li));});return;}
  const pt=t.closest('[data-ord-part]');if(pt){const ol=ordList();const bk=ol.querySelector('[data-oid="BREAK"]');if(bk){ordFlip(()=>bk.remove());}else{const lis=[...ol.children],at=lis[Math.ceil(lis.length/2)],tmp=document.createElement('div');tmp.innerHTML=ordItem('BREAK');ordFlip(()=>at.before(tmp.firstElementChild));}
   pt.textContent=ol.querySelector('[data-oid="BREAK"]')?'1부·2부 합치기':'1부·2부 나누기';const hd=document.querySelector('.evt-opart');if(ol.querySelector('[data-oid="BREAK"]')&&!hd)ol.insertAdjacentHTML('beforebegin','<p class="evt-opart">1부</p>');else if(!ol.querySelector('[data-oid="BREAK"]'))hd?.remove();return;}
- if(t.closest('[data-ord-cancel]')){P.evs.ord=null;P.evRender();return;}
- const sv=t.closest('[data-ord-save]');if(sv){const x=evById(P.evs.sel),ids=P.evs.ord.ids,bk=ids.indexOf('BREAK'),order=ids.filter(id=>id!=='BREAK'),part=bk>0&&bk<ids.length-1?ids[bk+1]:'';
-  const done=P.btnBusy?P.btnBusy(sv,'저장 중'):()=>{};P.api('events.order',{id:x.id,version:x.version,order,part},crypto.randomUUID()).then(async()=>{done();P.evs.ord=null;P.saving('순서를 저장했어요','done');await reload();}).catch(err=>{done();P.saving(err.message,'error');});}});
-document.addEventListener('keydown',ev=>{if(ev.key!=='Escape'||!P.evs?.ord||document.querySelector('dialog[open],.del-confirm'))return;if(P.evs.ord.dirty){P.saving('바뀐 순서는 저장 또는 취소를 눌러 주세요','error');return;}P.evs.ord=null;P.evRender();});
+ if(t.closest('[data-ord-cancel]')){ordEnd();P.evRender();return;}
+ const sv=t.closest('[data-ord-save]');if(sv){ordSave(sv).catch(err=>P.saving(err.message,'error'));}});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape'||!P.evs?.ord||document.querySelector('dialog[open],.del-confirm'))return;if(P.evs.ord.dirty){P.askLeave(()=>P.evRender());return;}ordEnd();P.evRender();});
 const closeDlg=()=>P.requestDialogClose?P.requestDialogClose(true):document.getElementById('detail-dialog')?.close();
 const toTop=()=>{if(matchMedia('(max-width:900px)').matches)scrollTo({top:0});};
 document.addEventListener('click',ev=>{const t=ev.target;
@@ -5036,14 +5044,14 @@ document.addEventListener('drop',event=>{const cell=event.target.closest?.('[dat
  document.addEventListener('click',event=>{if(lp==='fired'&&event.target.closest('.wkm-names .weekly-chip')){event.preventDefault();event.stopPropagation();lp=null;}},true);
  document.addEventListener('contextmenu',event=>{if(event.target.closest?.('.wkm-names .weekly-chip'))event.preventDefault();});}
 // 삭제 확인 팝업: 목록·창 위치는 그대로, 확인을 누르면 팝업 안에서 로딩 → 끝나면 닫힘 (오류면 팝업에 표시).
-P.confirmDelete=function(title,note,run){
+P.confirmDelete=function(title,note,run,opt){opt=opt||{};
  document.querySelector('.del-confirm')?.remove();const host=document.querySelector('#detail-dialog[open]')||document.body,o=document.createElement('div');o.className='del-confirm';
- o.innerHTML=`<div class="del-box" role="alertdialog" aria-modal="true"><div class="del-head"><span class="del-k">CONFIRM</span><p class="del-title">${title}</p>${note?`<p class="del-note">${note}</p>`:'<p class="del-note">지우면 되돌릴 수 없어요.</p>'}<button type="button" class="del-x" data-del-no aria-label="닫기"></button></div><p class="form-error" role="alert"></p><div class="del-act"><span class="del-hint">Esc = 취소</span><button type="button" class="btn" data-del-no>취소</button><button type="button" class="btn del-yes" data-del-yes>삭제</button></div></div>`;
+ o.innerHTML=`<div class="del-box" role="alertdialog" aria-modal="true"><div class="del-head"><span class="del-k">${opt.k||'CONFIRM'}</span><p class="del-title">${title}</p>${note?`<p class="del-note">${note}</p>`:'<p class="del-note">지우면 되돌릴 수 없어요.</p>'}<button type="button" class="del-x" data-del-no aria-label="닫기"></button></div><p class="form-error" role="alert"></p><div class="del-act"><span class="del-hint">Esc = 취소</span><button type="button" class="btn" data-del-no>${opt.no||'취소'}</button><button type="button" class="btn${opt.alt?'':' del-yes'}" data-del-yes>${opt.yes||'삭제'}</button>${opt.alt?`<button type="button" class="btn primary" data-del-alt>${opt.alt.label}</button>`:''}</div></div>`;
  host.appendChild(o);P.histPush?.('pop');o.querySelector('.del-act [data-del-no]').focus();const box=o.querySelector('.del-box');
  const close=()=>{if(o.classList.contains('out'))return;document.removeEventListener('keydown',key,true);o.classList.add('out');setTimeout(()=>o.remove(),150);};
  const key=ev=>{if(!o.isConnected){document.removeEventListener('keydown',key,true);return;}if(ev.key==='Escape'&&box.getAttribute('aria-busy')!=='true'){ev.preventDefault();ev.stopImmediatePropagation();close();}};document.addEventListener('keydown',key,true);
- o.addEventListener('click',async ev=>{ev.stopPropagation();if(box.getAttribute('aria-busy')==='true')return;if(ev.target===o||ev.target.closest('[data-del-no]')){close();return;}if(!ev.target.closest('[data-del-yes]'))return;
-  box.setAttribute('aria-busy','true');o.querySelector('.form-error').textContent='';try{await run();close();}catch(error){box.removeAttribute('aria-busy');o.querySelector('.form-error').textContent=error.message;}});
+ o.addEventListener('click',async ev=>{ev.stopPropagation();if(box.getAttribute('aria-busy')==='true')return;if(ev.target===o||ev.target.closest('[data-del-no]')){close();return;}const alt=ev.target.closest('[data-del-alt]');if(!alt&&!ev.target.closest('[data-del-yes]'))return;
+  box.setAttribute('aria-busy','true');o.querySelector('.form-error').textContent='';try{await (alt?opt.alt.run:run)();close();}catch(error){box.removeAttribute('aria-busy');o.querySelector('.form-error').textContent=error.message;}});
 };
 // 팝업이 떠 있는 동안 뒤 화면 고정 (휴대폰 손가락 드래그 포함): 화면을 그 자리에 붙잡고, 팝업 밖을 끄는 동작은 막아요.
 {let locked=false,y=0;const open=()=>document.querySelector('#detail-dialog[open],.del-confirm,.wq-pop');
@@ -5331,6 +5339,10 @@ function restoreView(focus=false){const v=P.viewState();requestAnimationFrame(()
 window.addEventListener('scroll',()=>{if(document.getElementById('main'))P.viewState().scroll=window.scrollY;},{passive:true});
 
 async function route(){
+ if(P.holdRoute){P.holdRoute=false;return;}
+ // 저장 안 한 작업이 있으면 이동을 멈추고 물어봐요(P.leaveGuard: {dirty, title, note, save, discard})
+ {const g=P.leaveGuard,cur=state.group+'/'+state.page,want=location.hash.slice(1);
+  if(g&&g.dirty()&&want&&want!==cur){P.holdRoute=true;location.hash='#'+cur;P.askLeave(()=>{location.hash='#'+want;});return;}}
  if(P.live&&!P.user)return;
  if(P.live)state.role=P.user.role;
  P.saveViewState();
@@ -5341,7 +5353,7 @@ async function route(){
  else {state.group='home';state.page='overview';history.replaceState(null,'','#home/overview');}
  // Moving to another page starts it fresh: filters, search, selected day, month and scroll reset.
  if(viewKey()!==previous){
-  views.delete(viewKey());P.lessonFilter={teachers:[],q:''};P.taskFilter='open';P.selectedDate=null;P.weekStart=null;P.lessonView='week';P.rosterQuery='';P.rosterCat='all';P.rosterInst='all';
+  views.delete(viewKey());P.leaveGuard=null;(P.leaveResets||[]).forEach(f=>{try{f();}catch(_e){}});P.lessonFilter={teachers:[],q:''};P.taskFilter='open';P.selectedDate=null;P.weekStart=null;P.lessonView='week';P.rosterQuery='';P.rosterCat='all';P.rosterInst='all';
   if(P.live&&P.data.date){const d=new Date(P.data.date+'T12:00:00Z');state.calendar={year:d.getUTCFullYear(),month:d.getUTCMonth()};}
  }
  state.navGroup=state.group;
@@ -5557,6 +5569,8 @@ document.addEventListener('keydown',event=>{
 });
 matchMedia('(max-width:900px)').addEventListener('change',()=>{state.drawer=false;updateDrawer();if(window.APP_MODE&&(!P.live||P.user))route();});
 window.addEventListener('hashchange',route);
+P.askLeave=go=>{const g=P.leaveGuard;if(!g)return go();P.confirmDelete(g.title||'저장하지 않은 내용이 있어요',g.note||'나가면 바꾼 내용이 사라져요.',async()=>{g.discard?.();P.leaveGuard=null;go();},{k:'UNSAVED',no:'계속 하기',yes:'저장 안 하고 나가기',alt:g.save?{label:'저장하고 나가기',run:async()=>{await g.save();P.leaveGuard=null;go();}}:null});};
+window.addEventListener('beforeunload',e=>{if(P.leaveGuard?.dirty()){e.preventDefault();e.returnValue='';}});
 // 뒤로가기(휴대폰 포함): 화면 이동·창·팝업·메뉴를 열 때마다 기록을 남기고, 뒤로가기는 맨 위의 팝업 → 창 → 메뉴를 먼저 닫은 뒤 이전 화면으로.
 // Apps Script 웹앱은 google.script.history로 바깥 주소창 기록을 다루고, 미리보기·테스트에서는 일반 history를 씁니다.
 (function(){
