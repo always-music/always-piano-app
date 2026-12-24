@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612181202">
+  <meta name="app-build" content="202612241347">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4963,7 +4963,7 @@ P.dateNoteDelete=async function(n){const list=P.data.dateNotes||[],i=list.indexO
 // 저장 뒤 새로 그리기: 요약 창이 열려 있으면 창은 두고 달력·보드·목록만 새로
 P.dnRefresh=date=>{if(document.getElementById('detail-dialog')?.open){P.redrawDays();P.redrawDayList(date);}else P.refreshApp();};
 // 요약 창이 열려 있으면 그 자리에서 목록만 새로
-P.redrawDayList=date=>{const d=document.getElementById('detail-dialog'),c=document.getElementById('dialog-content');if(d?.open&&c&&c.querySelector('.dl-memo')&&c.dataset.dayList===date)c.innerHTML=P.dayList(date);};
+P.redrawDayList=date=>{const d=document.getElementById('detail-dialog'),c=document.getElementById('dialog-content');if(d?.open&&c&&c.querySelector('.dl-memo')&&c.dataset.shownDay===date)c.innerHTML=P.dayList(date);};
 document.addEventListener('click',event=>{
  const nw=event.target.closest('[data-dn-new]');if(nw){event.stopPropagation();P.modal('날짜 메모',P.dayNoteForm(nw.dataset.dnNew),'edit');return;}
  const ed=event.target.closest('[data-dn-edit]');if(ed){event.stopPropagation();const n=(P.data.dateNotes||[]).find(x=>x.id===ed.dataset.dnEdit);if(n)P.modal('날짜 메모 수정',P.dayNoteForm(n.date,n),'edit');return;}
@@ -5124,7 +5124,7 @@ app().addEventListener('click',async event=>{
  const mko=event.target.closest('[data-mk-open]');if(mko){if(String(mko.dataset.mkOpen).startsWith('tmp-'))return;P.modal('보강 상세',P.makeupDetail(mko.dataset.mkOpen),'view');return;}
  const mkd=event.target.closest('[data-mk-delete]');if(mkd){const l=P.scheduleLessons().find(x=>x.id===mkd.dataset.mkDelete);if(!l)return;
   P.confirmDelete(`${esc(P.rosterName(l.studentId))} 학생의 ${esc(P.dayLabel(l.date))} ${esc(l.time)} 보강을 삭제할까요?`,'',async()=>{mkd.closest('dialog')?.close();P.bgRun('lessons.cancel',{id:l.id,version:l.version},()=>{const b=P.scheduleLessons(),keep=b.slice();const i=b.indexOf(l);if(i>=0)b.splice(i,1);return ()=>{b.length=0;b.push(...keep);};},null,true);});return;}
- const dlb=event.target.closest('[data-day-list]');if(dlb){P.modal(P.dayLabel(dlb.dataset.dayList)+' 일정',P.dayList(dlb.dataset.dayList),'view');document.getElementById('dialog-content').dataset.dayList=dlb.dataset.dayList;return;}
+ const dlb=event.target.closest('[data-day-list]');if(dlb){P.modal(P.dayLabel(dlb.dataset.dayList)+' 일정',P.dayList(dlb.dataset.dayList),'view');document.getElementById('dialog-content').dataset.shownDay=dlb.dataset.dayList;return;}
  const dqk=event.target.closest('[data-day-quick]');if(dqk){P.absQuick(dqk,dqk.dataset.dayQuick);return;}
  const aadd=event.target.closest('[data-abs-add]');if(aadd&&aadd.classList.contains('can-add')&&!event.target.closest('button')){P.absQuick(aadd,aadd.dataset.absAdd);return;}
  const ac=event.target.closest('[data-abs-cancel]');if(ac){if(!ac.dataset.confirm){ac.dataset.confirm='1';ac.textContent='한 번 더 누르면 취소돼요';return;}const f=ac.closest('form');f.querySelector('[name=op]').value='cancel';f.requestSubmit();return;}
@@ -5483,7 +5483,7 @@ function openDialog(title,body,mode='view'){
  const d=document.getElementById('detail-dialog');if(!d.open){P.histPush('modal');dialogOpener=document.activeElement;const menu=dialogOpener?.closest('.user-menu');if(menu)dialogOpener=menu.querySelector('summary');}
  document.querySelector('.user-menu')?.removeAttribute('open');
  document.getElementById('dialog-title').textContent=title;
- const dcEl=document.getElementById('dialog-content');dcEl.innerHTML=body;dcEl.querySelectorAll('form>.danger-link').forEach(b=>{const fa=b.parentElement.querySelector(':scope>.form-actions');if(fa)fa.prepend(b);});if(d.open){dcEl.classList.remove('dc-swap');void dcEl.offsetWidth;dcEl.classList.add('dc-swap');}
+ const dcEl=document.getElementById('dialog-content');delete dcEl.dataset.shownDay;dcEl.innerHTML=body;dcEl.querySelectorAll('form>.danger-link').forEach(b=>{const fa=b.parentElement.querySelector(':scope>.form-actions');if(fa)fa.prepend(b);});if(d.open){dcEl.classList.remove('dc-swap');void dcEl.offsetWidth;dcEl.classList.add('dc-swap');}
  d.dataset.mode=mode;d.querySelector('.dialog-foot>span').textContent=mode==='edit'?(P.live?'저장 버튼을 눌러 변경사항을 반영하세요.':'가상 데이터 · 실제 저장되지 않습니다.'):'읽기 전용';
  d._initial=JSON.stringify([...new FormData(d.querySelector('form')||document.createElement('form'))]);
  d.showModal();
