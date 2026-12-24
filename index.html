@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612241347">
+  <meta name="app-build" content="202612241425">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -984,6 +984,10 @@ html.using-pointer :focus,html.using-pointer :focus-visible{outline:none!importa
 .dm-btn.del{color:#B3261E;border-color:#F0C9C4}
 .dm-btn.del:hover{background:#FDECEA;border-color:#E6A49C}
 .dm-btn:focus-visible{outline:2px solid #3D2B1F;outline-offset:2px}
+/* 날짜 메모 한 건: 이름과 [수정][삭제] 간격, 메모끼리 간격 (2026-12-24) */
+.dn-foot{display:flex;align-items:center;gap:6px;margin-top:4px}
+.dn-foot>span{margin-right:6px;font-size:13px;line-height:30px}
+.dn-item+.dn-item{margin-top:14px}
 /* 팝업 열기·닫기·탭 전환 부드럽게 */
 .wq-pop{animation:wqIn .2s cubic-bezier(.2,.8,.3,1);transform-origin:top center}
 .wq-pop.closing{animation:wqOut .17s ease-in forwards;pointer-events:none}
