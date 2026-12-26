@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="언제나 음악학원">
-  <meta name="app-build" content="202612261324">
+  <meta name="app-build" content="202612261344">
   <title>언제나 음악학원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3190,12 +3190,12 @@ Piano.navigation=[
 ];
 // Pages wired to live data; others show a "준비" badge in the sidebar.
 Piano.readyPages=['memo/board','reports/weekly','finance/expenses','lessons/regular','lessons/makeup','lessons/attendance','lessons/history','students/list','teachers/list','teachers/payroll','my/pay','operations/notices','operations/events','settings/accounts'];
-// 왼쪽 메뉴·휴대폰 '전체' 배치(2026-12-09): 만든 페이지만, 수업·학생·학원·설정 네 묶음(학생 목록·강사 정보는 설정, 2026-12-09). 주소(#그룹/페이지)는 그대로.
+// 왼쪽 메뉴·휴대폰 '전체' 배치(2026-12-09): 만든 페이지만, 학원·수업·학생·설정 네 묶음(2026-12-26 학원을 맨 위로)(학생 목록·강사 정보는 설정, 2026-12-09). 주소(#그룹/페이지)는 그대로.
 // [묶음 이름, 아이콘, [[경로, 아이콘, 메뉴 이름(바꿀 때만)]]]
 Piano.sideMenu=[
+ ['학원','operations',[['finance/expenses','won'],['teachers/payroll','card'],['my/pay','card'],['operations/notices','pin']]],
  ['수업','calendar',[['lessons/regular','calendar'],['lessons/makeup','calPlus'],['lessons/attendance','check'],['lessons/history','clock']]],
  ['학생','students',[['reports/weekly','doc'],['operations/events','music']]],
- ['학원','operations',[['finance/expenses','won'],['teachers/payroll','card'],['my/pay','card'],['operations/notices','pin']]],
  ['설정','settings',[['students/list','students'],['teachers/list','idCard'],['settings/accounts','key']]]
 ];
 Piano.pageLabel=r=>{const [g,p]=r.split('/');return Piano.navigation.find(x=>x.id===g)?.pages.find(x=>x[0]===p)?.[1]||r;};
